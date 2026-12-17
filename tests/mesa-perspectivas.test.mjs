@@ -153,14 +153,14 @@ test('Noite · dois aparelhos na mesma sala veem lotes iguais e registram atas s
   const {w,run,el}=ambiente(t,'a-noite');
   const sala={
    onSnapshot:fn=>fn({exists:true,data:()=>({modsFeitos:['vidro','escuro']})}),
-   collection:()=>({onSnapshot:fn=>fn({docs:[]})})
+   collection:()=>({where:()=>({onSnapshot:(op,fn)=>fn({docs:[]})}),onSnapshot:fn=>fn({docs:[]})})
   };
   w.MosaicoSala={online:true,roomCode:'TESTE',roomData:{criadaEmMs:777,partidaId:'cinco'},role:'player',
     auth:{currentUser:{uid}},db:{collection:()=>({doc:()=>sala})}};
   run('a-noite/noite-auto.js');await prox();el('#comecar').click();
   el('[data-ata="hipotese"]').value=uid;
   el('[data-ata="hipotese"]').oninput();
-  return JSON.parse(w.localStorage.getItem('mosaico_noite_costa_ata_v2|TESTE|777|'+uid));
+  return JSON.parse(w.localStorage.getItem('mosaico_noite_costa_ata_v2|TESTE|cinco|777|0|0|'+uid));
  };
  const [a,b]=await Promise.all([iniciar('A'),iniciar('B')]);
  assert.deepEqual(a.tercos,b.tercos);
@@ -175,8 +175,10 @@ test('Casa · um confronto possível para cada pergunta e origens repetidas sem 
   for(const k of Object.keys(c.partidas)){
    const fontes=cc.registros(k,c);
    const disponiveis=c.selecao[k].centrais;
-   assert.ok(fontes.some(a=>fontes.some(b=>cc.confronto(k,c,[a,b]))),id+' '+k);
-   assert.ok(disponiveis.some(a=>disponiveis.some(b=>cc.confronto(k,c,[a,b]))),id+' '+k);
+   const temRota=lista=>lista.some(a=>lista.some(b=>cc.confronto(k,c,[a,b])||
+     lista.some(d=>cc.confronto(k,c,[a,b,d]))));
+   assert.ok(temRota(fontes),id+' '+k);
+   assert.ok(temRota(disponiveis),id+' '+k);
    assert.ok(!fontes.some(a=>cc.confronto(k,c,[a,a])));
    assert.ok(!cc.confronto(k,c,['F10','F36']));
    assert.ok(!cc.confronto(k,c,['F31','F32']));
@@ -190,15 +192,30 @@ test('Casa · um confronto possível para cada pergunta e origens repetidas sem 
   if(id==='v08')assert.equal(cc.confronto('perceber',c,['F09','F35']),false);
  }
 });
-test('Mesa e Solo · 15 locais com vistoria e marca independente, sem transformar sombra em prova do cômodo',async t=>{
+test('Mesa e Solo · 15 locais exigem vistoria, chamada e presença simultânea fora dos postos',async t=>{
  const {w,run}=ambiente(t);run('a-mesa/js/variacoes-casa.js');
  const cc=w.CriteriosCasa;
  for(const id of Object.keys(variantes.variacoes)){
   const c=await w.CasaVariacoesSolo.preparar(original(),id);
   const f=c.fragmentos;
-  assert.ok(cc.confronto('sete',c,['F34','F21']),id);
-  assert.ok(!cc.confronto('sete',c,['F06','F21']),id);
-  assert.equal(cc.confronto('sete',c,['F34','F22']),id!=='v01',id);
+  const arquivos=cc.registros('sete',c);
+  const respostas=Object.fromEntries(c.partidas.sete.campos.map(x=>[x.id,x.resposta]));
+  assert.equal(cc.minimoFontes('sete',c),3);
+  assert.equal(cc.respostaSustentavel('sete',c,respostas),true);
+  assert.equal(cc.respostaSustentavel('sete',c,{...respostas,contagemReal:'Ninguém a mais'}),false);
+  assert.equal(cc.respostaSustentavel('sete',c,{...respostas,localizacao:''}),false);
+  for(const a of arquivos)for(const b of arquivos){
+   assert.equal(cc.confronto('sete',c,[a,b]),false,id+' '+a+' '+b);
+   for(const d of arquivos){
+    const acervo=[a,b,d];
+    const pertinente=acervo.includes('F34')&&acervo.includes('F21')&&acervo.some(f=>['F06','F07'].includes(f));
+    assert.equal(cc.confronto('sete',c,acervo),pertinente,id+' '+acervo.join(' '));
+   }
+  }
+  for(const relato of ['F06','F07']){
+   assert.match(f[relato].d,/chamada das 21h30/);
+   assert.ok(cc.confronto('sete',c,['F34','F21',relato]),id);
+  }
   assert.ok(!cc.confronto('apagao',c,['F06','F21']));
   assert.ok(cc.confronto('apagao',c,['F07','F20']));
   assert.ok(cc.confronto('corpo',c,['F20','F32']));
@@ -211,23 +228,23 @@ test('Mesa e Solo · 15 locais com vistoria e marca independente, sem transforma
  }
  run('a-mesa/js/mosaico-v5.js');assert.equal(w.MosaicoV5.pontosQualidade(3,false,3,true),24);
 });
-test('Solo · respostas lembradas, sem par de provas, não rendem a pontuação integral',async t=>{
+test('Solo · vistoria e pegadas bastam para o uso, mas não para a presença simultânea',async t=>{
  const {w,run,exec,el}=ambiente(t);
  run('a-mesa/js/ac-ritmo.js');
  run('a-mesa/js/variacoes-casa.js');
  run('solo/mesa-solo.js');run('solo/estado-solo.js');await prox();
  w.abrirMapa();
  const escolher=id=>{const caixa=el('[data-citar="'+id+'"]'); caixa.checked=true;w.citarSolo(caixa)};
- escolher('F01');escolher('F02');
+ escolher('F34');escolher('F10');
  assert.equal(w.provaSolo(),false);
  w.irParaDecisao();
  exec('state.correct=state.caso.partidas.sete.campos.length;state.answers=Object.fromEntries(state.caso.partidas.sete.campos.map(c=>[c.id,c.resposta]));prepararPontuacao()');
  assert.equal(exec('state.pontuacao.qualidade'),14);
  const inicio=exec('state.relogios.decision.inicio');
- w.abrirMapa();escolher('F34');escolher('F21');
+ w.abrirMapa();escolher('F21');assert.equal(w.provaSolo(),false);escolher('F34');escolher('F06');
  assert.equal(w.provaSolo(),true);
  const salvo=JSON.parse(w.localStorage.getItem('mosaico_solo_costa_cloud'));
- assert.deepEqual(salvo.fontesDecisao,['F34','F21']);
+ assert.deepEqual(salvo.fontesDecisao,['F21','F34','F06']);
  w.irParaDecisao();assert.equal(exec('state.relogios.decision.inicio'),inicio);
  for(const c of w.CASO.partidas.sete.campos)el('#f-'+c.id).value=c.resposta;
  w.finish();
@@ -273,7 +290,7 @@ test('Noite · dois aparelhos alternam as funções na mesma sala mesmo sem troc
   const {w,run,el}=ambiente(t,'a-noite');
   const sala={
    onSnapshot:fn=>fn({exists:true,data:()=>({modsFeitos:['vidro','escuro']})}),
-   collection:n=>({onSnapshot:fn=>fn({docs:n==='jogadores'?[{id:'B'},{id:'A'}]:[]})})
+   collection:n=>({where:()=>({onSnapshot:(op,fn)=>fn({docs:[]})}),onSnapshot:fn=>fn({docs:n==='jogadores'?[{id:'B'},{id:'A'}]:[]})})
   };
   w.MosaicoSala={online:true,roomCode:'TESTE',roomData:{criadaEmMs:778,partidaId:'cinco'},role:'player',
     auth:{currentUser:{uid}},db:{collection:()=>({doc:()=>sala})}};
@@ -284,4 +301,228 @@ test('Noite · dois aparelhos alternam as funções na mesma sala mesmo sem troc
   el('#assinar').click();assert.equal(el('[data-papel]').dataset.papel,segunda);
   assert.ok(!el('#decidir').disabled);
  }
+});
+
+test('Mesa · F34 e F10 não pagam o bônus de simultaneidade nem o de compra',async t=>{
+ const {run,w}=ambiente(t);
+ run('a-mesa/js/variacoes-casa.js');
+ run('a-mesa/js/mosaico-v5.js');
+ run('a-mesa/js/casa-da-costa-v2.js');
+ w.CASO=await w.CasaVariacoesSolo.preparar(original(),'v01');
+ const campos=w.CASO.partidas.sete.campos;
+ const deducao={id:'p',submetidoMs:12345,...Object.fromEntries(campos.map(x=>[x.id,x.resposta]))};
+ const pessoa={id:'p',nome:'Lia',pistas:[{id:'compra',frag:'F34',adquirida:true}]};
+ w.STATE={doc:{partidaId:'sete'},mesa:{codigo:'ABC123'},jogadores:[pessoa],votos:[],
+   v5:{deducoes:[deducao],nucleos:[],negociacoes:[],tarefas:[]}};
+ w.ACPontuacao={carregar:async()=>({}),aplicar:p=>p};
+ let linha;
+ w.esperarFB=async()=>({gravarPlacar:async(c,placar)=>{linha=placar[0]},atualizarMesa:async()=>{}});
+ for(const falta of [['arquivo-F10'],['arquivo-F21'],['arquivo-F10','arquivo-F21']]){
+  deducao.pistasUsadas=['compra',...falta];await w.finalizarPartida();
+  assert.equal(linha.componentes.qualidade,34);
+  assert.equal(linha.componentes.tempo,0);assert.equal(linha.economia.gasto,2);
+ }
+ deducao.pistasUsadas=['compra','arquivo-F06','arquivo-F21'];await w.finalizarPartida();
+ assert.equal(linha.componentes.qualidade,40);assert.equal(linha.economia.gasto,5);
+ deducao.contagemReal='Ninguém a mais';await w.finalizarPartida();
+ assert.equal(linha.componentes.qualidade,30);assert.equal(linha.economia.gasto,2);
+});
+
+test('Noite · nem o contrato, nem a poeira, nem as atividades antecipam o período do hidrômetro',async t=>{
+ for(const nome of ['janela-do-norte','vidro-embacado','mapa-do-escuro','sala-as-escuras']){
+  const html=file('a-noite/modulos/'+nome+'.html');
+  assert.doesNotMatch(html,/(?:cinco|5) meses/i);
+  if(nome==='mapa-do-escuro')assert.match(html,/21h30, não distinguiu ninguém.*21h52/);
+ }
+ const {w,run,el}=ambiente(t,'a-noite');
+ const estado='mosaico_noite_costa_ata_v2';
+ w.localStorage.setItem(estado,JSON.stringify({sequencia:'exemplo',partida:'cinco',fase:'dossie',
+  tercos:[['F02'],['F09'],['F13']],dossie:['F02','F09','F13'],aberto:2,modsFeitos:['vidro','escuro']}));
+ run('a-noite/noite-auto.js');await prox();
+ assert.match(el('#app').textContent,/catorze meses/);assert.doesNotMatch(el('#app').textContent,/cinco meses/i);
+ for(const n of w.document.querySelectorAll('[data-ata]')){n.value=n.dataset.ata;n.oninput();}
+ el('#assinar').click();
+ assert.match(el('#app').textContent,/cinco meses/i);
+});
+
+function salaComAtas(t){
+ const jogadores=[['A','Lia'],['B','Bia'],['C','João'],['D','Automático']];
+ const acoes=new Map(),ouvintes=new Set();
+ const docs=()=>Array.from(acoes,([id,item])=>({id,data:()=>item}));
+ const avisar=()=>ouvintes.forEach(fn=>fn({docs:docs()}));
+ let falhar=false;
+ const sala={
+  onSnapshot:fn=>fn({exists:true,data:()=>({modsFeitos:['vidro','escuro']})}),
+  collection:n=>({
+   doc:id=>({id,n}),
+   where(campo,op,valor){
+    assert.equal(n,'acoes');assert.equal(campo,'rodada');assert.equal(op,'==');
+    return {onSnapshot(opcoes,fn){
+     assert.equal(opcoes.includeMetadataChanges,true);
+     const ler=s=>fn({docs:s.docs.filter(d=>d.data().rodada===valor)});
+     ouvintes.add(ler);ler({docs:docs()});
+    }};
+   },
+   onSnapshot(fn){
+    if(n==='jogadores')fn({docs:jogadores.map(([id,nome])=>({id,data:()=>({nome,bot:id==='D'})}))});
+    else{assert.equal(n,'tarefas');fn({docs:[]})}
+   }
+  })
+ };
+ async function aparelho(uid,marca=40,salvo=null){
+  const a=ambiente(t,'a-noite'),{w,run,el}=a;
+  const chave='mosaico_noite_costa_ata_v2|TESTE|cinco|30|'+marca+'|0|'+uid;
+  if(salvo)w.localStorage.setItem(chave,salvo);
+  const db={
+   collection:n=>({doc:c=>{assert.equal(n,'noite');assert.equal(c,'TESTE');return sala}}),
+   runTransaction:async fn=>{
+    if(falhar)throw new Error('permission-denied');
+    await fn({
+     get:async({id,n})=>{
+      assert.equal(n,'acoes');assert.ok(jogadores.some(([id])=>id===uid));
+      return {exists:acoes.has(id),data:()=>acoes.get(id)};
+     },
+     set:({id,n},valor)=>{
+      assert.equal(n,'acoes');assert.equal(valor.tarefa,undefined);
+      assert.equal(valor.jogadorId,uid);assert.equal(acoes.has(id),false);
+      acoes.set(id,structuredClone(valor));
+     }
+    });
+    avisar();
+   }
+  };
+  w.MosaicoSala={online:true,roomCode:'TESTE',roomData:{criadaEmMs:30,partidaId:'cinco',iniciadaEmMs:marca},
+   role:uid==='A'?'master':'guest',auth:{currentUser:{uid}},db};
+  run('a-noite/noite-auto.js');await prox();
+  function preencher(q,v){const n=el(q);n.value=v;(n.onchange||n.oninput)()}
+  if(!salvo){
+   el('#comecar').click();preencher('#ponto-ata',uid==='A'?'1':'0');
+   preencher('[data-ata="hipotese"]',uid==='A'?'Só o Morador gastou água <img src=x>':'O uso foi diário.');
+   preencher('[data-ata="rival"]','Nota privada '+uid);
+   preencher('[data-ata="teste"]','Teste privado '+uid);
+   el('#assinar').click();
+  }
+  return {...a,preencher,salvo:()=>w.localStorage.getItem(chave)};
+ }
+ return {aparelho,acoes,avisar,recusar:v=>{falhar=v}};
+}
+test('Noite · outra pessoa contesta a declaração e o autor retifica a leitura na mesma rodada',async t=>{
+ const {aparelho,acoes,avisar,recusar}=salaComAtas(t);
+ const a=await aparelho('A'),b=await aparelho('B');
+ assert.equal(acoes.size,0);assert.equal(b.el('#contestar-sala'),null);
+ recusar(true);await a.el('#publicar-ata').onclick();
+ assert.match(a.el('#estado-troca').textContent,/não confirmou/);
+ assert.ok(!a.el('#decidir').disabled);assert.equal(acoes.size,0);
+ recusar(false);await a.el('#publicar-ata').onclick();
+ assert.equal(a.el('#contestar-sala'),null);assert.equal(a.el('#publicar-ata'),null);
+ assert.match(b.el('#troca-ata').textContent,/Declaração de Lia/);
+ assert.match(b.el('#troca-ata').textContent,/Só o Morador gastou água <img/);
+ assert.equal(b.el('#troca-ata img'),null);
+ assert.doesNotMatch(JSON.stringify([...acoes.values()]),/Nota privada|Teste privado/);
+ const d=[...acoes.values()][0],id=[...acoes.keys()][0];
+ acoes.set('A_revisao_'+d.rodada,{...d,tipo:'revisao',declaracaoId:id,revisorId:'A',
+  motivo:'Eu mesmo contesto',fonte:'F13',parecer:'Contesto a declaração'});
+ acoes.set('D_declaracao_'+d.rodada,{...d,jogadorId:'D',autorId:'D',texto:'Mensagem automática'});
+ avisar();assert.equal(a.el('#responder-sala'),null);
+ assert.doesNotMatch(b.el('#troca-ata').textContent,/Mensagem automática/);
+ await b.el('#contestar-sala').onclick();
+ assert.match(b.el('#estado-troca').textContent,/cite um registro/);
+ b.preencher('#parecer-sala','Contesto a declaração');b.preencher('#fonte-sala','F13');
+ b.preencher('#motivo-sala','O hidrômetro não identifica quem abriu a torneira.');
+ const c=await aparelho('C');await c.el('#publicar-ata').onclick();
+ assert.equal(b.el('#autor-ata').value,id);
+ assert.match(b.el('#motivo-sala').value,/torneira/);
+ await b.el('#contestar-sala').onclick();
+ assert.equal(b.el('#contestar-sala'),null);assert.equal(c.el('#responder-sala'),null);
+ assert.match(a.el('#troca-ata').textContent,/Bia · Contesto a declaração/);
+ assert.match(a.el('#troca-ata').textContent,/torneira/);
+ const revisao=acoes.get('B_revisao_'+d.rodada);
+ assert.equal(revisao.declaracaoId,id);assert.equal(revisao.autorId,'A');assert.equal(revisao.revisorId,'B');
+ const volta=await aparelho('A',40,a.salvo());
+ assert.ok(volta.el('#responder-sala'));
+ volta.preencher('#posicao-sala','Retifico a leitura');await volta.el('#responder-sala').onclick();
+ assert.match(b.el('#troca-ata').textContent,/Resposta de Lia · Retifico a leitura/);
+ volta.el('#decidir').click();assert.equal(volta.el('[data-c="revisao"]').value,'Retifico a leitura');
+ volta.el('#enviar').click();assert.match(volta.el('#app').textContent,/Bia · Contesto a declaração/);
+ assert.equal(volta.el('#responder-sala'),null);
+ const seguinte=await aparelho('B',41);
+ assert.equal(seguinte.el('#contestar-sala'),null);
+ assert.doesNotMatch(seguinte.el('#troca-ata').textContent,/torneira|Resposta de Lia/);
+});
+
+test('Noite · regras da sala separam módulos, ações da ata e telemetria restrita',async t=>{
+ const {w,el,run}=ambiente(t,'a-noite');
+ const vistos=[];
+ const sala={
+  onSnapshot:fn=>fn({exists:true,data:()=>({modsFeitos:[]})}),
+  collection:n=>({
+   onSnapshot:fn=>fn({docs:n==='jogadores'?[{id:'A'},{id:'B'}]:[]}),
+   where:()=>({onSnapshot:(op,fn)=>fn({docs:[]})}),
+   doc:id=>({set:async v=>{
+    assert.equal(v.jogadorId,'B');
+    if(n==='tarefas'){
+     assert.ok(['vidro','janela','escuro','sala'].includes(v.tarefa));
+     assert.equal(id,'B_'+v.tarefa);
+    }else{
+     assert.equal(n,'eventos');assert.equal(typeof v.tipo,'string');assert.ok(Number.isInteger(v.ms));
+    }
+    vistos.push([n,v]);
+   }})
+  })
+ };
+ w.MosaicoSala={online:true,roomCode:'TESTE',roomData:{criadaEmMs:22,partidaId:'cinco'},
+  role:'guest',auth:{currentUser:{uid:'B'}},db:{collection:()=>({doc:()=>sala})}};
+ run('a-noite/noite-auto.js');await prox();
+ el('#comecar').click();el('[data-mod]').click();await el('#moddone').onclick();
+ run('a-noite/telemetria-teste.js');await prox();
+ assert.equal(vistos[0][0],'tarefas');assert.equal(vistos[0][1].tarefa,'vidro');
+ assert.equal(vistos[1][0],'eventos');
+});
+
+test('Noite · reentrada de convidado mantém a identidade e só atualiza campos permitidos',async t=>{
+ const {w,el,run}=ambiente(t,'a-noite');
+ let atualizou,criou=false;
+ const user={isAnonymous:true,uid:'revisor'};
+ const antigo={nome:'Ana',entrouMs:100,pronto:true,votos:3,moedas:7,total:2};
+ const sala={
+  get:async()=>({exists:true,data:()=>({ativa:true,caseId:'casa-da-costa'})}),
+  onSnapshot:()=>()=>{},
+  collection:n=>({
+   orderBy:()=>({onSnapshot:()=>()=>{}}),
+   doc:id=>{
+    assert.equal(n,'jogadores');assert.equal(id,'revisor');
+    return {get:async()=>({exists:true,data:()=>antigo}),set:async()=>{criou=true},update:async v=>{atualizou=v}};
+   }
+  })
+ };
+ w.firebase={apps:[{}],auth:()=>({currentUser:user}),firestore:()=>({collection:()=>({doc:()=>sala})})};
+ run('a-noite/room-shell.js');
+ el('#join').click();el('#code').value='ABC123';el('#name').value='Outro nome';await el('#enter').onclick();
+ assert.ok(el('#objectiveOk'));assert.equal(criou,false);
+ assert.deepEqual(Object.keys(atualizou).sort(),['atualizadoEmMs','forma']);
+});
+
+test('Noite · a volta de uma pessoa não devolve o Mestre à preparação',async t=>{
+ const {w,el,run}=ambiente(t,'a-noite');
+ let escutar,atualizarLista;
+ const user={isAnonymous:false,uid:'mestre'};
+ const dados={mestreUid:user.uid,ativa:true,caseId:'casa-da-costa',fase:'sala',criadaEmMs:2};
+ const ficha={nome:'Ana',entrouMs:2,pronto:true,mestre:true};
+ const sala={
+  get:async()=>({exists:true,data:()=>dados}),
+  onSnapshot:fn=>{escutar=fn;return ()=>{}},
+  collection:()=>({
+   orderBy:()=>({onSnapshot:fn=>{atualizarLista=fn;return ()=>{}}}),
+   doc:()=>({get:async()=>({exists:true,data:()=>ficha}),update:async()=>{}})
+  })
+ };
+ w.firebase={apps:[{}],auth:()=>({currentUser:user}),firestore:()=>({collection:()=>({doc:()=>sala})})};
+ run('a-noite/room-shell.js');el('#join').click();
+ el('#code').value='ABC123';el('#name').value='Ana';await el('#enter').onclick();
+ el('#objectiveOk').click();assert.ok(el('#salaBtn'));
+ escutar({exists:true,data:()=>({...dados,fase:'dossie',iniciadaEmMs:12})});
+ assert.equal(w.MosaicoSala.role,'master');
+ el('#app').innerHTML='<p id="jogo-em-curso">Ata provisória</p>';
+ atualizarLista({docs:[{id:user.uid,data:()=>ficha},{id:'guest',data:()=>({nome:'Bia'})}]});
+ assert.ok(el('#jogo-em-curso'));assert.equal(el('#salaBtn'),null);
 });

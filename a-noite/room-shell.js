@@ -8,7 +8,7 @@ const root=document.getElementById('app');
 let app,auth,db,roomCode='',roomData=null,players=[],unsubRoom=null,unsubPlayers=null,role='',pendingUser=null;
 let pautaEscolhida='',ritmo='automatico',localScreen='menu',ownPlayer=null,salaOpen=false;
 
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function init(){
   if(!firebase.apps.length) app=firebase.initializeApp(CFG,'noite-shell'); else app=firebase.apps[0];
   auth=firebase.auth(app);db=firebase.firestore(app);
@@ -95,14 +95,28 @@ async function joinRoom(asMaster){
   if(c.length!==6)return renderJoin(asMaster,'O código tem 6 caracteres.');
   if(!name)return renderJoin(asMaster,'Escreva seu nome.');
   try{
+    await auth.authStateReady?.();
+    const ref=db.collection('noite').doc(c);
     let user;
+    // Uma reentrada pelo código da sala preserva a identidade do Mestre.
+    if(!asMaster&&auth.currentUser&&!auth.currentUser.isAnonymous){
+      const anterior=await ref.get();
+      if(anterior.exists&&anterior.data().mestreUid===auth.currentUser.uid){
+        asMaster=true;pendingUser=auth.currentUser;
+      }
+    }
     if(asMaster){user=pendingUser||auth.currentUser;if(!user)throw new Error('Mestre não autenticado.');}
     else{user=auth.currentUser;if(!user||!user.isAnonymous){if(user)await auth.signOut();user=(await auth.signInAnonymously()).user;}}
-    const ref=db.collection('noite').doc(c),snap=await ref.get();if(!snap.exists||snap.data().ativa!==true)throw new Error('Mesa não encontrada ou encerrada.');
+    const snap=await ref.get();if(!snap.exists||snap.data().ativa!==true)throw new Error('Mesa não encontrada ou encerrada.');
     if(snap.data().caseId&&snap.data().caseId!=='casa-da-costa')throw new Error('Esse código pertence a outro caso do MOSAICO.');
-    await ref.collection('jogadores').doc(user.uid).set({nome:name.slice(0,60),personagem:'',forma,pronto:false,entrouMs:Date.now(),votos:0,moedas:9,total:0,atualizadoEmMs:Date.now(),mestre:!!asMaster},{merge:true});
-    role=asMaster?'master':'guest';ownPlayer={id:user.uid,nome:name.slice(0,60),forma,pronto:false,mestre:!!asMaster};
-    localScreen='objective';listen();renderObjective();
+    // Na reentrada, nome, hora de ingresso e placar já pertencem à sala.
+    const ficha=ref.collection('jogadores').doc(user.uid),anterior=await ficha.get();
+    const perfil=anterior.exists?anterior.data():{nome:name.slice(0,60),personagem:'',forma,pronto:false,entrouMs:Date.now(),votos:0,moedas:9,total:0,mestre:!!asMaster};
+    const dados={forma,atualizadoEmMs:Date.now()};
+    if(anterior.exists)await ficha.update(dados);
+    else await ficha.set({...perfil,...dados});
+    role=asMaster?'master':'guest';ownPlayer={...perfil,...dados,id:user.uid};
+    renderObjective();listen();
   }catch(e){renderJoin(asMaster,'Não foi possível entrar. '+((e&&e.message)||e));}
 }
 
@@ -120,17 +134,17 @@ function renderPreparation(){
   const close=document.getElementById('closeSala');if(close)close.onclick=()=>{salaOpen=false;renderPreparation()};
   const start=document.getElementById('startGame');if(start)start.onclick=startGame;
 }
-async function markReady(){const u=auth.currentUser;if(!u)return;await db.collection('noite').doc(roomCode).collection('jogadores').doc(u.uid).update({pronto:true,atualizadoEmMs:Date.now()});ownPlayer=Object.assign({},ownPlayer,{pronto:true});renderPreparation();}
+async function markReady(){const u=auth.currentUser;if(!u)return;await db.collection('noite').doc(roomCode).collection('jogadores').doc(u.uid).update({pronto:true,atualizadoEmMs:Date.now()});ownPlayer=Object.assign({},ownPlayer,{pronto:true});if(localScreen==='preparation')renderPreparation();}
 function salaPanel(){
   const list=players.map(p=>`<div class="room-player"><span>${esc(p.nome||'Jogador')}</span><span>${p.pronto?'pronto':'aguardando'}</span></div>`).join('')||'<div class="room-empty">Nenhum participante conectado.</div>';
   return `<div class="room-sala-overlay"><div class="room-sala-panel"><div class="room-sala-head"><div><span class="eyebrow">MESTRE · PREPARAÇÃO DA MESA</span><h2>Sala</h2><p class="muted">${ritmo==='conduzido'?'Ritmo conduzido pelo mestre':'Ritmo automático'}</p></div><button class="btn btn-ghost room-close" id="closeSala">Fechar</button></div><details open class="room-accordion room-action"><summary>Ação do mestre necessária</summary><div><button class="btn btn-gold" id="startGame" ${allReady()?'':'disabled'}>Começar</button></div></details><details class="room-accordion"><summary>Código e QR da sala</summary><div><div class="room-code"><strong>${esc(roomCode)}</strong></div><div class="room-qr">${qrSvg()}</div></div></details><details class="room-accordion"><summary>Participantes · ${players.length}</summary><div class="room-players">${list}</div></details></div></div>`;
 }
-async function startGame(){if(!allReady())return;await db.collection('noite').doc(roomCode).update({fase:'dossie',iniciadaEmMs:Date.now()});}
+async function startGame(){if(!allReady())return;await db.collection('noite').doc(roomCode).update({fase:'dossie',modsFeitos:[],iniciadaEmMs:Date.now()});}
 
 function listen(){
   if(unsubRoom)unsubRoom();if(unsubPlayers)unsubPlayers();const ref=db.collection('noite').doc(roomCode);
   unsubRoom=ref.onSnapshot(s=>{roomData=s.exists?s.data():null;if(!roomData){renderMenu();return;}if(roomData.fase!=='sala'){launchOnline();return;}if(localScreen==='preparation')renderPreparation();});
-  unsubPlayers=ref.collection('jogadores').orderBy('entrouMs').onSnapshot(s=>{players=s.docs.map(d=>({id:d.id,...d.data()}));ownPlayer=myPlayer();if(localScreen==='preparation')renderPreparation();});
+  unsubPlayers=ref.collection('jogadores').orderBy('entrouMs').onSnapshot(s=>{players=s.docs.map(d=>({...d.data(),id:d.id}));ownPlayer=myPlayer();if(localScreen==='preparation')renderPreparation();});
 }
 function aguardarAbertura(seguir){
   base('A CASA DA COSTA','A casa está falando',
@@ -162,11 +176,13 @@ function comAbertura(seguir){
 }
 function launchOnline(){
   if(window.__MOSAICO_NOITE_LAUNCHED)return;window.__MOSAICO_NOITE_LAUNCHED=true;
+  localScreen='jogo';
+  history.replaceState(null,'',joinUrl());
   window.MosaicoSala={online:true,role,roomCode,roomData,players,auth,db};const id=roomData.partidaId||'sete',idx=ORDEM.indexOf(id);
   try{localStorage.setItem(ROT,ORDEM[(idx-1+ORDEM.length)%ORDEM.length]);}catch(e){}
-  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r4';document.body.appendChild(s)});
+  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r6';document.body.appendChild(s)});
 }
-function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r4';document.body.appendChild(s)});}
+function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r6';document.body.appendChild(s)});}
 window.addEventListener('beforeunload',()=>{if(unsubRoom)unsubRoom();if(unsubPlayers)unsubPlayers();});
 init();
 })();

@@ -428,6 +428,7 @@ function fontesSolo(){
  const disponiveis=CriteriosCasa.registros(state.key,state.caso);
  return [...new Set(state.fontesDecisao||[])].filter(id=>disponiveis.includes(id));
 }
+function minimoSolo(){return CriteriosCasa.minimoFontes(state.key,state.caso);}
 function provaSolo(){return CriteriosCasa.confronto(state.key,state.caso,fontesSolo());}
 function provaSelecionada(){
  const citadas=fontesSolo();
@@ -436,7 +437,7 @@ function provaSelecionada(){
 function citarSolo(el){
  const id=el.dataset.citar,citadas=fontesSolo().filter(x=>x!==id);
  if(el.checked)citadas.push(id);
- state.fontesDecisao=citadas.slice(-2);
+ state.fontesDecisao=citadas.slice(-minimoSolo());
  for(const caixa of app.querySelectorAll('[data-citar]'))caixa.checked=state.fontesDecisao.includes(caixa.dataset.citar);
  document.getElementById('provas-selecionadas').outerHTML=provaSelecionada();
  window.gravarSolo?.(false);
@@ -448,7 +449,7 @@ function arquivoSolo(){
   return '<details class="relation pf-inset"><summary style="cursor:pointer;padding:10px 0"><b>'+esc(fonteSolo(id))+'</b> · '+esc(f.hora)+'</summary>'+
    '<p>'+esc(f.fact)+'</p><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-citar="'+id+'" onchange="citarSolo(this)" style="width:22px;height:22px" '+(citadas.includes(id)?'checked':'')+'>Citar na decisão</label></details>';
  }).join('');
- return '<h3>Arquivo de fechamento</h3><p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p><p class="muted">Abra as fichas e cite duas fontes. A terceira seleção substitui a primeira. O arquivo só vale para a decisão final.</p>'+fichas+provaSelecionada();
+ return '<h3>Arquivo de fechamento</h3><p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p><p class="muted">'+ (minimoSolo()===3?'A quarta seleção substitui a primeira.':'Abra as fichas e cite duas fontes. A terceira seleção substitui a primeira.')+' O arquivo só vale para a decisão final.</p>'+fichas+provaSelecionada();
 }
 function map(){
  const p=state.caso.partidas[state.key];
@@ -462,7 +463,7 @@ function irParaDecisao(){state.phase='decision';render();window.scrollTo({top:0}
 /* 11/10/2026: as opções da decisão saíam com a certa quase sempre primeiro; agora a ordem é embaralhada por partida */
 function ordemSolo(id,ops){state.ordemSemente=state.ordemSemente||String(Date.now());let t=state.ordemSemente+'|'+state.key+'|'+id,h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;let a=(ops||[]).slice();for(let k=a.length-1;k>0;k--){h=Math.imul(h^(h>>>15),2246822519)>>>0;h=(h+0x6D2B79F5)>>>0;let j=h%(k+1),x=a[k];a[k]=a[j];a[j]=x}return a}
 window.ordemOpcoesCasa=ordemSolo;
-function decision(){if(!state.relogios.decision)state.relogios.decision={inicio:Date.now(),fim:null,esgotado:false};let p=state.caso.partidas[state.key];state.rascunho=state.rascunho||{};let fields=p.campos.map(f=>'<div class="field pf-inset"><label for="f-'+esc(f.id)+'">'+esc(f.rotulo)+'</label><select id="f-'+esc(f.id)+'" onchange="state.rascunho[\''+esc(f.id)+'\']=this.value"><option value="">Escolha…</option>'+ordemSolo(f.id,f.opcoes).map(o=>'<option'+(state.rascunho[f.id]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('');return '<span class="k">INFERÊNCIA → DECISÃO</span><h2>'+esc(p.pergunta)+'</h2><p class="lead">As respostas valem até 14 pontos. Acertar a principal e citar duas fontes que a sustentem vale mais 6.</p>'+provaSelecionada()+relogioSolo('decision')+'<div class="fields">'+fields+'</div><button class="btn red" onclick="finish()">Fechar minha conclusão</button><button class="btn ghost" onclick="state.phase=\'map\';render()">Rever a planta</button>';}
+function decision(){if(!state.relogios.decision)state.relogios.decision={inicio:Date.now(),fim:null,esgotado:false};let p=state.caso.partidas[state.key];state.rascunho=state.rascunho||{};let fields=p.campos.map(f=>'<div class="field pf-inset"><label for="f-'+esc(f.id)+'">'+esc(f.rotulo)+'</label><select id="f-'+esc(f.id)+'" onchange="state.rascunho[\''+esc(f.id)+'\']=this.value"><option value="">Escolha…</option>'+ordemSolo(f.id,f.opcoes).map(o=>'<option'+(state.rascunho[f.id]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('');return '<span class="k">INFERÊNCIA → DECISÃO</span><h2>'+esc(p.pergunta)+'</h2><p class="lead">As respostas valem até 14 pontos. '+(minimoSolo()===3?'Acertar a contagem e o cômodo com três registros pertinentes':'Acertar a resposta principal com duas fontes que a sustentem')+' vale mais 6.</p>'+provaSelecionada()+relogioSolo('decision')+'<div class="fields">'+fields+'</div><button class="btn red" onclick="finish()">Fechar minha conclusão</button><button class="btn ghost" onclick="state.phase=\'map\';render()">Rever a planta</button>';}
 function finish(forcado){
   const prazo=state.relogios.decision;
   if(prazo && segundosDe(prazo)>=RITMO.decisao.total){prazo.esgotado=true;forcado=true;}
@@ -493,8 +494,7 @@ function pontosJanela(ms){const s=ms/1000;return !(s>0)||s>=50?0:s<=25?5:s<=35?4
 function prepararPontuacao(){
  let p=state.caso.partidas[state.key],P=state.pontosSolo||{};
  const economia=pontosMercado();
- const principal=p.campos.find(c=>c.id===p.principal);
- const sustenta=provaSolo()&&CriteriosCasa.corresponde(state.answers[p.principal],principal?.resposta);
+ const sustenta=provaSolo()&&CriteriosCasa.respostaSustentavel(state.key,state.caso,state.answers);
  const dec=state.relogios.decision,qualidade=dec&&dec.esgotado?0:Math.round(14*(state.correct||0)/Math.max(1,p.campos.length))+(sustenta?6:0);
  state.pontuacao={janela:P.janela||0,sala:P.sala||0,vela:P.vela||0,chaves:P.chaves||0,papeis:P.papeis||0,mosaico:P.mosaico||0,economia:economia,qualidade:qualidade};
 }
@@ -513,7 +513,7 @@ function podio(){let p=state.caso.partidas[state.key],rows=p.campos.map(f=>'<div
     }
   }catch(err){}
   return '<span class="k">DIÁRIO DA INVESTIGAÇÃO</span><h2>'+esc(p.titulo)+'</h2><div class="result pf-inset"><div class="score">'+totalSolo()+'</div><p class="muted">Pontuação total</p><p class="lead">'+esc(p.revelacao)+'</p></div>'+CriteriosCasa.fecho()+resumoMercado()+
-    '<div class="relation pf-inset"><b>'+(provaSolo()?'Duas fontes pertinentes':'Faltou um par de fontes pertinentes')+'</b>'+provaSelecionada()+'<p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p></div>'+processo+rows+'<div class="factbox pf-inset"><b>O que aconteceu</b><span>'+esc(state.caso.realidadeCanonica.sintese)+'</span></div><button class="btn" onclick="nextRun(false)">Reabrir este caso com outra pergunta</button><button class="btn ghost" onclick="nextRun(true)">Investigar outro caso</button>';
+    '<div class="relation pf-inset"><b>'+(provaSolo()?'Fontes pertinentes à pergunta':'Faltam registros que sustentem a conclusão')+'</b>'+provaSelecionada()+'<p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p></div>'+processo+rows+'<div class="factbox pf-inset"><b>O que aconteceu</b><span>'+esc(state.caso.realidadeCanonica.sintese)+'</span></div><button class="btn" onclick="nextRun(false)">Reabrir este caso com outra pergunta</button><button class="btn ghost" onclick="nextRun(true)">Investigar outro caso</button>';
 }
 function result(){if(!state.pontuacao)prepararPontuacao();return state.resultadoVista==='podio'?podio():apuracao();}
 async function nextRun(outro){

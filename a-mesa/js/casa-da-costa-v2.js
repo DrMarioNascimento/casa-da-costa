@@ -121,9 +121,10 @@
     const j=STATE.jogadores.find(j=>j.id===d.id);
     const fontes=citaveis(j).filter(x=>Array.isArray(d.pistasUsadas) && d.pistasUsadas.includes(x.id));
     const valida=lista=>CriteriosCasa.confronto(partidaId(),CASO,lista.map(p=>p.frag));
-    const p=partida(), principal=p.campos.find(c=>c.id===p.principal);
-    const sustentada=valida(fontes)&&CriteriosCasa.corresponde(d[p.principal],principal?.resposta);
-    return {sustentada,comprada:sustentada&&fontes.some(a=>a.adquirida&&fontes.some(b=>b!==a&&valida([a,b])))};
+    const sustentada=valida(fontes)&&CriteriosCasa.respostaSustentavel(partidaId(),CASO,d);
+    const tres=CriteriosCasa.minimoFontes(partidaId(),CASO)===3;
+    const comprada=sustentada&&fontes.some(a=>a.adquirida&&(tres||fontes.some(b=>b!==a&&valida([a,b]))));
+    return {sustentada,comprada};
   }
   function perguntaHtml(){var p=partida();return p?'<div class="pergunta-mae"><b>'+escLocal(p.natureza)+' · pergunta da partida</b><p>'+escLocal(p.pergunta)+'</p></div>':'';}
 
@@ -180,7 +181,7 @@
     var p=partida(), adquiridas=ordemOpcoesCasa('registros',citaveis(eu));
     function campo(c){return '<label>'+escLocal(c.rotulo)+'<select class="selecao-toque" id="ded-'+escLocal(c.id)+'"><option value="">Toque para escolher…</option>'+ordemOpcoesCasa(c.id,c.opcoes).map(function(o){return opcao(o,o);}).join('')+'</select></label>';}
     const checks=adquiridas.map(x=>'<label><input type="checkbox" name="pista-usada" value="'+escLocal(x.id)+'"><span><b>'+escLocal(CriteriosCasa.origem(x.frag,CASO)+' · '+(x.hora||'—')+' · '+(x.coletiva?'Mesa':'Arquivo pessoal'))+'</b>'+escLocal(x.txt)+'</span></label>').join('');
-    return CriteriosCasa.botao()+'<span class="eyebrow">Decisão final · '+escLocal(p.natureza)+'</span><h2>O que os fatos permitem concluir?</h2>'+perguntaHtml()+'<div class="card deducao-card">'+p.campos.map(campo).join('')+'<p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+' Cite duas ou três observações. Uma resposta sem apoio fica registrada como hipótese.</p><details class="fontes-casa"'+(document.querySelector('.fontes-casa[open]')?' open':'')+'><summary>Citar registros · '+adquiridas.length+' disponíveis</summary>'+checks+'</details></div><p class="muted" style="text-align:center">Depois de enviar, você não poderá alterar a resposta.</p><button class="btn btn-ambar" onclick="enviarDeducao()">Enviar decisão final</button>';
+    return CriteriosCasa.botao()+'<span class="eyebrow">Decisão final · '+escLocal(p.natureza)+'</span><h2>O que os fatos permitem concluir?</h2>'+perguntaHtml()+'<div class="card deducao-card">'+p.campos.map(campo).join('')+'<p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+(CriteriosCasa.minimoFontes(partidaId(),CASO)===3?'':' Cite duas ou três observações.')+' Uma resposta sem apoio fica registrada como hipótese.</p><details class="fontes-casa"'+(document.querySelector('.fontes-casa[open]')?' open':'')+'><summary>Citar registros · '+adquiridas.length+' disponíveis</summary>'+checks+'</details></div><p class="muted" style="text-align:center">Depois de enviar, você não poderá alterar a resposta.</p><button class="btn btn-ambar" onclick="enviarDeducao()">Enviar decisão final</button>';
   };
 
   global.enviarDeducao=async function(){
@@ -253,7 +254,7 @@
     if(etapa===0){
       var campos=p.campos.map(function(c){return '<div class="card"><b>'+escLocal(c.rotulo)+'</b>'+escLocal(c.resposta)+'</div>';}).join('');
       var deducao=(STATE.v5?.deducoes||[]).find(x=>x.id===STATE.eu?.id);
-      var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Reveja a resposta principal e o vínculo entre as fontes')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
+      var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Reveja a conclusão e o vínculo entre as fontes')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
       var contagem=partidaId()==='sete'?'<div class="card"><b>6 convocados pelo portão</b><p>Equipe da casa já presente antes das chegadas.</p><b>1 presença fora dessas listas</b><p>As xícaras sugerem uso adicional. A reconstituição dos postos permite verificar o excedente.</p></div>':'';
       return CriteriosCasa.fecho()+'<span class="eyebrow">Desfecho · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2><div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+fundamento+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
     }

@@ -67,6 +67,8 @@
       f.F07.d+=' “'+a+'”';
     }
     if(!vid)return;
+    if(!f.F06.d.includes('Durante a chamada'))f.F06.d+=' Durante a chamada das 21h30, a respiração vinha de fora dos postos marcados.';
+    if(!f.F07.d.includes('Durante a chamada'))f.F07.d+=' Durante a chamada das 21h30, o vulto atravessou uma passagem fora dos postos marcados.';
     // A numeração relaciona a rouparia ao local vistoriado. Não contém o
     // nome do ocupante. Os controles anteriores continuam sem alteração.
     const lote='R'+(31+(Number(vid.slice(1))*17)%57);
@@ -119,6 +121,7 @@
     if(!s.sete.centrais.includes('F34'))s.sete.centrais.push('F34');
     mudar(p.sete,'confirmacao','Sete xícaras + ausência seletiva de poeira','Que combinação sugere uso doméstico fora da rotina declarada?');
     if (!vid) {
+      f.F02.d = 'Cozinha e corredor sem poeira. Nos demais cômodos, a equipe encontrou uma camada antiga de pó.';
       f.F21.d = f.F21.d.replace('21h11 Advogado','21h11 Morador');
       f.F07.t = 'O vulto após a volta da luz';
       mudar(p.apagao,'sinais','Respiração no escuro. A colher caiu antes e o vulto apareceu depois.','Que registro coincide com o apagão?');
@@ -160,7 +163,7 @@
     }
     observadores(f,vid);
     if(vid){
-      for(const id of ['F10','F11','F22','F34'])if(!s.sete.centrais.includes(id))s.sete.centrais.push(id);
+      for(const id of ['F06','F07','F10','F11','F22','F34'])if(!s.sete.centrais.includes(id))s.sete.centrais.push(id);
       if(!s.corpo.centrais.includes('F26'))s.corpo.centrais.push('F26');
       if(!s.corpo.centrais.includes('F10'))s.corpo.centrais.push('F10');
       p.apagao.pergunta='Que percurso é compatível com os relatos do apagão e as marcas encontradas depois?';
@@ -221,7 +224,7 @@
     perceber:'Confronte o registro de quem cuidava da casa com outra fonte de acesso, de uso ou de identidade.'
   };
   function objetivo(id,c){
-    if(c.variacao && id==='sete')return 'Mostre o uso do cômodo. Ligue um vestígio do local a uma verificação independente do uso. Uma posição no apagão responde a outra pergunta.';
+    if(c.variacao && id==='sete')return 'Cite três registros. Compare os postos ocupados com um relato do mesmo instante no apagão. Para identificar o cômodo em uso, confira a etiqueta da rouparia na vistoria.';
     if(c.variacao && id==='corpo')return 'Confronte o exame da cena com uma segunda verificação do objeto ou do que mudou.';
     if(c.variacao && id==='apagao')return 'Confronte uma observação feita no escuro com vestígios da passagem ou do seu destino.';
     if(c.variacao && id==='perceber')return 'Relacione o registro pessoal a outra pista sobre o vínculo, o acesso ou a rotina. O vínculo não prova a intenção.';
@@ -241,12 +244,6 @@
   };
   function paresCaso(id,c){
     const v=c.variacao.id;
-    if(id==='sete'){
-      const apoio=['F21'];
-      if(v!=='v01')apoio.push('F22');
-      if(['v01','v02','v03','v05','v06','v07','v08','v12','v13','v14','v15'].includes(v))apoio.push('F10');
-      return [['F34'],apoio];
-    }
     if(id==='apagao')return [['F06','F07'],['F10','F20','F22','F36']];
     if(id==='corpo'){
       const apoio=['F32'];
@@ -263,8 +260,21 @@
     }
     return pares[id];
   }
+  function minimoFontes(id,c){return id==='sete'&&c.variacao?3:2;}
+  function respostaSustentavel(id,c,respostas){
+    const p=c.partidas[id];
+    const campos=minimoFontes(id,c)===3?['localizacao','contagemReal']:[p.principal];
+    return campos.every(k=>corresponde(respostas[k],p.campos.find(x=>x.id===k)?.resposta));
+  }
   function confronto(id,c,citados){
     if(!Array.isArray(citados)||citados.length<2||citados.length>3||!Object.hasOwn(pares,id))return false;
+    const usadas=citados.filter(x=>c.fragmentos[x]);
+    // As pegadas vistas às 23h05 não datam a passagem. A vistoria situa o
+    // quarto em uso, a chamada situa o grupo e a testemunha observa o excedente.
+    if(minimoFontes(id,c)===3){
+      return usadas.includes('F34') && usadas.includes('F21') &&
+        (usadas.includes('F06') || usadas.includes('F07'));
+    }
     let [primeira,segunda]=c.variacao?paresCaso(id,c):pares[id];
     if(!c.variacao){
       if(id==='sete'||id==='apagao'){ // O vulto das 21h52 não situa ninguém no apagão.
@@ -272,7 +282,6 @@
       }
       if(id==='corpo'){primeira=['F18','F19'];segunda=['F04','F06','F07','F12','F20'];}
     }
-    const usadas=citados.filter(x=>c.fragmentos[x]);
     return usadas.some(a=>primeira.includes(a)&&usadas.some(b=>segunda.includes(b)&&origem(a,c)!==origem(b,c)));
   }
   let ultima='', final=null;
@@ -291,9 +300,9 @@
     if (!ultima || !g.MosaicoCaso) return '';
     if (!final) final=g.MosaicoCaso.fecharPartida();
     if(!final?.parecer)return '';
-    const estado={sustentado:'Parecer sustentado',rever:'Rever a conclusão',hipotese:'Hipótese em aberto'};
+    const estado={sustentado:'Parecer sustentado',rever:'Rever a conclusão',hipotese:'Hipótese em aberto',limite:'Limite demonstrado',pendente:'Conclusão suspensa'};
     const texto=String(final.parecer).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     return '<div class="quote"><b>Caderno de provas · '+(estado[final.estado]||'Parecer')+'</b><p>'+texto+'</p></div>';
   }
-  g.CriteriosCasa={preparar,corresponde,origem,objetivo,registros,confronto,iniciar,botao,fecho};
+  g.CriteriosCasa={preparar,corresponde,origem,objetivo,registros,minimoFontes,respostaSustentavel,confronto,iniciar,botao,fecho};
 })(window);
