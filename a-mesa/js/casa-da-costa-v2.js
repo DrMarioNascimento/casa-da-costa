@@ -121,7 +121,8 @@
     const j=STATE.jogadores.find(j=>j.id===d.id);
     const fontes=citaveis(j).filter(x=>Array.isArray(d.pistasUsadas) && d.pistasUsadas.includes(x.id));
     const valida=lista=>CriteriosCasa.confronto(partidaId(),CASO,lista.map(p=>p.frag));
-    const sustentada=valida(fontes);
+    const p=partida(), principal=p.campos.find(c=>c.id===p.principal);
+    const sustentada=valida(fontes)&&CriteriosCasa.corresponde(d[p.principal],principal?.resposta);
     return {sustentada,comprada:sustentada&&fontes.some(a=>a.adquirida&&fontes.some(b=>b!==a&&valida([a,b])))};
   }
   function perguntaHtml(){var p=partida();return p?'<div class="pergunta-mae"><b>'+escLocal(p.natureza)+' · pergunta da partida</b><p>'+escLocal(p.pergunta)+'</p></div>':'';}
@@ -252,7 +253,7 @@
     if(etapa===0){
       var campos=p.campos.map(function(c){return '<div class="card"><b>'+escLocal(c.rotulo)+'</b>'+escLocal(c.resposta)+'</div>';}).join('');
       var deducao=(STATE.v5?.deducoes||[]).find(x=>x.id===STATE.eu?.id);
-      var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Faltou ligar duas fontes à pergunta')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
+      var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Reveja a resposta principal e o vínculo entre as fontes')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
       var contagem=partidaId()==='sete'?'<div class="card"><b>6 convocados pelo portão</b><p>Equipe da casa já presente antes das chegadas.</p><b>1 presença fora dessas listas</b><p>As xícaras sugerem uso adicional. A reconstituição dos postos permite verificar o excedente.</p></div>':'';
       return CriteriosCasa.fecho()+'<span class="eyebrow">Desfecho · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2><div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+fundamento+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
     }

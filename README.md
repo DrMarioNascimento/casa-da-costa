@@ -10,11 +10,19 @@ Em A Mesa, a decisão pede registros pertinentes. No Solo, o arquivo acompanha a
 
 ### Caderno de provas
 
-Durante o jogo, abra **Caderno de provas**. Escolha uma via de investigação e consulte a primeira pista. Registre a hipótese e confira outra origem. Uma cópia custa uma ação e continua ligada à fonte original. Ao redigir o parecer, marque os registros usados e o grau de confiança. É possível corrigir a leitura inicial. A assinatura com uma única origem fica registrada como hipótese.
+Em A Mesa e no Solo, a prova exigida acompanha o cômodo, a duração e a ocorrência. Em A Noite, escolha o trecho da ata e alterne apresentação e contestação. Na primeira pergunta de O Impostor, abra **Reconstituir os clarões** e teste a hipótese de troca de ocupantes. As 18 tramas incluem uma contestação própria.
 
-Cada modalidade permite explorar 15 perguntas no mesmo caso. O Caderno registra o percurso no navegador do participante e tem pontuação própria. Abra **Histórico** para reler os pareceres. A opção **Reabrir o caso com outra pergunta** preserva o histórico. A limpeza dos dados do navegador apaga as anotações locais.
+Abra o Caderno durante a partida. Cada modalidade oferece quinze perguntas sobre a mesma ocorrência. Em **Outra pergunta**, escolha o que retomar. Em cada investigação há quatro caminhos. Consulte uma pista, formule uma hipótese e faça uma diligência independente ou cruze duas vias iniciais. Uma pista inconclusiva gasta tempo e conserva a origem. Uma conclusão sustentada vale três pontos no Caderno, com placar separado. Ao assinar, cite duas origens pertinentes. A devolutiva explica a lacuna se o par não for suficiente.
+
+Antes da primeira consulta, escolha o papel. O Investigador mapeia diligências, o Cético contesta a hipótese, o Arquivista verifica a procedência, o Cronista recupera uma consulta perdida e o Decisor registra uma minuta. A escolha fica sob controle de quem joga.
+
+A oficina oferece planta 2D, projeção 3D e alinhamento manual sobre a câmera. As três vistas têm os mesmos critérios de conclusão. O vídeo é opcional e local. Fechar a oficina ou ocultar a página encerra a câmera. A operação não adiciona uma segunda origem ao registro que motivou a inspeção.
+
+**Histórico** conserva os últimos 90 pareceres por navegador, caso, modalidade e participante. As anotações e a avaliação opcional ficam no aparelho e podem ser exportadas em JSON. Revise o conteúdo antes de compartilhar o arquivo. Limpar os dados do navegador remove o histórico local. As atas anteriores permanecem legíveis na migração.
 
 ### Verificação técnica
+
+O comando `node tests/medir-caderno.cjs` executa a C1 adaptada com estratégias determinísticas e gabarito conhecido. O resultado avalia a estrutura das decisões. O teste de câmera usa uma fonte simulada. A avaliação de uso com pessoas e em aparelhos físicos continua separada.
 
 Com as dependências instaladas por `npm ci`, rode `npm test`. Para exercitar as 18 tramas, execute também `node tests/imp-casa.cjs`. As verificações automatizadas usam dados de teste. Antes de ampliar o acesso, confira uma sala real com Mestre, participantes e telão, a reconexão por outro aparelho e a câmera em dispositivos compatíveis.
 

@@ -74,7 +74,7 @@
   V5.pontosQualidade = function(camposCorretos, principal, totalSecundarios, sustentada) {
     const total = Math.max(1, inteiro(totalSecundarios == null ? 4 : totalSecundarios));
     const acertos = clamp(inteiro(camposCorretos), 0, total);
-    return Math.round(24 * acertos / total) + (principal ? 10 : 0) + (sustentada ? 6 : 0);
+    return Math.round(24 * acertos / total) + (principal ? 10 : 0) + (principal && sustentada ? 6 : 0);
   };
 
   V5.pontosMoedas = function (moedas) {
@@ -193,7 +193,7 @@
     setTimeout(function () {
       if (document.querySelector('script[data-casa-costa-v2]')) return;
       var s = document.createElement("script");
-      s.src = "js/casa-da-costa-v2.js?v=20261217";
+      s.src = "js/casa-da-costa-v2.js?v=20261217-r4";
       s.dataset.casaCostaV2 = "1";
       s.onload=function(){
         if(document.querySelector('script[data-rotacao-casa]'))return;

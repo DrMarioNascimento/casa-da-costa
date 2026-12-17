@@ -298,31 +298,88 @@ const TESTES={
  corpo:"Qual fenômeno pode ser reproduzido sem uma pessoa presente?",
  perceber:"Que registro separaria uma omissão de uma decisão deliberada de esconder alguém?"
 };
+
+// As funções se invertem entre a ata e a resposta. O sorteio é estável
+// entre aparelhos. O silêncio de um colega não bloqueia a outra posição.
+// A frase escolhida define qual documento será confrontado na última leva.
+// O veredito está limitado ao trecho transcrito, não ao narrador do epílogo.
+const PONTOS={
+ sete:[['Ninguém estava na casa antes dos seis.','F22',1],['Sete xícaras foram usadas ao mesmo tempo.','F01',2],['A entrada pelo jardim está em condições de uso.','F34',0]],
+ cinco:[['O consumo ocorreu todos os dias.','F13',0],['Só o Morador gastou água.','F13',2],['O boiler só ligou nos dias de visita.','F14',1]],
+ apagao:[['O aviso de chegada localiza quem o recebeu às 21h30.','F29',2],['A sombra das 21h52 ocorreu no apagão.','F25',1],['A colher já tinha caído às 21h28.','F24',0]],
+ nome:[['A mensagem já existia antes da volta da luz.','F27',0],['O aparelho reproduziu uma ligação ao vivo ao reiniciar.','F27',1],['A anotação situa a pessoa na casa naquela noite.','F28',2]],
+ corpo:[['O terceiro degrau range sob peso.','F04',1],['A posição do relógio identifica quem encostou nele.','F20',2],['A parada do relógio exige uma causa mecânica.','F26',0]],
+ perceber:[['A falta de vistoria foi deliberada.','F35',2],['O término do vínculo incluiu vistoria.','F35',1],['O aviso chegou depois das 19h30.','F29',0]]
+};
+const MARGEM=['O trecho confirma a frase','O trecho contradiz a frase','O trecho é insuficiente para decidir'];
+function papelInicial(){
+ if(ata.papelInicial)return ata.papelInicial;
+ const participantes=(naMesa.length?naMesa:(SALA?.players||[]).map(p=>p.id)).slice().sort();
+ const minhaPosicao=Math.max(0,participantes.indexOf(meuUid()));
+ return (minhaPosicao+ORDEM.indexOf(partida))%2===0?'Apresentar':'Contestar';
+}
+function papelAtual(){
+ const primeiro=papelInicial();
+ return !ata.assinada?primeiro:primeiro==='Apresentar'?'Contestar':'Apresentar';
+}
+function ponto(){
+ return PONTOS[partida][ata.ponto||0][0];
+}
+function revisaoDaAta(){
+ const acao=papelAtual(), pontoAtual=ponto();
+ const [,id,correta]=PONTOS[partida][ata.ponto||0], documento=banco()[id];
+ const confronto=fase==='resultado'?
+   `<p>Na margem · ${esc(ata.margem||"Sem registro")}</p><p><b>${ata.margem===MARGEM[correta]?"Revisão fundamentada":"Ponto a rever"}</b> · ${esc(MARGEM[correta])}</p>`:
+   `<label class="campo">Que nota deixar na margem?<select id="margem"><option value="">Sem nota</option>${ordem(MARGEM,"margem").map(t=>`<option ${t===ata.margem?"selected":""}>${esc(t)}</option>`).join("")}</select></label>`;
+ return `<section class="quote" data-papel="${acao}"><b>${acao} · segunda leitura</b>
+  <p>Trecho em exame · “${esc(pontoAtual)}”</p>
+  <p>${acao==='Contestar'?'Procure o limite da afirmação. Qual registro enfraquece a leitura inicial?':'Volte à afirmação depois da objeção. Que parte da conclusão ainda é defensável?'}</p>
+  <p>Confira a transcrição de ${esc(documento.t)} · ${esc(documento.d)}</p>
+  ${confronto}
+  <p class="muted">Compartilhar é opcional. A nota fica na sua via da ata.</p></section>`;
+}
+function pautaLocal(){
+ if(ONLINE)return '<div class="quote">O Mestre escolheu o ponto de revisão desta noite.</div>';
+ return '<label class="campo">O que você quer rever?<select id="pauta">'+ORDEM.filter(valida).map(id=>'<option value="'+id+'" '+(partida===id?'selected':'')+'>'+esc(CASO.partidas[id].titulo)+'</option>').join('')+'</select></label>';
+}
 function formularioAta(){
  if(aberto<2)return "";
  if(ata.assinada){
-  return `<div class="quote"><b>Ata provisória</b><p>${esc(ata.hipotese)}</p><p>Alternativa · ${esc(ata.rival)}</p><p>Conferir · ${esc(ata.teste)}</p></div>`;
+  const resumo=`<div class="quote"><b>Ata provisória · ${esc(papelInicial())}</b><p>${esc(ata.hipotese)}</p><p>Alternativa · ${esc(ata.rival)}</p><p>Conferir · ${esc(ata.teste)}</p></div>`;
+  return resumo+(aberto===3?revisaoDaAta():'');
  }
- const campos=[["hipotese","Minha hipótese"],["rival","O que mais explicaria a cena?"],["teste","Que prova separaria as leituras?"]];
- return `<section class="quote"><h3>Antes da última leva</h3><p>${esc(TESTES[partida])}</p>`+
+ const acao=papelInicial();
+ const campos=acao==="Apresentar"
+  ?[["hipotese","O que você levaria à mesa?"],["rival","Que objeção alguém poderia fazer?"],["teste","Que prova separaria as leituras?"]]
+  :[["hipotese","Qual é a sua objeção?"],["rival","Como alguém defenderia a frase?"],["teste","O que faria você mudar de ideia?"]];
+ return `<section class="quote" data-papel="${acao}"><h3>${acao} · primeira leitura</h3><p>${esc(TESTES[partida])}</p>
+   <label class="campo">Que frase da minuta merece revisão?<select id="ponto-ata">${PONTOS[partida].map(([x],i)=>`<option value="${i}" ${(ata.ponto||0)===i?"selected":""}>${esc(x)}</option>`).join("")}</select></label>
+   <p class="muted">Os trechos estão em discussão. Escolha um para examinar e registre seu parecer individual. Na última leva, os papéis se invertem.</p>`+
  campos.map(([id,t])=>`<label class="campo">${t}<input type="text" data-ata="${id}" maxlength="180" value="${esc(ata[id])}"></label>`).join("")+
  `<div class="toolbar"><button class="btn btn-gold" id="assinar">Registrar ata provisória</button></div><p class="muted" role="status" id="retornoAta"></p></section>`;
 }
+function ligarMargem(){
+ const m=$("#margem");
+ if(m)m.onchange=()=>{ata.margem=m.value;salvar()};
+}
 function ligarAta(){
+ ligarMargem();
+ const pontoAta=$("#ponto-ata");
+ if(pontoAta)pontoAta.onchange=()=>{ata.ponto=Number(pontoAta.value);salvar()};
  document.querySelectorAll("[data-ata]").forEach(el=>el.oninput=()=>{ata[el.dataset.ata]=el.value;salvar()});
  document.querySelectorAll("[data-fonte]").forEach(el=>{el.disabled=estudo;el.onchange=()=>{ata[el.dataset.fonte]=el.value;salvar()}});
  const assinar=$("#assinar");
  if(assinar)assinar.onclick=()=>{
   const itens=["hipotese","rival","teste"].map(k=>String(ata[k]||"").trim().toLowerCase());
   if(itens.some(v=>!v)||new Set(itens).size!==3){$("#retornoAta").textContent="Registre a hipótese, uma interpretação diferente e a prova que falta.";return;}
-  ata.assinada=true;avancarTerco();salvar();renderDossie();
+  ata.papelInicial=papelInicial();ata.ponto=ata.ponto||0;ata.trecho=ponto();ata.assinada=true;avancarTerco();salvar();renderDossie();
  };
 }
 function citacao(){
  const opcoes=listaEmMesa().map(id=>[id,banco()[id].t+" · "+(banco()[id].h||"sem hora")]);
  return formularioAta()+`<p>${esc(CriteriosCasa.objetivo(partida,CASO))}</p>`+[["origemA","Primeira observação"],["origemB","Confronto independente"]].map(([id,t])=>
   `<label class="campo">${t}<select data-c="${id}"><option value="">Escolha o registro</option>${opcoes.map(([k,n])=>`<option value="${k}" ${respostas[id]===k?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`).join("")+
- `<label class="campo">Minha conclusão<select data-c="revisao"><option value="">Escolha uma posição</option>${["Mantenho a leitura","Retifico a leitura","Resta uma dúvida"].map(v=>`<option ${respostas.revisao===v?"selected":""}>${v}</option>`).join("")}</select></label>`;
+ `<label class="campo">Minha posição sobre a leitura inicial<select data-c="revisao"><option value="">Escolha uma posição</option>${["Mantenho a leitura","Retifico a leitura","Resta uma dúvida"].map(v=>`<option ${respostas.revisao===v?"selected":""}>${v}</option>`).join("")}</select></label>`;
 }
 function fontesValidas(){
  const {origemA:a,origemB:b}=respostas;
@@ -387,7 +444,7 @@ function renderInicio(){
  const p=pergunta(),ds=duracoes();
  app().innerHTML=`<section class="hero shell"><span class="eyebrow">MOSAICO · A NOITE</span><h1>A Casa da Costa</h1>`+
   `<p class="lead">O levantamento terminou. Agora os fatos precisam sustentar uma conclusão.</p>`+
-  `<div class="quote">A mesma noite. Os mesmos fatos. <b>O MOSAICO escolheu a pergunta desta reunião.</b></div>`+
+  pautaLocal()+
   `<div class="question"><b>${esc(p.natureza)} · pergunta-mãe</b><p>${esc(p.pergunta)}</p></div>`+
   `<p class="lead">${esc(p.titulo)}</p>`+
   `<h2>Extensão do dossiê</h2>${ONLINE?"<p class='muted'>Em sala, todos consultam os mesmos lotes e registram a própria leitura.</p>":""}<div class="toolbar">`+
@@ -398,7 +455,9 @@ function renderInicio(){
    `<button class="btn ${limite===30?"btn-gold":"btn-ember"}" data-ritmo="30">Sob pressão · 30 s</button>`+
   `</div>`+
   `<div class="toolbar"><button class="btn btn-gold" id="comecar">Abrir dossiê</button></div>`+
-  `<p class="muted">A próxima investigação receberá automaticamente a pergunta seguinte.</p></section>`;
+  `<p class="muted">Discuta a primeira leitura. Na última leva, quem apresentou passa a contestar e quem contestou assume a apresentação.</p></section>`;
+ const pauta=$("#pauta");
+ if(pauta)pauta.onchange=()=>{if(valida(pauta.value)){partida=pauta.value;renderInicio()}};
  document.querySelectorAll("[data-ritmo]").forEach(b=>b.onclick=()=>{limite=Number(b.dataset.ritmo);renderInicio()});
  document.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{duracao=b.dataset.dur;renderInicio()});
  $("#comecar").onclick=async()=>{
@@ -474,6 +533,7 @@ function renderDecisao(){
   `<div class="fields">${p.campos.map(c=>`<div class="campo"><label>${esc(c.rotulo)}</label><select data-c="${esc(c.id)}"><option value="">Selecione…</option>${ordem(c.opcoes,c.id).map(o=>`<option ${respostas[c.id]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}</div>`+
   `<div class="toolbar"><button class="btn btn-gold" id="enviar">Registrar conclusão</button><button class="btn btn-ghost" id="voltar">Voltar ao dossiê</button></div></main>`;
  document.querySelectorAll("[data-c]").forEach(s=>s.onchange=()=>{respostas[s.dataset.c]=s.value;salvar()});
+ ligarMargem();
  $("#enviar").onclick=finalizar;
  $("#voltar").disabled=!consultas;
  $("#voltar").textContent=consultas?"Rever o dossiê · uma consulta, tempo correndo":"Consulta utilizada";
@@ -529,7 +589,11 @@ function render(){
    derrubada recua pela cor assada e pelo risco, não por transparência. */
 const estilo=document.createElement("style");
 estilo.textContent=`
- [data-ata],[data-fonte],[data-c]{display:block;width:100%;min-height:44px;margin:5px 0 12px;border:1px solid #88764f;background:#171d24;color:#f8f3e2;border-radius:8px;padding:8px;font-size:16px}
+ #margem,#pauta,#ponto-ata,[data-ata],[data-fonte],[data-c]{display:block;width:100%;min-height:44px;margin:5px 0 12px;border:1px solid #88764f;background:#171d24;color:#f8f3e2;border-radius:8px;padding:8px;font-size:16px}
+ .quote[data-papel]{overflow-wrap:anywhere}
+ .quote[data-papel="Apresentar"]{border-left:4px solid var(--gold)}
+ .quote[data-papel="Contestar"]{border-left:4px solid var(--blue)}
+ #ponto-ata{white-space:normal;height:auto}
  .wave{display:grid;gap:9px;margin-bottom:14px}
  .wave>small{display:block;color:var(--gold);font:800 .7rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
  .fact.f-estrutural{border-left-color:var(--gold)}

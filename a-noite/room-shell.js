@@ -6,7 +6,7 @@ const ROT='mosaico_casa_ultima_partida_noite';
 const FORMAS={m:{emoji:'👨',label:'Bem-vindo'},f:{emoji:'👩',label:'Bem-vinda'},n:{emoji:'👥',label:'Tanto faz'}};
 const root=document.getElementById('app');
 let app,auth,db,roomCode='',roomData=null,players=[],unsubRoom=null,unsubPlayers=null,role='',pendingUser=null;
-let ritmo='automatico',localScreen='menu',ownPlayer=null,salaOpen=false;
+let pautaEscolhida='',ritmo='automatico',localScreen='menu',ownPlayer=null,salaOpen=false;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));}
 function init(){
@@ -36,9 +36,16 @@ function renderMenu(){
   document.getElementById('join').onclick=()=>{localScreen='join';renderJoin(false)};
 }
 
+function pautaNoite(){
+  const temas=['Contagem e ocupação','Duração da rotina','Trajeto no apagão','Identidade e gravação','Casa ou presença humana','O que passou despercebido'];
+  const sugerida=nextPartida();
+  return '<label class="room-label" for="pauta">O que a mesa vai rever?</label><select class="room-input" id="pauta">'+
+    ORDEM.map((id,i)=>'<option value="'+id+'" '+((pautaEscolhida||sugerida)===id?'selected':'')+'>'+temas[i]+(id===sugerida?' · próxima':'')+'</option>').join('')+'</select>';
+}
 function renderMasterGate(msg=''){
   localScreen='master-gate';
-  base('ÁREA DO MESTRE','Abrir uma mesa',`<span class="room-section-label">Como as rodadas devem avançar?</span><button class="room-rhythm ${ritmo==='automatico'?'on':''}" data-r="automatico"><b>AUTOMATICAMENTE · RECOMENDADO</b><span>O jogo avança quando todos terminam.</span></button><button class="room-rhythm ${ritmo==='conduzido'?'on':''}" data-r="conduzido"><b>COM MINHA LIBERAÇÃO</b><span>A Sala avisará quando for hora de avançar.</span></button>${msg?`<div class="room-error">${esc(msg)}</div>`:''}<div class="room-actions"><button class="btn btn-gold" id="openGoogle">Abrir com Google</button><button class="btn btn-ghost" id="back">Cancelar</button></div>`,'room-master-gate');
+  base('ÁREA DO MESTRE','Abrir uma mesa',`${pautaNoite()}<span class="room-section-label">Como as rodadas devem avançar?</span><button class="room-rhythm ${ritmo==='automatico'?'on':''}" data-r="automatico"><b>AUTOMATICAMENTE · RECOMENDADO</b><span>O jogo avança quando todos terminam.</span></button><button class="room-rhythm ${ritmo==='conduzido'?'on':''}" data-r="conduzido"><b>COM MINHA LIBERAÇÃO</b><span>A Sala avisará quando for hora de avançar.</span></button>${msg?`<div class="room-error">${esc(msg)}</div>`:''}<div class="room-actions"><button class="btn btn-gold" id="openGoogle">Abrir com Google</button><button class="btn btn-ghost" id="back">Cancelar</button></div>`,'room-master-gate');
+  document.getElementById('pauta').onchange=e=>{pautaEscolhida=e.target.value};
   document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ritmo=b.dataset.r;renderMasterGate()});
   document.getElementById('openGoogle').onclick=loginGoogle;
   document.getElementById('back').onclick=renderMenu;
@@ -63,7 +70,7 @@ async function createRoom(){
   try{
     const u=pendingUser||auth.currentUser;if(!u)throw new Error('Login Google não encontrado.');
     let c=code();for(let i=0;i<8;i++){const s=await db.collection('noite').doc(c).get();if(!s.exists)break;c=code();}
-    const partidaId=nextPartida();
+    const partidaId=ORDEM.includes(pautaEscolhida)?pautaEscolhida:nextPartida();
     await db.collection('noite').doc(c).set({ativa:true,fase:'sala',vez:0,modo:'sem-telao',ritmo,mestreUid:u.uid,criadaEm:firebase.firestore.FieldValue.serverTimestamp(),criadaEmMs:Date.now(),formato:'cheia',v3:true,partidaId,caseId:'casa-da-costa'});
     markPartida(partidaId);role='master';roomCode=c;roomData={ativa:true,fase:'sala',modo:'sem-telao',ritmo,mestreUid:u.uid,partidaId,caseId:'casa-da-costa'};
     localScreen='master-orientation';renderMasterOrientation();
@@ -157,9 +164,9 @@ function launchOnline(){
   if(window.__MOSAICO_NOITE_LAUNCHED)return;window.__MOSAICO_NOITE_LAUNCHED=true;
   window.MosaicoSala={online:true,role,roomCode,roomData,players,auth,db};const id=roomData.partidaId||'sete',idx=ORDEM.indexOf(id);
   try{localStorage.setItem(ROT,ORDEM[(idx-1+ORDEM.length)%ORDEM.length]);}catch(e){}
-  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217';document.body.appendChild(s)});
+  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r4';document.body.appendChild(s)});
 }
-function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217';document.body.appendChild(s)});}
+function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r4';document.body.appendChild(s)});}
 window.addEventListener('beforeunload',()=>{if(unsubRoom)unsubRoom();if(unsubPlayers)unsubPlayers();});
 init();
 })();

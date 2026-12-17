@@ -184,11 +184,32 @@ test('Casa · um confronto possível para cada pergunta e origens repetidas sem 
   assert.equal(cc.confronto('nome',c,['F09','F27']),true);
   assert.equal(cc.confronto('nome',c,['F08','F27']),false);
   assert.equal(cc.confronto('sete',c,['F01','F02','F03']),false);
-  assert.equal(cc.confronto('sete',c,['F06','F21']),true);
-  assert.equal(cc.confronto('sete',c,['F07','F21']),!!id);
-  assert.equal(cc.confronto('apagao',c,['F07','F21']),!!id);
+  assert.equal(cc.confronto('sete',c,['F06','F21']),!id);
+  assert.equal(cc.confronto('sete',c,['F07','F21']),false);
+  assert.equal(cc.confronto('apagao',c,['F07','F21']),false);
   if(id==='v08')assert.equal(cc.confronto('perceber',c,['F09','F35']),false);
  }
+});
+test('Mesa e Solo · 15 locais com vistoria e marca independente, sem transformar sombra em prova do cômodo',async t=>{
+ const {w,run}=ambiente(t);run('a-mesa/js/variacoes-casa.js');
+ const cc=w.CriteriosCasa;
+ for(const id of Object.keys(variantes.variacoes)){
+  const c=await w.CasaVariacoesSolo.preparar(original(),id);
+  const f=c.fragmentos;
+  assert.ok(cc.confronto('sete',c,['F34','F21']),id);
+  assert.ok(!cc.confronto('sete',c,['F06','F21']),id);
+  assert.equal(cc.confronto('sete',c,['F34','F22']),id!=='v01',id);
+  assert.ok(!cc.confronto('apagao',c,['F06','F21']));
+  assert.ok(cc.confronto('apagao',c,['F07','F20']));
+  assert.ok(cc.confronto('corpo',c,['F20','F32']));
+  assert.ok(!cc.confronto('corpo',c,['F20','F07']));
+  assert.equal(cc.confronto('corpo',c,['F20','F26']),id==='v01');
+  assert.match(f.F34.d,/Etiqueta R\d+/);
+  assert.ok(f.F21.d.includes(f.F34.d.match(/Etiqueta R\d+/)[0]));
+  assert.match(f.F06.d,/“/);assert.match(f.F07.d,/“/);
+  const antes=JSON.stringify(f);cc.preparar(c);assert.equal(JSON.stringify(f),antes);
+ }
+ run('a-mesa/js/mosaico-v5.js');assert.equal(w.MosaicoV5.pontosQualidade(3,false,3,true),24);
 });
 test('Solo · respostas lembradas, sem par de provas, não rendem a pontuação integral',async t=>{
  const {w,run,exec,el}=ambiente(t);
@@ -203,10 +224,10 @@ test('Solo · respostas lembradas, sem par de provas, não rendem a pontuação 
  exec('state.correct=state.caso.partidas.sete.campos.length;state.answers=Object.fromEntries(state.caso.partidas.sete.campos.map(c=>[c.id,c.resposta]));prepararPontuacao()');
  assert.equal(exec('state.pontuacao.qualidade'),14);
  const inicio=exec('state.relogios.decision.inicio');
- w.abrirMapa();escolher('F06');escolher('F21');
+ w.abrirMapa();escolher('F34');escolher('F21');
  assert.equal(w.provaSolo(),true);
  const salvo=JSON.parse(w.localStorage.getItem('mosaico_solo_costa_cloud'));
- assert.deepEqual(salvo.fontesDecisao,['F06','F21']);
+ assert.deepEqual(salvo.fontesDecisao,['F34','F21']);
  w.irParaDecisao();assert.equal(exec('state.relogios.decision.inicio'),inicio);
  for(const c of w.CASO.partidas.sete.campos)el('#f-'+c.id).value=c.resposta;
  w.finish();
@@ -228,4 +249,39 @@ test('Mesa · a consulta final chega sem compras e não duplica uma origem da m�
  w.STATE.jogadores[0].recibosCasa=[{id:'recibo',frag:'F06'}];
  el('#app').innerHTML=w.telaDeducao();
  assert.ok(el('[value="compra"]'));assert.ok(!el('[value="arquivo-F06"]'));assert.ok(!el('[value="recibo"]'));
+});
+test('Noite · escolha do trecho, inversão dos papéis, nota na margem e retorno ao resultado',async t=>{
+ const {w,run,el}=ambiente(t,'a-noite');
+ run('a-noite/noite-auto.js');await prox();
+ const ler=()=>JSON.parse(w.localStorage.getItem('mosaico_noite_costa_ata_v2'));
+ const pauta=el('#pauta');assert.equal(pauta.options.length,6);pauta.value='apagao';pauta.onchange();
+ el('#comecar').click();assert.equal(ler().partida,'apagao');
+ while(el('[data-mod]')){el('[data-mod]').click();await el('#moddone').onclick();}
+ assert.equal(el('[data-papel]').dataset.papel,'Apresentar');
+ const ponto=el('#ponto-ata');ponto.value='1';ponto.onchange();
+ for(const x of w.document.querySelectorAll('[data-ata]')){x.value=x.dataset.ata;x.oninput();}
+ el('#assinar').click();
+ assert.equal(el('[data-papel]').dataset.papel,'Contestar');
+ assert.match(el('[data-papel]').textContent,/21h52/);assert.match(ler().ata.trecho,/21h52/);
+ el('#margem').value='O trecho contradiz a frase';el('#margem').onchange();
+ el('#decidir').click();assert.equal(el('#margem').value,'O trecho contradiz a frase');
+ el('#enviar').click();assert.match(el('#app').textContent,/Revisão fundamentada/);
+ el('#rever').click();assert.equal(el('#margem'),null);
+});
+test('Noite · dois aparelhos alternam as funções na mesma sala mesmo sem trocar mensagens',async t=>{
+ for(const [uid,primeira,segunda] of [['A','Contestar','Apresentar'],['B','Apresentar','Contestar']]){
+  const {w,run,el}=ambiente(t,'a-noite');
+  const sala={
+   onSnapshot:fn=>fn({exists:true,data:()=>({modsFeitos:['vidro','escuro']})}),
+   collection:n=>({onSnapshot:fn=>fn({docs:n==='jogadores'?[{id:'B'},{id:'A'}]:[]})})
+  };
+  w.MosaicoSala={online:true,roomCode:'TESTE',roomData:{criadaEmMs:778,partidaId:'cinco'},role:'player',
+    auth:{currentUser:{uid}},db:{collection:()=>({doc:()=>sala})}};
+  run('a-noite/noite-auto.js');await prox();
+  assert.equal(el('#pauta'),null);el('#comecar').click();
+  assert.equal(el('[data-papel]').dataset.papel,primeira);
+  for(const x of w.document.querySelectorAll('[data-ata]')){x.value=x.dataset.ata;x.oninput();}
+  el('#assinar').click();assert.equal(el('[data-papel]').dataset.papel,segunda);
+  assert.ok(!el('#decidir').disabled);
+ }
 });

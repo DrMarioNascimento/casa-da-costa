@@ -31,6 +31,49 @@
     f.resposta = certo;
     if (rotulo) f.rotulo = rotulo;
   }
+
+  // Diferenças observáveis do mesmo cômodo em dois momentos. A conferência
+  // posterior é uma nova vistoria. O alcance da conclusão varia com o caso.
+  const inventario = {
+    v01:'No teste do relógio de corda, um tranco no móvel reproduziu a parada dos ponteiros.',
+    v02:'A ficha de retirada indica a gaveta da sala de mapas. A equipe encontrou nela a capa vazia da carta.',
+    v03:'O desenho da pilha de promissórias no catálogo do cofre difere da ordem encontrada pela equipe.',
+    v04:'A equipe pesou os mantimentos da despensa e conferiu o estoque de antes do apagão.',
+    v05:'A louça voltou à copa com uma xícara molhada por dentro e o encaixe da colher vazio na bandeja.',
+    v06:'O armário de medicação estava lacrado. A ficha de distribuição situava o último frasco na mesa de cabeceira do quarto norte.',
+    v07:'A equipe contou as páginas e alinhou a numeração com o canhoto que ficou no livro de registro.',
+    v08:'A equipe comparou as marcas dos dois lacres no inventário com o único envelope da mesa. A autorização de retirada não está nesta folha.',
+    v09:'A equipe testou a chave da entrada de serviço. O recorte já não correspondia ao cilindro instalado.',
+    v10:'No teste de continuidade, o circuito do quarto sul só voltou a receber corrente ao religar a extensão no porão.',
+    v11:'A equipe encontrou a amarra da embarcação menor no cais, sem fibras cortadas.',
+    v12:'A sequência de páginas da pasta sobre a mesa tem uma lacuna de três números consecutivos.',
+    v13:'Na cópia do sensor de luz da sala de mapas há um pico breve às 21h30. O sensor não registra a origem da luz.',
+    v14:'A equipe tentou abrir a janela do norte pelo lado de fora. O trinco interno segurou a folha.',
+    v15:'No registro de luz do corredor superior, o foco se deslocou às 21h30 e se apagou. O circuito do teto estava sem energia.'
+  };
+  // O relato oral e o campo visual não identificam a pessoa. As duas
+  // testemunhas preservam a posição e o sentido que usaram em cada variante.
+  function observadores(f,vid){
+    if (!f.F06.d.includes('“')) {
+      const a=vid==='v13'?'Quis saber se alguém ia tocar nos papéis. Ouvi o ar entrar e sair muito perto. Não ouvi um nome.':
+        vid==='v06'?'Parei no degrau para escutar. Ouvi o ar entrar e sair, sem uma palavra.':
+        'Parei de anotar e prendi a respiração. O som continuou. Dali não dava para ver o rosto.';
+      f.F06.d+=' “'+a+'”';
+    }
+    if (!f.F07.d.includes('“')) {
+      const a=vid==='v14'?'Eu acompanhava a janela, de frente para a claridade. Perdi o contorno assim que saiu dali.':
+        vid?'Estava de olho na passagem. Contra a luz eu via o movimento, sem distinguir as feições.':
+        'Quando vi o movimento, conferi meu relógio. Não vi quem estava ali durante a falta de luz.';
+      f.F07.d+=' “'+a+'”';
+    }
+    if(!vid)return;
+    // A numeração relaciona a rouparia ao local vistoriado. Não contém o
+    // nome do ocupante. Os controles anteriores continuam sem alteração.
+    const lote='R'+(31+(Number(vid.slice(1))*17)%57);
+    if(!f.F21.d.includes('Rouparia ·'))f.F21.d+=' Rouparia · na chamada, a encarregada relatou que encontrou um jogo de cama usado na caixa de coleta de hoje cedo. Etiqueta '+lote+'. A folha de troca não indica o cômodo nem o nome.';
+    if(!f.F34.d.includes('Etiqueta '))f.F34.d+=' Etiqueta '+lote+' na cabeceira, usada apenas para a roupa de cama deste cômodo.';
+    if(inventario[vid]&&!f.F32.d.includes(inventario[vid]))f.F32.d+=' '+inventario[vid];
+  }
   function preparar(c) {
     if (!c || !c.partidas?.sete || !c.fragmentos?.F21 || !c.relacoes) return c;
     const {partidas:p, fragmentos:f, selecao:s} = c;
@@ -115,6 +158,15 @@
         p.perceber.revelacao='A caderneta documenta o apoio. A promessa só é conhecida depois, no relato de encerramento. '+p.perceber.revelacao;
       }
     }
+    observadores(f,vid);
+    if(vid){
+      for(const id of ['F10','F11','F22','F34'])if(!s.sete.centrais.includes(id))s.sete.centrais.push(id);
+      if(!s.corpo.centrais.includes('F26'))s.corpo.centrais.push('F26');
+      if(!s.corpo.centrais.includes('F10'))s.corpo.centrais.push('F10');
+      p.apagao.pergunta='Que percurso é compatível com os relatos do apagão e as marcas encontradas depois?';
+      p.apagao.campos.find(x=>x.id==='movimento').rotulo='Que deslocamento os registros ajudam a reconstituir?';
+      f.F21.t='Conferência dos postos e da rouparia';
+    }
     p.cinco.pergunta='Há quanto tempo os registros apontam uma mudança regular no uso da casa?';
     for (const pergunta of Object.values(p)) for (const campo of pergunta.campos) opcoes(campo);
     return c;
@@ -133,7 +185,10 @@
   function origem(id,c) {
     const v=c?.variacao?.id;
     if (v==='v08' && ['F09','F35'].includes(id)) return 'Protocolo do cartório';
-    if (v && id==='F20') return 'Vistoria das 21h36';
+    if (v && id==='F20') return 'Exame da cena';
+    if (v && id==='F21') return 'Chamada e controle da rouparia';
+    if (v && id==='F06') return 'Escuta no escuro';
+    if (v && id==='F07') return 'Testemunho em contraluz';
     if (v && id==='F09') return c.fragmentos.F09.t;
     if (v && id==='F14') return 'Registro de uso';
     if (v && id==='F35') return c.fragmentos.F35.t;
@@ -150,11 +205,11 @@
     perceber:  [['F35'],['F09','F11','F14','F34']]
   };
   const arquivo = {
-    sete:     ['F01','F02','F06','F10','F13','F19','F21','F34'],
+    sete:     ['F01','F02','F06','F07','F10','F11','F13','F19','F21','F22','F34'],
     cinco:    ['F02','F03','F09','F13','F14','F33','F35'],
     apagao:   ['F06','F07','F10','F15','F16','F20','F21','F22','F24','F25'],
     nome:     ['F08','F09','F13','F27','F28','F35'],
-    corpo:    ['F04','F06','F07','F12','F19','F20','F26','F32'],
+    corpo:    ['F04','F06','F07','F10','F12','F19','F20','F26','F32'],
     perceber: ['F09','F11','F13','F14','F33','F34','F35']
   };
   const objetivos = {
@@ -166,14 +221,51 @@
     perceber:'Confronte o registro de quem cuidava da casa com outra fonte de acesso, de uso ou de identidade.'
   };
   function objetivo(id,c){
+    if(c.variacao && id==='sete')return 'Mostre o uso do cômodo. Ligue um vestígio do local a uma verificação independente do uso. Uma posição no apagão responde a outra pergunta.';
+    if(c.variacao && id==='corpo')return 'Confronte o exame da cena com uma segunda verificação do objeto ou do que mudou.';
+    if(c.variacao && id==='apagao')return 'Confronte uma observação feita no escuro com vestígios da passagem ou do seu destino.';
+    if(c.variacao && id==='perceber')return 'Relacione o registro pessoal a outra pista sobre o vínculo, o acesso ou a rotina. O vínculo não prova a intenção.';
     if(!c.variacao && id==='corpo')return 'Distinga o que a estrutura explica do que indica atividade humana.';
     if(!c.variacao && id==='perceber')return 'Compare a verificação que ficou pendente com um sinal de uso ou acesso.';
     return objetivos[id]||'';
   }
   function registros(id,c){return (arquivo[id]||[]).filter(x=>c.fragmentos[x]);}
+  // Somente as combinações que dizem respeito ao campo principal recebem
+  // o bônus. Uma pista verdadeira sobre outro cômodo não serve de corroboração.
+  const provaDeConhecimento={
+    v01:['F09','F14','F34'],v02:['F09','F11','F34'],v03:['F09','F11','F14','F34'],
+    v04:['F09','F11','F14'],v05:['F09','F14','F34'],v06:['F09','F14'],
+    v07:['F09','F11','F34'],v08:['F11','F14','F34'],v09:['F09','F14'],
+    v10:['F09','F11','F14','F34'],v11:['F09','F11','F14'],v12:['F09','F11','F14','F34'],
+    v13:['F09','F14'],v14:['F09','F14'],v15:['F09','F14','F34']
+  };
+  function paresCaso(id,c){
+    const v=c.variacao.id;
+    if(id==='sete'){
+      const apoio=['F21'];
+      if(v!=='v01')apoio.push('F22');
+      if(['v01','v02','v03','v05','v06','v07','v08','v12','v13','v14','v15'].includes(v))apoio.push('F10');
+      return [['F34'],apoio];
+    }
+    if(id==='apagao')return [['F06','F07'],['F10','F20','F22','F36']];
+    if(id==='corpo'){
+      const apoio=['F32'];
+      if(v==='v01')apoio.push('F26');
+      if(['v04','v08','v09','v10','v11','v14','v15'].includes(v))apoio.push('F10');
+      return [['F20'],apoio];
+    }
+    if(id==='perceber')return [['F35'],provaDeConhecimento[v]||['F34']];
+    if(id==='cinco'){
+      const apoio=['F14','F33'];
+      if(['v01','v03','v05','v08','v09','v10','v11'].includes(v))apoio.push('F09');
+      if(['v01','v03','v05','v08','v11','v12','v14'].includes(v))apoio.push('F35');
+      return [['F13'],apoio];
+    }
+    return pares[id];
+  }
   function confronto(id,c,citados){
     if(!Array.isArray(citados)||citados.length<2||citados.length>3||!Object.hasOwn(pares,id))return false;
-    let [primeira,segunda]=pares[id];
+    let [primeira,segunda]=c.variacao?paresCaso(id,c):pares[id];
     if(!c.variacao){
       if(id==='sete'||id==='apagao'){ // O vulto das 21h52 não situa ninguém no apagão.
         primeira=['F06'];segunda=id==='sete'?['F21']:['F10','F21','F22','F36'];

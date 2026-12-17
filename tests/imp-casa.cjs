@@ -2,7 +2,7 @@
 const fs=require('node:fs'), path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const src=fs.readFileSync(path.join(__dirname,'../o-impostor/mesa.html'),'utf8');
 const js=src.split('<script>\n(function(){')[1].split('</script>')[0];
-const out='window.z={EU_PAPEL,PARTIDA,P_R2,ACOMP,SLOT_DE,IMPOSTOR_R2,argumentos,apostas,respostas,livroCasa,pistasVistas,pontosDe,alcancaC4,provasAta,registrarFonte,recuperaRegistro,telaAtaCasa,iniciarFinal,telaArgumento,ROTEIROS,M:MATRIZ_C4[P_R2],T,FUNDO_M,sustentaAta,pontosArgumento,tagDe,papelProibido,setCap(n){capitulo=n},pintarEpilogo,resumoPartida,salvarLivro,lerLivro,reabrirOpcoes};})();';
+const out='window.z={EU_PAPEL,PARTIDA,P_R2,ACOMP,SLOT_DE,IMPOSTOR_R2,argumentos,apostas,respostas,livroCasa,pistasVistas,pontosDe,alcancaC4,provasAta,registrarFonte,recuperaRegistro,telaAtaCasa,iniciarFinal,telaArgumento,ROTEIROS,M:MATRIZ_C4[P_R2],alternativasRevisao,REVISOES_CASA,T,FUNDO_M,sustentaAta,pontosArgumento,tagDe,papelProibido,setCap(n){capitulo=n},pintarEpilogo,resumoPartida,salvarLivro,lerLivro,reabrirOpcoes};})();';
 const run=new vm.Script('(function(){'+js.replace('pintarGrupo();pintarListaPriv();\n})();',out),{filename:'mesa.html'});
 function memory(){
   const map=new Map;
@@ -19,7 +19,7 @@ function setup(search,storage=memory(),hostname="localhost"){
     });
     return objects.get(id);
   }
-  const document={...el('$'),createElement:el,body:el('body'),head:el('head')};
+  const document={...el('$'),createElement:id=>id==='span'?{textContent:'',get innerHTML(){return this.textContent.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}}:el(id),body:el('body'),head:el('head')};
   const w={URLSearchParams,URL,document,location:{search,hostname,pathname:'/o-impostor/mesa.html'},console,sessionStorage:storage,localStorage:storage,navigator:{},setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},addEventListener(){},getComputedStyle:()=>({})};
   w.window=w;run.runInNewContext(w);
   return {w,z:w.z,el};
@@ -30,6 +30,7 @@ function setup(search,storage=memory(),hostname="localhost"){
   assert.notEqual(real.z.P_R2,16);
   assert.ok(setup('?teste=1&p=16').w.__oiMesa);
 }
+const posicoes=[0,0,0];
 for(let i=1;i<=18;i++){
   const {z,el}=setup('?teste=1&forma=n&partida=noite'+i+'&p='+i);
   assert.equal(z.P_R2,i);assert(!z.papelProibido(i,z.EU_PAPEL));
@@ -61,12 +62,23 @@ for(let i=1;i<=18;i++){
   z.respostas.final=['impostor','ajudante'].map(tipo=>({tipo,confianca:'certeza',certa:true}));
   assert.equal(z.resumoPartida().tot,0);assert(!z.sustentaAta('impostor'));
   z.livroCasa.ata=['r','c'];z.livroCasa.ajuda='a';z.telaAtaCasa();
+  assert.equal(z.sustentaAta('impostor'),false);
+  assert.equal(z.sustentaAta('ajudante'),true);
+  assert.deepEqual([...z.alternativasRevisao()].sort(),[1,2,3]);
+  assert.equal(new Set(z.REVISOES_CASA[i]).size,4);
+  const tamanhos=z.REVISOES_CASA[i].slice(1).map(v=>v.length);
+  posicoes[tamanhos.slice().sort((a,b)=>a-b).indexOf(tamanhos[0])]++;
+  assert(el('#fechoCorpo').innerHTML.includes(z.REVISOES_CASA[i][0]));
+  z.livroCasa.revisao=2;
+  assert.equal(z.sustentaAta('impostor'),false);
+  z.livroCasa.revisao=1;assert.equal(z.sustentaAta('impostor'),true);
   el('#assinarCasa').onclick();
   assert.equal(z.resumoPartida().tot,20);
   el('#irPlacar').onclick();assert(el('#fechoCorpo').innerHTML.includes('Identificação apoiada'));
   el('#irEpilogo').onclick();el('#fimJogo').onclick();
   assert(el('#fechoCorpo').innerHTML.includes('Reabrir este caso'));
 }
+assert.ok(posicoes.every(x=>x>=4&&x<=8),'O tamanho da alternativa não pode entregar o teste correto.');
 const skip=setup('?teste=1&p=16').z;
 skip.setCap(6);for(const id of ['depoimentos','caderno','acareacao','farol'])skip.recuperaRegistro(id);
 assert.equal(skip.livroCasa.resgates,3);assert(!skip.livroCasa.fontes.farol);

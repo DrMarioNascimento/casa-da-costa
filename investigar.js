@@ -116,386 +116,594 @@
     "casa": [
       [
         "Quem entrou pela frente?",
-        "O porteiro conferiu os convites. Na cozinha ficaram sete xícaras e, no balcão, um maço de canhotos.",
+        "Na copa ficaram sete xícaras. O porteiro recolheu um canhoto por visitante e separou os crachás da equipe.",
         "Entraram seis convidados. A equipe já estava na casa.",
-        "Entraram cinco convidados e um integrante da equipe.",
-        "Há seis canhotos de convite rasgados na entrada. Os crachás do serviço ficam em outra caixa.",
-        "«Conferi seis convites, um por pessoa. O pessoal da casa já tinha posto a mesa.»",
-        "O turno da equipe começou antes da primeira das seis chegadas anotadas no portão.",
-        "Ao separar as vias do porteiro das cópias da cozinha, sobram seis convites usados, um por nome.",
-        "Entraram sete convidados. Dois usaram o mesmo convite."
+        "Entraram seis convidados e depois chegou a equipe.",
+        "Há seis canhotos distintos, cada um com o carimbo de entrada da noite.",
+        "“Eu já servia chá aos funcionários antes de abrirem o portão aos convidados.”",
+        "O contador manual do porteiro avançou seis vezes na lista de convocados. Nenhuma reentrada nessa coluna.",
+        "Ao alinhar a foto da cozinha à do portão pelo relógio comum, a equipe aparece reunida antes da primeira chegada.",
+        "Entraram sete convidados. A equipe já estava na casa."
       ],
       [
-        "Qual horário a louça permite recuperar?",
-        "Na ficha da copa, uma gota cobriu o nome da tarefa ao lado das 17h. Havia louça e café no balcão.",
-        "A lavagem da última leva de louça.",
-        "O serviço da última rodada de café.",
-        "Ao lado da hora lê-se «fim da lavagem». As bases estão molhadas em graus diferentes.",
-        "«Recolhi a louça em duas viagens. Olhei o relógio quando terminei de lavar a segunda leva.»",
-        "A ficha recebe uma hora por turno, no fim da lavagem. Os pedidos de café ficam sem horário.",
-        "Lavar no fim do turno duas peças usadas com horas de diferença deixa as duas pingando juntas.",
-        "O preparo da primeira rodada de café."
+        "Qual tarefa terminou às 17h?",
+        "Uma gota cobriu parte da linha das 17h na ficha da copa. A pessoa de plantão lavou a louça em duas levas e serviu chá em duas rodadas. Qual delas está na ficha?",
+        "A lavagem da última leva.",
+        "O serviço da última rodada.",
+        "Sob a gota restou a palavra “última”. Cada tarefa tem um campo próprio.",
+        "“Anotei a hora de encerrar a última leva. Agora já misturei o que fiz no balcão com o que fiz na pia.”",
+        "Na ficha, a linha molhada fica entre duas tarefas do setor de lavagem. O serviço de chá usa outra página.",
+        "Ao dobrar a folha pelas marcas antigas, a gota cai na coluna da pia. A coluna das bandejas fica do outro lado.",
+        "A lavagem da primeira leva."
       ],
       [
-        "Por onde passou o sapato com barro?",
-        "Uma pegada cruza a soleira da passagem lateral. A porta foi consertada e o chão, lavado.",
-        "Do jardim para dentro, depois da limpeza.",
-        "Da casa para o jardim, depois da limpeza.",
-        "A ponta da sola aponta para dentro. O barro recobre os riscos deixados pelo rodo.",
-        "«Quando guardei o rodo, a soleira estava limpa. Depois vi as marcas sumirem à medida que entravam na casa.»",
-        "Primeiro veio o conserto, depois a lavagem. Só então a chuva amoleceu a terra do jardim.",
-        "Entrar do jardim com as solas úmidas reproduz a sequência observada, da marca cheia às manchas cada vez menores.",
-        "Do jardim para dentro, durante o conserto."
+        "Quando se rompeu a tira do acesso?",
+        "A equipe usou duas fitas, uma azul e outra verde. Uma lacrou a caixa de ferramentas. A outra marcou {acesso}.",
+        "A tira azul se rompeu depois da vistoria.",
+        "A tira azul se rompeu durante a vistoria.",
+        "A metade que sobrou no acesso tem fios azuis e um rasgo transversal.",
+        "“Ao encerrar, deixei as duas fitas inteiras. Mais tarde achei uma rasgada no acesso. Não distingo essas cores.”",
+        "O registro de saída inclui a checagem das duas fitas intactas. A primeira ruptura registrada no acesso é posterior.",
+        "Só as fibras da amostra azul se ajustam ao fragmento preso no acesso.",
+        "A tira verde se rompeu depois da vistoria."
       ],
       [
         "Quando houve consumo de água?",
-        "O livro prevê visitas em dois dias da semana. A conta inclui água quente e fria.",
-        "Também houve consumo nos intervalos entre as visitas.",
-        "O consumo coincidiu com os dois turnos de visita.",
-        "As fotos do medidor mostram avanço entre a saída de uma visita e a véspera da seguinte.",
-        "«Anotei o medidor nas duas manhãs em que o portão ficou fechado. Na segunda, a leitura tinha subido.»",
-        "O aquecedor registrou fluxo de água em dois dias fora dos turnos de visita.",
-        "Descontar do total os litros medidos durante as visitas ainda deixa uma diferença positiva.",
-        "O consumo se concentrou no primeiro turno de visita."
+        "A agenda do Morador prevê duas visitas na semana em análise. Recupere o intervalo da leitura extra.",
+        "Na madrugada entre as visitas.",
+        "Na madrugada de uma visita em curso.",
+        "Duas fotos do mostrador, à 1h e às 2h da mesma data, registram avanço de dois litros.",
+        "“Recebi as chaves de volta no fim da tarde. A visita seguinte só começou depois do amanhecer.”",
+        "A faixa extra começa uma hora após a meia-noite. A leitura cresce antes das 2h.",
+        "Ajustar as fichas de acesso ao relógio oficial deixa a madrugada inteira entre as visitas.",
+        "Na tarde entre as visitas."
       ],
       [
-        "Qual semana abre a nova rotina de compras?",
-        "O livro de mantimentos foi dividido em três semanas. A estrela assinala a semana de referência, há cerca de {tempo}.",
-        "A semana assinalada com a estrela.",
-        "A semana anterior à da estrela.",
-        "A mancha cobre as datas diárias. O cabeçalho da semana e o novo total continuam legíveis.",
-        "«Foi na semana que marquei com uma estrela. Juntei os pedidos antes de passar a limpo.»",
-        "O primeiro total maior é o da semana de referência. Os pedidos foram somados no fechamento semanal.",
-        "Tanto iniciar o acréscimo no primeiro dia quanto no último permite reproduzir o total registrado naquela semana.",
-        "A semana seguinte à da estrela."
+        "Qual semana abre a série regular?",
+        "A estrela marca a semana de referência, há cerca de {tempo}. A equipe procura o início do trecho documentado de consumo regular de água. A primeira noite de ocupação segue incerta.",
+        "A semana da estrela, com consumo regular.",
+        "A semana anterior, com consumo regular.",
+        "A primeira cinta da série preservada tem uma estrela perfurada na borda. Os números da frente sumiram.",
+        "“No começo da série que me mostraram, a água corria todas as noites. Não vi as datas.”",
+        "Os primeiros sete registros completos trazem avanços em noites consecutivas. A coluna do calendário foi arrancada.",
+        "A marca lateral do rolo inicial coincide com o molde da estrela. O volume medido não aparece nesse recorte.",
+        "A semana da estrela, com um único consumo isolado."
       ],
       [
-        "Qual era a origem do áudio?",
-        "Ao voltar a luz, ouviu-se um nome perto do telefone. O aparelho inclui uma secretária, um viva-voz e um interfone.",
+        "Qual era a origem do áudio das 21h31?",
+        "Uma voz disse um nome quando a luz voltou. A mesma caixa liga três aparelhos.",
         "Uma gravação armazenada na secretária.",
         "Uma ligação recebida no viva-voz.",
-        "A fita guardada no aparelho contém a voz, inclusive um pequeno soluço antes do nome.",
-        "«Ouvi o clique da máquina e, pelo alto-falante, o mesmo soluço que eu já conhecia daquela fita.»",
-        "O registro telefônico aponta a última chamada antes do apagão. À volta da luz consta o reinício do aparelho.",
-        "Com a linha desconectada, religar o aparelho faz soar o mesmo soluço seguido do nome.",
+        "Na fita guardada na secretária há o mesmo nome e um estalo curto antes dele.",
+        "“Ouvi essa sequência de voz e estalo quando conferi uma mensagem antiga.”",
+        "A operadora registrou a última chamada antes do apagão. Não houve outra até as 22h.",
+        "O teste do histórico da central confirma que o canal de chamadas externas não abriu no retorno da luz.",
         "Uma chamada vinda do interfone."
       ],
       [
-        "O que se pode marcar na planta do salão?",
-        "O croqui da lareira traz uma cruz e a palavra «respiração». A legenda se perdeu.",
-        "A posição de quem ouviu o som durante o apagão.",
-        "A posição de quem respirava atrás do anteparo.",
-        "A cruz está do lado da poltrona, de onde o anteparo encobre a outra face da lareira.",
-        "«Desenhei a cruz onde eu estava. Parecia respiração, mas o som tanto podia vir do canto como do corredor.»",
-        "A cruz foi traçada ao refazer o trajeto de quem depôs. A busca pela origem do som veio depois.",
-        "Na posição marcada, uma respiração atrás do anteparo e outra no corredor parecem igualmente próximas.",
-        "A posição de quem respirava na entrada do corredor."
+        "O que significa a cruz na planta?",
+        "Durante o apagão, {ouvinte} ouviu uma respiração {posto}. O croqui da reconstituição conserva uma cruz e um círculo, sem legenda.",
+        "A posição de quem ouviu a respiração.",
+        "A posição de quem produziu o som.",
+        "A cruz se sobrepõe à marca de dois pés no piso. O círculo está um passo adiante. Não há nomes.",
+        "“Eu ouvia o ruído bem perto. Fiquei de pé no ponto marcado no chão, sem avançar.”",
+        "A cruz foi traçada sobre a marca de dois pés. O círculo corresponde ao passo seguinte. O desenho não identifica de quem eram os pés.",
+        "Na réplica, os fones de quem escuta ficam exatamente sobre a marca dos pés. O alto-falante pode ocupar lados opostos.",
+        "A posição de quem deu o passo seguinte."
       ],
       [
-        "Que período a anotação cobre?",
-        "A folha de diligência cita uma passagem pelo corredor. O apagão durou das 21h29 às 21h31.",
-        "Um avistamento às 21h52, depois da volta da luz.",
-        "Uma vigília das 21h29 às 21h52, sem interrupção.",
-        "A anotação «21h52» está na coluna de passagem. Os campos de início e fim de vigília estão vazios.",
-        "«Olhei o relógio quando a pessoa passou. Eram 21h52. Eu acabara de chegar ao corredor.»",
-        "Entre a volta da luz e a única observação registrada decorreram 21 minutos.",
-        "É possível sair do corredor, voltar por outro caminho e ainda passar pelo ponto indicado às 21h52.",
-        "Uma passagem às 21h31, anotada na folha às 21h52."
+        "O que o relato da janela permite registrar?",
+        "Na folha de ronda, {vigia} descreve um vulto que atravessou o campo de visão {visao}. O fornecimento caiu às 21h29 e voltou às 21h31. Que período o relato cobre?",
+        "Uma passagem às {hora}, {momento}.",
+        "Uma vigília contínua das 21h29 às 21h52.",
+        "A borda da fotografia mostra o visor do relógio às {hora}. As imagens vizinhas estão fora da cópia.",
+        "“Olhei para o meu pulso quando o corpo cruzou a luz. Marquei {hora}.”",
+        "A ronda contém uma única observação nesse ponto. As demais vêm de outro andar.",
+        "A reprodução do registro preserva uma passagem e um corte imediato na imagem, sem relógio visível.",
+        "Uma passagem às {outro}."
       ],
       [
-        "A quem se refere o nome na fita?",
-        "O nome ouvido na secretária eletrônica não aparece entre os convocados. Um trecho da fala está abafado.",
-        "A alguém citado numa lembrança da casa.",
-        "A quem deixou a mensagem na secretária.",
-        "Na etiqueta da fita lê-se «Recordações da casa». Antes do nome ouve-se «Lembra de quando…».",
-        "«Reconheci a voz. Era de outra pessoa, contando uma história antiga daqui e perguntando se eu me lembrava daquele nome.»",
-        "Na sequência gravada, a pessoa se apresenta, recorda um episódio da casa e só depois menciona o nome em questão.",
-        "Ao reduzir a velocidade, distinguem-se a saudação a outra pessoa e, antes do nome, a frase «naquele verão aqui na casa».",
-        "A quem a mensagem foi dirigida na abertura."
+        "Que vínculo temporal o nome estabelece?",
+        "O arquivo inclui {doc}. A equipe precisa avaliar o alcance do nome ouvido às 21h31, independentemente do conteúdo desse documento.",
+        "Uma menção anterior à reunião, sem comprovar presença às 21h31.",
+        "Uma menção anterior à reunião que situa a pessoa ali às 21h31.",
+        "O selo do arquivo sonoro, datado antes da reunião, cobre a emenda do trecho com o nome.",
+        "“Ouvi um nome pelo alto-falante. De onde eu estava não via quem passava pela sala.”",
+        "O campo de presença às 21h31 está vazio. O relatório da sala identifica o nome apenas como parte do áudio.",
+        "A marca de sincronismo da cópia coincide com a do registro de teste anterior à reunião.",
+        "Uma menção gravada na reunião, sem comprovar presença às 21h31."
       ],
       [
-        "Quantas pessoas viram a maçaneta?",
-        "O livro de ronda e uma folha avulsa descrevem o mesmo risco no metal.",
+        "Quantas pessoas viram o risco na maçaneta?",
+        "O livro de ronda e uma folha avulsa registram o mesmo corte no metal.",
         "Houve uma observação direta e um repasse.",
         "Houve duas observações em rondas distintas.",
-        "O livro traz um desenho assinado «vi na porta». A folha avulsa cita o número dessa página.",
-        "«Eu vi o risco e desenhei no livro. Quem preencheu a outra folha ficou na mesa, lendo por cima do meu ombro.»",
-        "A folha foi concluída antes que seu autor deixasse a mesa para a primeira ronda. A vistoria do colega já havia terminado.",
-        "Ao cobrir o desenho feito diante da porta, o autor da folha avulsa já não consegue indicar em que lado fica o risco.",
+        "No livro, o desenho inclui um decalque feito sobre o próprio metal.",
+        "“Copiei o que já estava no livro. Naquele turno não passei pela porta.”",
+        "O autor do livro abriu a porta e registrou a vistoria antes de qualquer outro relato.",
+        "Ao ocultar a página do livro, o autor da folha já não consegue indicar o lado do risco.",
         "Houve dois repasses de um relato anônimo."
       ],
       [
-        "Quando o copo tocou o móvel?",
-        "Um anel no tampo chama a atenção da equipe que arrumou a cama e encerou o móvel.",
-        "Depois da saída da equipe de limpeza.",
-        "Durante a aplicação da cera pela equipe.",
-        "O anel rompe a película já endurecida da cera nova. O centro também está encerado.",
-        "«Guardei os copos e saí com a equipe. A cera ainda estava mole e o tampo estava liso.»",
-        "A equipe saiu minutos após a aplicação. A cera leva mais de uma hora para formar a película que o anel rompeu.",
-        "Apoiar o copo na cera fresca forma uma borda grossa. Só a cera endurecida reproduz a fratura fina do anel.",
-        "Antes de a equipe começar a encerar."
+        "Quando se formou o anel no móvel?",
+        "A equipe encerou o tampo de um móvel {local}. Na vistoria seguinte havia a marca de um copo.",
+        "Após a saída da equipe, já na cera endurecida.",
+        "Antes da saída da equipe, já na cera endurecida.",
+        "O anel quebra a película de cera nova. A fratura tem bordas finas e secas.",
+        "“Saímos juntos quando a cera ainda cedia sob a ponta do pano.”",
+        "A cera leva uma hora para firmar. A equipe saiu cinco minutos depois de aplicar a última camada.",
+        "Apenas a cera já dura reproduz a fratura. Na cera fresca o vidro afunda.",
+        "Antes da saída da equipe, na cera fresca."
       ],
       [
-        "Quem podia notar a duplicação de compras?",
-        "Um pedido foi dividido entre entregas. A administração e o entregador guardaram vias diferentes.",
-        "A administração, ao comparar os totais do livro.",
-        "O entregador, ao comparar os totais no recibo.",
-        "A via do portão traz um volume e uma assinatura. O livro interno traz os totais antigos e novos.",
-        "«Eu só via o número do pacote. Deixava tudo na soleira e a administração somava os pedidos da semana.»",
-        "A administração fechava o total após a última entrega. Cada recibo externo cobria uma única remessa.",
-        "Com os recibos de uma rota, duas semanas de totais diferentes parecem iguais. O livro completo revela a duplicação.",
-        "Ambos, ao conferir o resumo semanal na entrega."
+        "Quem podia comparar as duas semanas?",
+        "A casa recebeu mantimentos em várias remessas. Uma funcionária organizou os papéis da administração. Um entregador guardou os seus. Quem recebeu dados suficientes?",
+        "Apenas a administração, pelo fechamento semanal.",
+        "A administração e o entregador, cada qual por sua via.",
+        "As páginas internas mostram, lado a lado, o total anterior e o atual.",
+        "“Fiz os dois fechamentos no escritório e arquivei as somas no mesmo livro.”",
+        "Cada recibo entregue ao motorista cobre só sua remessa. Há outros fornecedores no mesmo período.",
+        "Ao isolar a rota do entregador, duas semanas diferentes dão o mesmo recibo. O formulário dele não traz as outras remessas.",
+        "Apenas o entregador, pelo recibo de saída."
       ],
       [
         "Que registro acompanhou a entrega?",
-        "O arquivo de compras da casa reúne fichas de entrega, pedidos de favor e recibos de dívida. Recupere o documento ligado aos mantimentos.",
-        "Uma ficha com a relação de itens e o recebimento.",
-        "Um recibo com o valor da dívida e a quitação.",
-        "Na ficha constam os itens e a assinatura de recebimento. O espaço para a finalidade ficou em branco.",
-        "«Vi passar a sacola de uma mão para a outra. Quando cheguei, a conversa já tinha acabado.»",
-        "A anotação foi feita depois da entrega. O livro começa naquele dia, sem registro do acordo anterior.",
-        "Preencher a ficha para um favor, uma promessa ou uma dívida produz os mesmos itens e a mesma assinatura.",
-        "Um pedido com o nome e o compromisso de entrega."
+        "O arquivo contém notas de compra, pedidos de favor e recibos de dívida. Que documento seguiu com a sacola?",
+        "Uma lista de mantimentos com confirmação de recebimento.",
+        "Uma lista de mantimentos que só confirma o envio.",
+        "O fragmento superior identifica pão, leite e frutas. O rodapé está dobrado.",
+        "“Vi a pessoa receber e assinar a folha. Não consegui ler a parte de cima.”",
+        "O protocolo marcava “recebido” no fim do percurso. O sistema não reproduz o cabeçalho.",
+        "A faixa superior se ajusta ao modelo que enumera os produtos, sem espaço para declarar uma dívida.",
+        "Um recibo de quitação com confirmação de recebimento."
       ],
       [
-        "Que detalhe da pegada ajuda a separar os dois pares?",
-        "Há dois pares de sapatos para confronto e uma impressão parcial junto à passagem.",
-        "Um defeito de uso que ainda precisa ser recuperado.",
-        "A diferença de tamanho visível no contorno da sola.",
-        "As duas solas têm a mesma medida e desenho. A área do calcanhar, onde uma delas tem um corte, está borrada.",
-        "«Vendi os dois pares. Mesmo número, mesmo modelo. Depois consertei o salto de um deles.»",
-        "O catálogo registra dois pares idênticos na venda. O reparo em um calcanhar antecede a noite da reunião.",
-        "Sobrepor as impressões faz coincidir as bordas e os sulcos. A diferença fica na área perdida da marca original.",
-        "A diferença de modelo visível nos sulcos da sola."
+        "Como separar os dois pares no ensaio?",
+        "A oficina trouxe dois pares e uma impressão incompleta para testar o que uma pegada revela. As amostras do ensaio são independentes das marcas da casa.",
+        "Recuperar a região do calcanhar para comparar o desgaste.",
+        "Comparar o desgaste do calcanhar já visível.",
+        "Mesmo tamanho, mesmo desenho. Só uma das solas tem um corte no salto.",
+        "“Na impressão que recebi, faltava toda a parte de trás.”",
+        "A ficha de venda registra duas solas idênticas. Um reparo posterior alterou somente um dos saltos.",
+        "Uma máscara do trecho preservado deixa a ponta exposta e cobre o calcanhar inteiro.",
+        "Distinguir os pares pelos sulcos da ponta."
       ],
       [
-        "Qual vestígio veio depois da última visita?",
-        "O inventário reúne uma gravação, um lacre de papel no quarto de serviço e uma ficha da equipe de limpeza. Qual registro permite revisar a ocupação do cômodo?",
-        "A ruptura do lacre de uso do quarto.",
-        "A gravação que cita uma pessoa pelo nome.",
-        "No fim da visita, a equipe colou uma tira entre a cama feita e a cabeceira. Uma dobra do lençol usado atravessa a tira rasgada. Não há nome na roupa.",
-        "«Terminamos a limpeza antes de fechar a visita. Na manhã seguinte a cama estava desfeita e a tira rompida. Não vi quem dormiu ali.»",
-        "A gravação antecede a visita. A limpeza terminou com a cama lacrada. Na vistoria seguinte, o lacre estava rompido e a cama desfeita.",
-        "Na réplica, limpar o quarto e sair conserva o lacre posto ao final da visita. Usar os lençóis rompe a tira, qualquer que seja o ocupante.",
-        "A passagem da equipe de limpeza pelo quarto."
+        "Qual vestígio justifica rever o inventário?",
+        "A ata afirma que ninguém usou a cama {local} após a última visita. Qual vestígio permite contestar essa afirmação sem identificar o ocupante?",
+        "A ruptura da tira ligada ao lençol após a visita.",
+        "A ruptura da tira ligada ao lençol antes da visita.",
+        "Fibras do lençol atravessam uma tira de papel rasgada. A cama está arrumada e não há nome na roupa.",
+        "“Na saída do grupo, a cama ainda estava intacta. Só na manhã seguinte encontrei um vestígio novo, sem ver a pessoa.”",
+        "O inventário registra a ruptura da tira junto ao lençol. A gravação permanecia no arquivo com selo intacto. As datas não constam nessa lista.",
+        "Ao sincronizar os flashes, o vestígio novo aparece entre a saída do grupo e a manhã seguinte. O reflexo impede distinguir o objeto.",
+        "A quebra do lacre da gravação após a visita."
       ]
     ],
     "imp": [
       [
         "O que o vigia viu da lancha?",
-        "Três clarões iluminaram a janela. O vigia fez um esboço a cada clarão.",
+        "Três clarões iluminaram a janela. O vigia separou os esboços para conferir se reconhecia alguém.",
         "Um vulto no primeiro e no terceiro, sem traços do rosto.",
-        "Um vulto nos dois primeiros, de perfil no segundo.",
-        "Na folha, dois contornos sem feições ladeiam um quadro em branco.",
-        "“No primeiro clarão e no último vi um contorno. No do meio, a água cobriu o vidro. Não distingui rostos.”",
-        "O clarão do meio coincidiu com a passagem de uma onda diante da lancha.",
-        "Na posição do vigia, o contraluz deixa visível a cabeça, mas apaga as feições.",
-        "Um vulto nos dois últimos, sem traços do rosto."
+        "Um vulto nos dois primeiros, sem traços do rosto.",
+        "Nos desenhos preservados há apenas contornos. A numeração dos quadros saiu com a margem.",
+        "“Na primeira e na última vez havia alguém ali. No clarão do meio a onda me cobriu a vista.”",
+        "O sensor de sombra registra presença nas pontas da sequência. A onda coincidiu com o segundo clarão.",
+        "Da posição do vigia, a luz atrás do vidro apaga as feições até com o mar calmo.",
+        "Um vulto no primeiro e no terceiro, de perfil reconhecível."
       ],
       [
         "Quantas observações chegaram ao plantão?",
-        "No rádio e no livro de serviço aparece a mesma frase sobre a janela.",
+        "O rádio e o livro trazem uma frase idêntica sobre a janela. Reconstrua o caminho da informação.",
         "Uma observação transmitida e depois copiada no livro.",
         "Uma observação escrita e depois lida pelo rádio.",
-        "A frase consta no campo de mensagens recebidas, com o indicativo do farol.",
-        "“Eu estava na cabine sem janelas. Anotei o que ouvi do faroleiro.”",
-        "O áudio começa às 21h04. A página só foi aberta às 21h06.",
-        "Da mesa do livro, mesmo com a porta aberta, a parede encobre a janela vigiada.",
-        "Duas observações simultâneas de postos diferentes."
+        "O indicativo do farol consta da página e da fita. Os dois registram uma única observação, sem esclarecer a ordem.",
+        "“Só o faroleiro viu a janela. No plantão, guardamos o relato dele nos dois suportes.”",
+        "A gravação começou às 21h04. A página só foi aberta às 21h06.",
+        "Sincronizados pelo sino do cais, o áudio de rádio vem antes do primeiro risco na folha.",
+        "Duas observações independentes, uma após a outra."
       ],
       [
-        "A luz marca a saída de quem vigiava?",
-        "No ensaio, um assistente leva uma lanterna até a porta e depois sai pelo corredor.",
-        "A luz ficou junto à porta depois da saída.",
-        "A luz apagou junto à porta antes da saída.",
-        "A foto tirada após a saída mostra a lanterna acesa no apoio.",
-        "“Ouvi a porta bater e ainda via o mesmo círculo de luz na parede.”",
-        "O sensor da saída disparou aos 18 s. O ponto fixo sumiu aos 26 s.",
-        "A base cabe no apoio. Ali a lanterna acesa reproduz o círculo mesmo com o corredor vazio.",
-        "A luz acompanhou o assistente pelo corredor."
+        "A luz acompanhou a saída?",
+        "No ensaio, o assistente leva uma lanterna até a porta e sai. Compare o instante da saída com o último registro luminoso.",
+        "A luz ficou na porta depois da saída.",
+        "A luz apagou na porta antes da saída.",
+        "A foto da soleira mostra o assistente cruzando a linha aos 18 s. O apoio fica fora do quadro.",
+        "“Observei a porta até a luz sumir aos 26 segundos. Nem via o corredor.”",
+        "O sensor de saída disparou aos 18 s. A folha do sensor não registra iluminação.",
+        "O quadro final reproduz um facho na porta aos 26 s. O reflexo impede ver a passagem.",
+        "A luz parou na porta no instante da saída."
       ],
       [
-        "Quem pode ter usado o casaco no ensaio?",
-        "Duas pessoas cruzaram o corredor em momentos diferentes. O casaco de uma delas apareceu no vidro.",
-        "Ambas tiveram acesso ao casaco antes das travessias.",
-        "Só a dona teve acesso ao casaco antes das travessias.",
-        "O cabide fica no vestíbulo comum, fora dos armários individuais.",
-        "“As duas ficaram perto do cabide. Pelo vidro, só distingui a gola.”",
-        "O casaco foi pendurado antes da entrada das duas e recolhido após a última passagem.",
-        "As duas alcançam o cabide pela entrada comum e a gola cobre o queixo de ambas.",
-        "Só a visitante teve acesso ao casaco antes das travessias."
+        "Quem podia pegar o casaco no ensaio?",
+        "A dona e uma visitante cruzaram o corredor. A gola da peça aparece no vidro. Verifique a oportunidade de acesso antes de cada travessia.",
+        "As duas podiam pegar o casaco.",
+        "Só a dona podia pegar o casaco.",
+        "Na foto de preparação, a peça está no cabide comum do vestíbulo, fora dos armários.",
+        "“Deixei o casaco no cabide comum ao preparar a cena. Ficou ali até o começo das travessias.”",
+        "As duas entradas pelo vestíbulo antecedem a primeira travessia. Os trajetos passam rente ao suporte.",
+        "O ensaio de alcance confirma que as duas pessoas chegam ao cabide a partir do vestíbulo. O casaco ainda não foi colocado na réplica.",
+        "Só a visitante podia pegar o casaco."
       ],
       [
-        "Quais mangas reproduzem o clarão?",
-        "O ensaio compara três peças da casa com a faixa clara vista junto ao relógio.",
+        "Quais mangas reproduzem a faixa clara?",
+        "A oficina escolheu três tecidos entre lã, algodão, seda e linho. Exatamente dois produziram a faixa clara no ensaio do relógio.",
         "A de linho e a de algodão.",
         "A de algodão e a de lã.",
-        "As amostras de linho e algodão têm o mesmo brilho na foto. A lã ficou escura.",
-        "“A lã sumiu contra a parede. Das outras duas, não distingui nem a costura.”",
-        "O vídeo mostra faixas claras na primeira e na última provas. A lã entrou na segunda.",
-        "Repetido o clarão, só a manga de lã se confunde com o fundo escuro.",
-        "A de lã e a de linho."
+        "A manga de lã desaparece na chapa escura. As etiquetas das duas mangas claras estão fora de foco.",
+        "“Entreguei linho, lã e algodão. Levei a seda de volta antes do ensaio.”",
+        "A ordem de empréstimo inclui três mangas. A única devolvida sem uso foi a de seda.",
+        "Na posição do clarão, a lã se confunde com o fundo. As outras duas amostras, sem etiqueta, aparecem claras.",
+        "A de seda e a de algodão."
       ],
       [
-        "De onde a voz podia ser ouvida?",
-        "No ensaio, um ouvinte fica atrás da divisória. A mesma frase é dita em três postos.",
+        "De onde chegava a frase inteira?",
+        "No ensaio, três pessoas falam uma de cada vez. O ouvinte está atrás da divisória.",
         "Do corredor e da escada.",
         "Da escada e do pátio.",
-        "A fresta dá para o corredor, ao pé da escada. Uma porta maciça separa o pátio.",
-        "“Ouvi duas frases inteiras. Na vez de quem estava lá fora, só ouvi o vento.”",
-        "A gravação contém falas aos 5 e 15 s. O turno do pátio foi aos 10 s.",
-        "Com a porta fechada, a voz do pátio se perde. A frase chega com volume semelhante dos dois postos internos.",
+        "A fita na divisória conserva palavras completas aos 5 e aos 15 segundos. Aos 10 só há vento.",
+        "“Dei as deixas. Corredor aos 5, pátio aos 10 e escada aos 15. Usei protetores de ouvido.”",
+        "O registro de compreensão marca duas respostas exatas, aos 5 e aos 15 segundos.",
+        "A reprodução das luzes de chamada acende corredor, pátio e escada nessa ordem, a cada cinco segundos.",
         "Do pátio e do corredor."
       ],
       [
         "Quando se chega ao relógio a passo?",
-        "O ensaio começa no posto ao primeiro sinal. O segundo soa 12 s depois. Use o ritmo da planta.",
+        "O auxiliar parte de um posto de ensaio ao primeiro sinal. Compare o percurso marcado na planta com o prazo do segundo sinal.",
         "Um segundo depois do segundo sinal.",
         "Um segundo antes do segundo sinal.",
-        "A planta divide o trajeto em dois trechos consecutivos de 8 s e 5 s.",
-        "“Ao segundo sinal ainda me faltava um passo de um segundo.”",
-        "A partida ocorreu aos 40 s do ensaio. O sensor de chegada marcou 53 s.",
-        "Em três caminhadas no ritmo indicado, o cronômetro marcou 13 s.",
+        "A planta marca dois trechos consecutivos de 8 e 5 segundos, sem espera intermediária.",
+        "“Fui eu que acionei os sinais. Contei doze intervalos de um segundo entre os toques.”",
+        "A fita de áudio marca os sinais aos 40 e 52 segundos.",
+        "No ritmo indicado, três caminhadas completam o percurso em 13 segundos cada.",
         "No instante exato do segundo sinal."
       ],
       [
-        "Que rota o selo permite descartar?",
-        "Os três acessos da sala têm uma porta. O vigia fez uma vistoria antes da passagem e outra depois.",
-        "A passagem pelo jardim, na portinhola.",
-        "A passagem pelo corredor, na porta dupla.",
-        "A fita numerada une a portinhola ao batente. As duas fotos mostram as mesmas fibras intactas.",
-        "“Conferi a fita na portinhola nas duas vistorias. Estava inteira.”",
-        "As leituras do selo intacto na portinhola ocorreram aos 20 e 40 s. A passagem foi aos 32 s.",
-        "Abrir a portinhola rasga a fita de teste. Pela escada ou pelo corredor chega-se à sala sem tocá-la.",
-        "A passagem pela escada, na porta de serviço."
+        "Qual rota o selo exclui na maquete?",
+        "Três portas dão acesso à sala de ensaio. Abrir a porta selada rompe a fita de modo irreversível. A passagem ocorreu aos 32 segundos.",
+        "A portinhola do jardim.",
+        "A porta dupla do corredor.",
+        "A foto da montagem mostra o selo 6 sobre a junta da portinhola do jardim.",
+        "“Colei a fita 6 no acesso do jardim. Saí antes de começarem as passagens.”",
+        "A leitura do selo 6 indica integridade contínua entre os segundos 20 e 40. O aparelho não mostra o local.",
+        "A ampliação das duas vistorias que cercam a passagem confirma as mesmas fibras intactas no selo 6.",
+        "A porta de serviço da escada."
       ],
       [
         "Dá tempo de chegar antes do clarão?",
-        "Um assistente parte ao ouvir a voz. O clarão revela uma manga no destino aos 72 s. Compare os tempos a passo.",
+        "A oficina reproduz uma voz junto ao filtro e acende a luz no destino. Um auxiliar parte ao ouvir a voz e segue o caminho marcado, a passo.",
         "Faltariam dez segundos de caminhada.",
         "Sobrariam seis segundos de espera.",
-        "O mapa marca 16 s entre os pontos. A fita de áudio traz a deixa aos 66 s.",
-        "“Saí quando o contador mostrou 66. No clarão eu ainda estava longe da porta.”",
-        "A voz soa aos 66 s. O percurso previsto termina aos 82 s.",
-        "Na repetição sincronizada com a gravação, o assistente chega dez segundos depois do clarão.",
+        "A tira de controle traz a voz no segundo 66 e a faixa clara no 72.",
+        "“Fiz o caminho a passo antes do teste. Contei dezesseis batidas de um segundo.”",
+        "Na faixa de sincronização, seis segundos separam a voz do clarão.",
+        "A caminhada cronometrada, sem sinais de som ou luz, leva dezesseis segundos.",
         "Faltariam seis segundos de caminhada."
       ],
       [
-        "Que documento acompanhava a fala?",
-        "Ao ver o adendo, a Acompanhante disse “{fala}”. Ela deixou um objeto junto à pasta. Qual registro veio com ele?",
+        "Que registro veio com a fala?",
+        "Ao ler o adendo, a Acompanhante disse “{fala}” A sala tinha três pastas, cada uma com um registro diferente. Qual documento estava na mão dela?",
         "{origemBio}",
-        "Uma lista de convocados da reunião.",
-        "{objeto}",
-        "“Eu estava ao lado da pasta. Lembro deste detalhe. {objeto}”",
-        "A fotografia feita antes de recolher as listas de presença e as escalas já registra o objeto. {objeto}",
-        "Ao reconstruir a mesa, as marcas do objeto se alinham com a área reservada aos papéis pessoais. {objeto}",
-        "Uma cópia da escala de serviço."
+        "Uma lista de convocados.",
+        "No arquivo pessoal há {detalhe}. A imagem não mostra a leitura.",
+        "“Antes da reunião ela me mostrou um papel particular. Lembro de {detalhe}. Não assisti à leitura.”",
+        "No instante da fala, só a pasta pessoal tinha saído do armário. A lista e a escala foram retiradas depois.",
+        "O reflexo reconstituído na moldura mostra a pasta pessoal nas mãos dela ao falar. A dobra cobre o texto.",
+        "Uma escala de serviço."
       ],
       [
-        "Qual pergunta provocou a pausa?",
-        "A entrevista alternou entre assuntos da casa. A ata registra oito segundos de silêncio.",
+        "Depois de qual pergunta veio a pausa?",
+        "Na manhã seguinte, a entrevista inclui oito segundos sem voz. A Acompanhante já havia mencionado uma questão pessoal, {interesse}. Em que ponto ela parou de falar?",
         "A pergunta sobre o uso futuro do quarto.",
-        "A pergunta sobre o horário do apagão.",
-        "O traço que marca a pausa fica sob a linha “Quem vai morar aqui?”.",
-        "“Ela já me respondera sobre a luz. Quando perguntei onde ia dormir, baixou os olhos.”",
-        "O apagão foi discutido às 9h10, a moradia às 9h12 e a chave às 9h15. A pausa começou às 9h12.",
-        "Sincronizando o áudio com os lábios do entrevistador, o silêncio segue a palavra “quarto”.",
+        "A pergunta sobre a hora do apagão.",
+        "Na pauta, a luz aparece às 9h10, o quarto às 9h12 e a chave às 9h15.",
+        "“Eu controlava o tempo, sem ouvir as perguntas no fone. Anotei o silêncio às 9h12.”",
+        "O assunto da moradia fica entre a discussão sobre a luz e a entrega da chave. O índice atribui 9h12 à moradia.",
+        "O alinhamento dos relógios situa o início dos oito segundos sem voz às 9h12. A faixa das perguntas está isolada.",
         "A pergunta sobre a entrega da chave."
       ],
       [
-        "O que a tinta permite comparar?",
-        "Duas linhas azuis foram escritas durante o ensaio. A equipe recolheu três canetas numeradas.",
-        "As duas linhas são compatíveis com as canetas 1 e 3.",
-        "As duas linhas são compatíveis com as canetas 1 e 2.",
-        "As amostras das duas linhas e das canetas ímpares têm o mesmo tom. A outra é violeta.",
-        "“Só a segunda deixou um risco roxo ao lado das linhas azuis.”",
-        "No vídeo, a troca de cor ocorre na segunda das três amostras, feitas em ordem numérica.",
-        "Em papel igual, a caneta 2 destoa das duas linhas. As demais reproduzem o azul.",
-        "As duas linhas são compatíveis com as canetas 2 e 3."
+        "Que canetas são compatíveis com as duas linhas?",
+        "Durante o ensaio foram traçadas duas linhas azuis. Três canetas numeradas produziram amostras separadas. Compare a cor sem atribuir a escrita.",
+        "As canetas 1 e 3.",
+        "As canetas 1 e 2.",
+        "Na tira sem números, só a amostra central destoa do azul das duas linhas.",
+        "“A primeira e a última combinavam com as duas linhas. A do meio puxava para o roxo. Não vi os números.”",
+        "Os lacres foram abertos em ordem numérica crescente, uma amostra por caneta.",
+        "Ao encaixar os suportes nos três espaços, a caneta 2 ocupa o meio. A tira de tinta foi retirada para o teste.",
+        "As canetas 2 e 3."
       ],
       [
-        "A distração abriu tempo para a passagem?",
-        "No ensaio, um ruído faz a guarda desviar o olhar. Uma pessoa cruza o corredor.",
+        "A distração cobriu a passagem inteira?",
+        "No ensaio, um ruído faz a guarda voltar o olhar para fora. Uma pessoa cruza o corredor.",
         "A travessia começou e terminou durante o desvio.",
         "A travessia começou antes e terminou durante o desvio.",
-        "Na sequência de fotos, a guarda já olha para fora quando surge o primeiro pé e continua assim na saída.",
-        "“Quando me virei o corredor estava vazio. Voltei a olhar depois de ouvir a porta fechar.”",
-        "A guarda desviou o olhar dos 31 aos 39 s. Os sensores da passagem marcaram 33 e 38 s.",
-        "Repetindo os sinais gravados, sobram dois segundos antes da entrada e um após a saída.",
-        "A travessia começou durante e terminou após o desvio."
+        "Na câmera da guarda, o rosto vira no segundo 31 e volta no 39. A passagem fica fora do quadro.",
+        "“Observei os pés no corredor. Entraram no segundo 33 e saíram no 38. Não via a guarda.”",
+        "O sensor de entrada marca 33 s e o da saída, 38 s. Ambos cobrem a mesma travessia.",
+        "Ao sincronizar o espelho com os sinais de referência, a guarda deixa de ver o corredor dos 31 aos 39 s.",
+        "A travessia começou durante e terminou depois do desvio."
       ],
       [
-        "Qual foi a última posição observada?",
-        "A escala, o depoimento e a foto de uma ronda mencionam três pontos. Interessa a última visão antes do apagão.",
-        "O patamar da escada.",
-        "A porta do posto.",
-        "Na última chapa antes do escuro, o distintivo aparece junto ao corrimão do patamar.",
-        "“Vi a pessoa deixar o corredor e parar no alto dos degraus. A luz caiu em seguida.”",
-        "A escala indica o posto às 20h. Às 20h04 houve a visão no corredor e às 20h05 a foto na escada.",
-        "Do ângulo da última foto, só no patamar o distintivo fica alinhado com a curva do corrimão.",
-        "A entrada do corredor."
+        "Qual é a última posição observada no exercício?",
+        "A equipe simula uma ronda antes de cortar a luz. A escala, o depoimento e uma foto mencionam pontos diferentes. Onde a pessoa foi vista por último?",
+        "No patamar da escada.",
+        "Na porta do posto.",
+        "Na fotografia, o distintivo aparece ao lado do corrimão curvo do patamar. A borda com a hora está cortada.",
+        "“Vi a passagem no corredor antes de dispararem a câmera. Depois da foto a luz caiu. Não enxergava onde a pessoa tinha parado.”",
+        "A única curva do corrimão alinhada ao distintivo na foto fica no patamar. O desenho não tem sequência de horários.",
+        "O som da câmera situa o disparo entre a última visão no corredor e a queda da luz. O gravador não registra imagens.",
+        "Na entrada do corredor."
       ],
       [
         "Como registrar a decisão sobre o quarto?",
-        "A reunião precisa tratar da moradia e da responsabilidade pelo relógio. A secretaria confere o procedimento combinado.",
-        "Votar o uso do quarto em separado da questão do relógio.",
-        "Votar o uso do quarto junto com a questão do relógio.",
-        "A ordem do dia reserva uma cédula à moradia e outra ao relógio, ambas para hoje.",
-        "“Combinamos duas votações hoje. A do quarto poderia vir primeiro.”",
-        "A pauta prevê decisão sobre o quarto às 18h e abertura do debate sobre o relógio às 19h.",
-        "No ensaio da secretaria, a ata aceita fechar a votação da moradia com a do relógio ainda em aberto.",
-        "Adiar a votação do quarto até a decisão sobre o relógio."
+        "A Acompanhante disse “{privado}”. A reunião precisa tratar da moradia e da responsabilidade pelo relógio. Que procedimento a mesa combinou?",
+        "Votar o quarto em separado, inclusive antes do relógio.",
+        "Votar os dois assuntos em uma decisão única.",
+        "A secretaria forneceu uma cédula para o quarto e outra para o relógio. Nenhuma traz a ordem de votação.",
+        "“Podemos começar e concluir o tema do quarto antes de discutir o relógio. Não vi os formulários.”",
+        "O debate e a decisão sobre o quarto podem terminar às 18h. O assunto do relógio só entra em pauta às 19h.",
+        "O formulário de conferência aceita totais diferentes para os dois assuntos. A simulação não testa a ordem de votação.",
+        "Votar o quarto em separado, sempre depois do relógio."
       ]
     ]
   },
   "variantes": {
     "v01": {
-      "tempo": "cinco meses"
+      "tempo": "cinco meses",
+      "lugar": "quarto de serviço",
+      "local": "no quarto de serviço, atrás do jardim interno",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na sala, junto à lareira",
+      "acesso": "a porta externa do quarto de serviço",
+      "pista": "Par de pegadas no jardim que entra e não sai, rumo à porta do quarto de serviço, com numeração distinta da dos presentes.",
+      "doc": "a ficha de pagamentos",
+      "visao": "no corredor, diante da janela do norte",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v02": {
-      "tempo": "três meses"
+      "tempo": "três meses",
+      "lugar": "sótão do vestíbulo",
+      "local": "no sótão do vestíbulo",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "no vestíbulo, ao pé da escada",
+      "acesso": "o alçapão do forro do vestíbulo",
+      "pista": "No pó fino do vestíbulo, marcas de meia sem sapato vão da cortina à escada e voltam. Não batem com os calçados dos presentes.",
+      "doc": "o rascunho da carta",
+      "visao": "no vestíbulo, entre a cortina e a janela",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v03": {
-      "tempo": "sete semanas"
+      "tempo": "sete semanas",
+      "lugar": "porão sob a despensa",
+      "local": "no porão, sob a despensa",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na despensa",
+      "acesso": "o alçapão da despensa",
+      "pista": "Na farinha derramada da despensa, marcas de quem subiu do porão e voltou, com numeração distinta da dos presentes.",
+      "doc": "as promissórias",
+      "visao": "no corredor, entre a despensa e a sala",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v04": {
-      "tempo": "dois meses"
+      "tempo": "dois meses",
+      "lugar": "adega",
+      "local": "na adega",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na cozinha, junto ao fogão",
+      "acesso": "a porta da lavanderia",
+      "pista": "Pegadas molhadas, de pé descalço, vão do alçapão da despensa até a cozinha e voltam, com numeração distinta da dos presentes.",
+      "doc": "o recibo do ancoradouro",
+      "visao": "no corredor de serviço, contra a janela da cozinha",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v05": {
-      "tempo": "quatro meses"
+      "tempo": "quatro meses",
+      "lugar": "sótão da cozinha",
+      "local": "no sótão da cozinha",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "no corredor, junto à porta da sala",
+      "acesso": "a escada de serviço da cozinha",
+      "pista": "No assoalho da cozinha, marcas de chinelo de solado gasto vão da escada de serviço ao corredor e voltam. Não batem com os calçados dos presentes.",
+      "doc": "a ficha de alta",
+      "visao": "no corredor, contra a janela da cozinha",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v06": {
-      "tempo": "cinco meses"
+      "tempo": "cinco meses",
+      "lugar": "quarto de serviço",
+      "local": "no quarto de serviço, atrás do jardim interno",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na escada principal",
+      "acesso": "a porta externa do quarto de serviço",
+      "pista": "Par de pegadas no jardim que entra e não sai, rumo à porta do quarto de serviço, com numeração distinta da dos presentes.",
+      "doc": "o caderno de medicação",
+      "visao": "no corredor de cima, diante da janela do norte",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v07": {
-      "tempo": "três semanas"
+      "tempo": "três semanas",
+      "lugar": "quarto oeste",
+      "local": "no quarto oeste",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na escada principal",
+      "acesso": "a janela do quarto oeste",
+      "pista": "No telhado da varanda, sob a janela do quarto oeste, o musgo raspado mostra que alguém entrou e saiu por ali nas últimas semanas.",
+      "doc": "o livro da seguradora",
+      "visao": "na sala de visitas, contra a janela",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v08": {
-      "tempo": "dez dias"
+      "tempo": "dez dias",
+      "lugar": "biblioteca, atrás da estante",
+      "local": "na biblioteca, atrás da estante leste",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na sala, junto à mesa dos envelopes",
+      "acesso": "o vão atrás da estante leste da biblioteca",
+      "pista": "No tapete da biblioteca, o pelo deitado mostra um caminho da estante leste até a porta, e de volta.",
+      "doc": "o protocolo do cartório",
+      "visao": "no corredor, entre a biblioteca e a sala",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v09": {
-      "tempo": "um ano e meio"
+      "tempo": "um ano e meio",
+      "lugar": "quarto norte",
+      "local": "no quarto norte",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na escada de serviço",
+      "acesso": "a porta de serviço do térreo",
+      "pista": "Na lama da porta de serviço, um par de pegadas entra e sobe, com numeração distinta da dos presentes.",
+      "doc": "as contas de luz",
+      "visao": "no corredor de cima, diante da janela do norte",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v10": {
-      "tempo": "seis semanas"
+      "tempo": "seis semanas",
+      "lugar": "quarto sul",
+      "local": "no quarto sul",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na despensa, junto ao alçapão",
+      "acesso": "a escada principal",
+      "pista": "No pó da escada do porão, marcas de sola de borracha descem até o quadro de luz e voltam. Não batem com os calçados dos presentes.",
+      "doc": "a ficha da obra",
+      "visao": "no pé da escada, contra a janela do vestíbulo",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v11": {
-      "tempo": "doze dias"
+      "tempo": "doze dias",
+      "lugar": "quarto leste",
+      "local": "no quarto leste, sobre a enseada",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na varanda leste",
+      "acesso": "a porta da varanda leste",
+      "pista": "Na areia da varanda leste, um par de pegadas descalças desce ao ancoradouro e não volta.",
+      "doc": "o livro do ancoradouro",
+      "visao": "no corredor de cima, contra a janela da enseada",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v12": {
-      "tempo": "dois meses"
+      "tempo": "dois meses",
+      "lugar": "torre",
+      "local": "na torre",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na escada da torre",
+      "acesso": "a escada da torre",
+      "pista": "No pó da escada da torre, marcas de meia sobem e descem várias vezes. Não batem com os calçados dos presentes.",
+      "doc": "o contrato de busca",
+      "visao": "na sala, contra a janela do norte",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v13": {
-      "tempo": "duas semanas"
+      "tempo": "duas semanas",
+      "lugar": "alcova",
+      "local": "na alcova",
+      "ouvinte": "a pessoa que herdaria a casa",
+      "posto": "na escada principal",
+      "acesso": "a porta da alcova",
+      "pista": "No tapete do corredor dos retratos, marcas de meia vão da alcova à escada e voltam. Não batem com os calçados dos presentes.",
+      "doc": "o caderno de pauta",
+      "visao": "na sala de mapas, contra a janela",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v14": {
-      "tempo": "seis semanas"
+      "tempo": "seis semanas",
+      "lugar": "quarto de hóspedes",
+      "local": "no quarto de hóspedes",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "no corredor, junto à janela do norte",
+      "acesso": "a porta do quarto de hóspedes",
+      "pista": "No tapete do corredor, marcas de meia vão do quarto de hóspedes à janela do norte e voltam. Não batem com os calçados dos presentes.",
+      "doc": "o auto de depoimento",
+      "visao": "no corredor, diante da janela do norte",
+      "vigia": "quem conduzia a investigação",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "v15": {
-      "tempo": "nove dias"
+      "tempo": "nove dias",
+      "lugar": "sótão",
+      "local": "no sótão",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "no corredor de cima",
+      "acesso": "o vão do sótão",
+      "pista": "No pó do corredor de cima, marcas de tênis pequeno vão da escadinha ao vão do sótão. Não batem com os calçados dos presentes.",
+      "doc": "o bilhete da família",
+      "visao": "no corredor de cima, diante da janela do norte",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h30",
+      "momento": "durante a falta de luz",
+      "outro": "21h52",
+      "marco": "um minuto depois do corte"
     },
     "base": {
-      "tempo": "cinco meses"
+      "tempo": "cinco meses",
+      "lugar": "quarto de serviço",
+      "local": "no quarto de serviço",
+      "ouvinte": "quem cobria a história para o jornal",
+      "posto": "na sala",
+      "acesso": "a porta externa do quarto de serviço",
+      "pista": "Par de pegadas no jardim que entra e não sai, com numeração distinta da dos presentes.",
+      "doc": "a ficha de pagamentos",
+      "visao": "diante da janela",
+      "vigia": "quem estava de serviço na polícia",
+      "hora": "21h52",
+      "momento": "depois da volta da luz",
+      "outro": "21h30",
+      "marco": "21 minutos depois da volta da luz"
     }
   },
   "bio": {
@@ -503,25 +711,37 @@
       "fala": "Então ele assinou.",
       "alcance": "A surpresa é compatível com quem temia perder a moradia.",
       "objeto": "A cuidadora guardava o uniforme junto ao papel sobre moradia.",
-      "origemBio": "Um papel sobre moradia."
+      "origemBio": "Um papel sobre moradia.",
+      "detalhe": "um desenho da cama e uma cláusula de permanência",
+      "interesse": "a garantia de um teto",
+      "privado": "Eu só queria saber se teria de sair"
     },
     "explosiva": {
       "fala": "Cadê a outra folha?",
       "alcance": "A pergunta indica uma busca por reconhecimento.",
       "objeto": "Na pasta familiar, uma primeira folha numerada e um campo de filiação em branco.",
-      "origemBio": "Uma folha de filiação."
+      "origemBio": "Uma folha de filiação.",
+      "detalhe": "um campo de filiação e o número da primeira folha",
+      "interesse": "o reconhecimento de um vínculo familiar",
+      "privado": "A primeira folha não diz de quem sou filha"
     },
     "ardilosa": {
       "fala": "Está assinado. Isso vale.",
       "alcance": "Há interesse em negociar o valor da renúncia.",
       "objeto": "Na pasta de contas há uma minuta do incorporador.",
-      "origemBio": "Uma minuta do incorporador."
+      "origemBio": "Uma minuta do incorporador.",
+      "detalhe": "uma oferta de compra e a assinatura impressa de uma empresa",
+      "interesse": "a negociação com o incorporador",
+      "privado": "Uma proposta dessas tem prazo"
     },
     "quieta": {
       "fala": "É a letra dele.",
       "alcance": "O reconhecimento da letra é uma declaração pessoal.",
       "objeto": "O caderno da afilhada traz desenhos do quarto e escrita antiga.",
-      "origemBio": "Um caderno da afilhada."
+      "origemBio": "Um caderno da afilhada.",
+      "detalhe": "páginas costuradas com desenhos do quarto e uma dedicatória à afilhada",
+      "interesse": "a lembrança guardada na escrita",
+      "privado": "Reconheci a letra. Só isso"
     }
   },
   "diligencias": {
@@ -554,28 +774,366 @@
       ],
       "15": [
         [
-          "Examinar o criado-mudo",
-          "A base de um copo rompe a camada de cera já seca. A cera estava fresca quando a visita terminou.",
-          "Contar xícaras",
-          "Há sete, uma com batom. A marca reaparece na foto da véspera e não situa ninguém no quarto."
+          "Examinar o encaixe da tira",
+          "A foto de encerramento mostra a tira de papel inteira. Na vistoria seguinte, fibras do lençol ficaram presas nas duas pontas rasgadas.",
+          "Conferir a louça",
+          "A xícara com marca de batom já aparece na foto anterior à visita. Ela não identifica quem usou a cama."
         ],
         [
           "Ouvir a rouparia",
-          "“Entreguei roupa de cama antes da saída dos visitantes. Na manhã seguinte recebi de volta os lençóis usados.”",
+          "“Eu mesma pus a tira na cama ao fechar a visita. Quando voltei, estava rompida debaixo do lençol usado.”",
           "Perguntar na portaria",
-          "Dois funcionários negam entradas. Ambos citam a mesma observação do porteiro, de costas para o jardim."
+          "Duas pessoas negam a entrada de visitantes. Ambas repetem uma anotação do mesmo porteiro, que só vigiava o portão da frente."
         ],
         [
-          "Consultar o ramal do quarto",
-          "O sensor do chuveiro registrou fluxo no quarto depois da visita. O teste de manutenção terminou antes da saída.",
+          "Sincronizar o inventário",
+          "A vistoria final da visita mostra a tira íntegra. A leitura seguinte marca ruptura com tração no lençol. A gravação é anterior.",
           "Somar o consumo mensal",
-          "A curva sobe todos os dias. O resumo inclui a caldeira automática e um vazamento em outro ramal."
+          "O total inclui vazamentos. Falta vincular um uso de água a esse espaço e a essa noite."
         ],
         [
-          "Testar a passagem do jardim",
-          "A entrada lateral reproduz o contato que o sensor interno registrou depois da visita. A própria porta principal ficou fechada.",
-          "Escutar o degrau",
-          "O rangido se repete com a madeira úmida mesmo sem carga. Ouvi-lo não identifica uma passagem."
+          "Comparar duas rotinas",
+          "A tira instalada no encerramento da visita permanece inteira durante a ventilação. A tração do lençol repete a ruptura observada depois.",
+          "Reproduzir a passagem",
+          "O acesso funciona na réplica. A possibilidade de passar por ali, sozinha, não demonstra uso da cama."
+        ]
+      ],
+      "2": [
+        [
+          "Ampliar o vidro da janela",
+          "Na foto das 17h, o reflexo mostra o último cesto de louça saindo da pia. A chaleira está guardada.",
+          "Buscar a borra de chá",
+          "Há folhas molhadas na peneira e água no balcão. O chá frio também foi descartado na lavagem."
+        ],
+        [
+          "Perguntar a quem recolheu a bandeja",
+          "“Cheguei no sinal das cinco. Tirei do escorredor a última leva que acabaram de lavar.”",
+          "Ouvir o ajudante do turno",
+          "“O chá foi às cinco, como sempre.” A escala mostra que ele trocou o turno e saiu ao meio-dia."
+        ],
+        [
+          "Cruzar as reservas da copa",
+          "O registro de água fecha o segundo ciclo às 17h. O primeiro acabou às 16h30 e a chaleira só ligou às 18h.",
+          "Consultar a pauta da recepção",
+          "A previsão era servir às cinco. Na margem, a reserva aparece adiada."
+        ],
+        [
+          "Revelar o carbono",
+          "A pressão no mata-borrão recompõe a linha inteira sob a mancha. A última lavagem terminou às 17h.",
+          "Medir o calor do bule",
+          "A água ainda está quente na réplica após uma hora. O calor retido não data o preparo."
+        ]
+      ],
+      "3": [
+        [
+          "Examinar a cera do selo",
+          "No acesso, um fio azul ficou preso sobre a segunda camada de cera. A vistoria registrou essa camada intacta ao encerrar a visita.",
+          "Procurar barro",
+          "{pista} As marcas chamam a atenção, mas nenhuma traz a data da ruptura da fita."
+        ],
+        [
+          "Ouvir quem trouxe o lacre",
+          "“Depois de saírem, voltei para buscar a escada. A fita azul que atravessei no acesso estava partida.”",
+          "Ouvir uma vizinha",
+          "“Vi gente sair com fitas.” Da rua, ela só via o embrulho das ferramentas."
+        ],
+        [
+          "Ler o inventário das peças",
+          "O conjunto azul permaneceu íntegro até a baixa da vistoria. Uma hora depois, o leitor do acesso registrou a separação das metades.",
+          "Consultar a nota da oficina",
+          "A nota menciona uma troca no mesmo dia. O número pertence ao fecho da caixa de ferramentas."
+        ],
+        [
+          "Reordenar as fotografias",
+          "Na sequência bruta da câmera automática, o grupo sai e depois a tira azul se separa no acesso.",
+          "Forçar uma tira molhada",
+          "A umidade solta a cola, mas deixa as fibras inteiras. A amostra está rasgada no meio."
+        ]
+      ],
+      "4": [
+        [
+          "Conferir os bilhetes de visita",
+          "No verso, dois carimbos de saída antes das 18h. A foto do hidrômetro entre as visitas mostra dois litros a mais.",
+          "Examinar o limo do tanque",
+          "O limo e a borda molhada parecem indicar uso noturno. A chuva atinge a mesma borda."
+        ],
+        [
+          "Ouvir a leiturista",
+          "“Fiz a ronda na noite entre as duas visitas. A diferença foi de dois litros, entre uma e duas da manhã.”",
+          "Ouvir quem aquece a água",
+          "“Deve ter gente no banho. Ouvi o motor.” O motor também liga para manter a temperatura."
+        ],
+        [
+          "Conciliar as leituras com as chaves",
+          "A leitura das 2h supera a da 1h. Ambos os horários caem entre uma devolução de chave à tarde e a retirada seguinte, pela manhã.",
+          "Somar o mês",
+          "A soma é alta, mas reúne dias com visitas longas e dias de manutenção."
+        ],
+        [
+          "Separar consumo de recirculação",
+          "Com a caldeira isolada, a fita de medição ainda acusa dois litros entre 1h e 2h naquela noite intermediária.",
+          "Rodar só a caldeira",
+          "O ruído retorna mesmo com o registro fechado. Ouvir a máquina não basta para medir o consumo."
+        ]
+      ],
+      "5": [
+        [
+          "Ler o lacre do contador",
+          "O contador auxiliar começou a registrar na semana da estrela. A fita mostra consumo em cada noite desde essa semana.",
+          "Abrir a pasta de contas",
+          "O boleto mais antigo é do mês anterior. A cobrança inclui a taxa fixa."
+        ],
+        [
+          "Ouvir a zeladoria",
+          "“Comecei na semana da estrela. Daí em diante, toda noite em que fiz a leitura, o ponteiro avançou.”",
+          "Perguntar pelo primeiro hóspede",
+          "“Deve ter chegado no dia da primeira conta.” O vencimento fica semanas depois da leitura."
+        ],
+        [
+          "Comparar totais consecutivos",
+          "A primeira série de noites com avanço começou na semana da estrela. A série anterior tem intervalos sem leitura.",
+          "Consultar a data de compra",
+          "A compra do hidrômetro é anterior à instalação. O recibo não data o primeiro uso."
+        ],
+        [
+          "Recompor os rolos",
+          "O encaixe dos furos mostra que o primeiro trecho de consumo noturno regular pertence ao rolo da estrela.",
+          "Recriar uma noite com visita",
+          "Uma visita gera consumo parecido. O teste isolado não mostra em que semana começou a sequência."
+        ]
+      ],
+      "6": [
+        [
+          "Girar a tampa do teclado",
+          "O contador de reprodução avançou no reinício das 21h31. A faixa indicada começa com o nome ouvido.",
+          "Examinar a luz de chamadas",
+          "A luz vermelha piscou após o apagão. Ela também pisca durante o teste de inicialização."
+        ],
+        [
+          "Ouvir a técnica de manutenção",
+          "“Eu estava ao lado do aparelho quando ele ligou sozinho. Vi a fita andar e parar junto com a voz.”",
+          "Ouvir a telefonista",
+          "“Chamaram esse número à noite.” A ligação registrada foi bem antes do apagão."
+        ],
+        [
+          "Conferir o ciclo de partida",
+          "O histórico de comandos guarda a reprodução automática às 21h31. O canal do interfone ficou fechado.",
+          "Examinar o último número",
+          "O número coincide com o do escritório. O registro pertence à última chamada feita, sem áudio recebido."
+        ],
+        [
+          "Isolar as duas linhas",
+          "Com o interfone e a rede telefônica desligados, o retorno da energia reproduz o mesmo nome com a pausa no mesmo ponto.",
+          "Repetir com o viva-voz",
+          "O som fica parecido no mesmo alto-falante. O aparelho usa essa saída também para a fita."
+        ]
+      ],
+      "7": [
+        [
+          "Inspecionar o verso",
+          "Uma seta a lápis sai da cruz e termina no desenho de uma orelha. A ponta coincide com a posição declarada.",
+          "Medir a distância à parede",
+          "Uma parede próxima intensifica o som mesmo quando a fonte está mais longe."
+        ],
+        [
+          "Ouvir quem desenhou",
+          "“Pedi que a testemunha parasse onde escutou o ruído. Marquei com uma cruz o ponto onde ficaram seus pés.”",
+          "Ouvir o plantão",
+          "“A cruz é onde alguém se escondeu.” A pessoa só recebeu uma cópia sem legenda."
+        ],
+        [
+          "Consultar a ordem do protocolo",
+          "O item 1 manda marcar com uma cruz o posto de escuta. O círculo do item 2 indica um ponto a testar, sem localizar a origem do ruído.",
+          "Alinhar a hora do susto",
+          "O susto e a respiração coincidem. O horário comum não fornece a distância entre as pessoas."
+        ],
+        [
+          "Usar o mapa de controle",
+          "Quando o ouvinte muda de posto e o som permanece fixo, a cruz acompanha o ouvinte. O círculo fica parado.",
+          "Testar uma única origem",
+          "A voz na passagem parece próxima. A mesma impressão se repete atrás do ouvinte."
+        ]
+      ],
+      "8": [
+        [
+          "Comparar o negativo",
+          "Há um único quadro com movimento às {hora}. O fotógrafo registrou só aquela passagem.",
+          "Ver o retrato de grupo",
+          "O retrato situa todos perto da janela, mas foi feito de dia."
+        ],
+        [
+          "Perguntar a quem abriu a cortina",
+          "“Vi o corpo cruzar uma vez. Conferi o relógio na hora, {hora}. Logo saí dali.”",
+          "Ouvir quem anotou a escala",
+          "A escala prevê vigilância até as 22h. Houve uma troca de posto antes do previsto."
+        ],
+        [
+          "Cruzar a fita do sensor",
+          "O sensor da janela registrou um único corte de luz às {hora}. A ronda só chegou depois.",
+          "Contar o turno inteiro",
+          "O horário de serviço abrange o apagão. As tarefas incluíam também outros cômodos."
+        ],
+        [
+          "Sincronizar o clarão com o áudio",
+          "No trecho bruto aparece uma travessia, {marco}. A câmera é desligada em seguida.",
+          "Manter uma pessoa no quadro",
+          "Uma pessoa parada projeta sombra parecida. Na sequência original a sombra atravessa o vidro."
+        ]
+      ],
+      "9": [
+        [
+          "Examinar a caixa da fita",
+          "O recibo de guarda da fita antecede a reunião. A relação anexa descreve uma menção verbal, sem registro de chegada.",
+          "Examinar o arquivo pessoal",
+          "O catálogo inclui {doc}. Ter um documento no arquivo da casa não localiza seu titular às 21h31."
+        ],
+        [
+          "Ouvir a arquivista",
+          "“Transcrevi o nome antes da reunião. À noite só ouvi a mesma mensagem. Não vi quem era.”",
+          "Consultar um conhecido",
+          "“Conheço bem esse nome.” Ele conhecia a família por carta, sem ter encontrado a pessoa na casa."
+        ],
+        [
+          "Ordenar cópias autenticadas",
+          "A cópia de segurança já continha o trecho na véspera. O relatório das 21h31 registra reprodução, sem identificação pessoal no local.",
+          "Cruzar com o cadastro",
+          "Há um nome idêntico em outro arquivo. Nenhum dos documentos informa onde essa pessoa estava às 21h31."
+        ],
+        [
+          "Reproduzir a cópia da véspera",
+          "Com a sala vazia, a cópia anterior à chegada do grupo reproduz a mesma referência pessoal.",
+          "Comparar timbres",
+          "Duas vozes soam parecidas na fita gasta. O teste não identifica quem foi mencionado."
+        ]
+      ],
+      "10": [
+        [
+          "Ler o rodapé",
+          "A folha traz a página do livro como origem. O desenho original tem a impressão em relevo do metal colhida no local.",
+          "Contar os lápis",
+          "Dois grafites diferentes confirmam dois escribas. Um deles podia estar copiando."
+        ],
+        [
+          "Ouvir a responsável pela ronda",
+          "“Vi o risco, desenhei e deixei o livro na mesa. Quando voltei já tinham copiado minha página.”",
+          "Ouvir o porteiro",
+          "“Vieram dois papéis.” Ele ficou na entrada, sem acompanhar a ronda."
+        ],
+        [
+          "Verificar a retirada de chaves",
+          "Só o primeiro autor entrou no local antes do fechamento das duas fichas. O outro recebeu o livro ainda na mesa.",
+          "Ordenar os carimbos",
+          "A diferença de dez minutos entre carimbos pode ser o tempo de uma cópia."
+        ],
+        [
+          "Sobrepor os traços",
+          "O decalque original reproduz o relevo do risco. A folha repete também uma gota de tinta que só caiu depois, no livro.",
+          "Cobrir as assinaturas",
+          "As letras são diferentes. Isso identifica duas mãos, sem demonstrar duas visitas."
+        ]
+      ],
+      "11": [
+        [
+          "Inspecionar a foto de saída",
+          "No reflexo do espelho, a equipe já está fora e o tampo ainda não tem marca. A cera nova aparece lisa.",
+          "Medir o diâmetro",
+          "O anel cabe no copo da equipe. O mesmo modelo aparece em toda a casa."
+        ],
+        [
+          "Ouvir quem voltou pela chave",
+          "“Saí por último. Voltei uma hora depois e ainda estava tudo liso. Só vi o anel na manhã seguinte.”",
+          "Ouvir o fornecedor",
+          "“Essa cera endurece depressa.” Ele descreve a fórmula nova. A lata usada era da anterior."
+        ],
+        [
+          "Examinar o registro de secagem",
+          "A película endureceu após a devolução das chaves. O primeiro dano registrado rompe essa película.",
+          "Conferir a pausa para água",
+          "O intervalo da limpeza inclui água. A equipe usou a pia, sem registro de copo no móvel."
+        ],
+        [
+          "Repetir o tempo de saída",
+          "No minuto em que a equipe saiu, a réplica ainda marca por afundamento. A fratura observada só surge uma hora depois.",
+          "Experimentar um copo molhado",
+          "A água deixa um círculo semelhante, mas evapora sem quebrar a camada de cera."
+        ]
+      ],
+      "12": [
+        [
+          "Desdobrar os dois canhotos",
+          "A parte com os dois totais está colada no livro interno. O picote separa a via externa antes desses campos.",
+          "Contar assinaturas",
+          "Duas pessoas rubricaram a entrega. O campo dos totais foi acrescentado depois."
+        ],
+        [
+          "Ouvir a responsável pelas compras",
+          "“Somei as remessas e comparei as semanas. Entreguei ao rapaz só o recibo do pacote dele.”",
+          "Perguntar ao cozinheiro",
+          "“Ele sempre sabe o peso.” O peso de um pacote não revela o total de outras entregas."
+        ],
+        [
+          "Conferir a hora de fechamento",
+          "A comparação das duas semanas foi emitida para a administração depois da saída do entregador. Não houve segunda via.",
+          "Rever o livro de visitas",
+          "O entregador esteve na cozinha. O fechamento das compras ocorreu na sala de contas."
+        ],
+        [
+          "Restaurar os formulários",
+          "Na reimpressão das vias arquivadas, a comparação semanal aparece somente na cópia de uso interno.",
+          "Pesar sacolas",
+          "Duas sacolas iguais podem pertencer a entregas de semanas diferentes. Sem datas a pesagem não recompõe o total."
+        ]
+      ],
+      "13": [
+        [
+          "Retirar o grampo",
+          "Sob a dobra da lista de mantimentos aparece a assinatura no campo de recebimento. A via não registra uma promessa.",
+          "Conferir o laço",
+          "O laço é igual ao de um presente antigo. A loja usava a fita em todas as vendas."
+        ],
+        [
+          "Ouvir quem fez a entrega",
+          "“Li os itens, um por um. Quem levou a sacola assinou só o recebimento nessa lista.”",
+          "Ouvir quem passou pela porta",
+          "“Ouvi dizer ‘eu prometo’.” A frase veio da sala ao lado e não menciona a sacola."
+        ],
+        [
+          "Conferir a baixa do pedido",
+          "O arquivo guarda a relação de mantimentos vinculada à assinatura de entrega. A pasta de acordos não tem esse número.",
+          "Somar o valor da dívida",
+          "A dívida tem o mesmo valor dos itens. O recibo de quitação cita outra operação."
+        ],
+        [
+          "Recuperar o papel-carbono",
+          "Os sulcos recompõem os nomes dos mantimentos e a assinatura sob “recebi”. O campo do compromisso está limpo.",
+          "Simular um favor",
+          "O favor gera uma ficha igual à de uma promessa. A reprodução não distingue os motivos."
+        ]
+      ],
+      "14": [
+        [
+          "Examinar o molde preservado",
+          "O molde perdeu os dois cantos de trás. A única diferença, o corte no salto, fica nessa área.",
+          "Comparar a cor da lama",
+          "A argila escura parece vir do jardim. O mesmo barro aderiu aos dois pares guardados juntos."
+        ],
+        [
+          "Ouvir o sapateiro",
+          "“Consertei o salto de um dos dois pares iguais. Na impressão que me trouxeram faltava justo esse trecho.”",
+          "Ouvir o vendedor",
+          "“Vendi dois tamanhos.” A nota da loja mostra que houve uma troca antes da entrega."
+        ],
+        [
+          "Mapear as áreas preservadas",
+          "Os sulcos e as dimensões coincidem nos dois modelos. A única região distinta começa onde termina o registro da pegada.",
+          "Contar passos",
+          "A passada parece curta. A largura do trecho obriga até quem calça maior a reduzir o passo."
+        ],
+        [
+          "Fazer duas impressões parciais",
+          "Recortadas pelo limite da marca da oficina, as duas impressões coincidem. Inteiras, só diferem no salto.",
+          "Girar uma única impressão",
+          "O giro produz um aparente desvio na ponta. Alinhar os eixos elimina essa diferença."
         ]
       ]
     },
@@ -589,7 +1147,7 @@
         ],
         [
           "Perguntar ao timoneiro",
-          "“Vi a sombra duas vezes, no início e no fim. No meio abaixei a cabeça por causa da onda.”",
+          "“Vi uma sombra na primeira e na última luz e perdi a do meio para uma onda. Daqui nunca distingui um rosto.”",
           "Ouvir a cabine",
           "O operador confirma três aparições. O rádio reproduziu duas vezes o último recado do vigia."
         ],
@@ -601,12 +1159,724 @@
         ],
         [
           "Mudar o ponto de observação",
-          "Na posição da câmera auxiliar, a onda cobre o segundo clarão. No primeiro e no último só se distinguem contornos.",
+          "Na réplica, a onda cobre o segundo clarão. No primeiro e no terceiro, o contraluz reduz cada pessoa a um vulto.",
           "Repetir com o mesmo ator",
           "Um único ator reproduz os esboços. A troca entre duas pessoas com o mesmo casaco também."
         ]
+      ],
+      "2": [
+        [
+          "Ler a entrelinha",
+          "Na folha, a ordem “transcrever após a chamada” acompanha o indicativo e a hora já dita no rádio.",
+          "Contar rubricas",
+          "Duas assinaturas dão aparência de confirmação. Uma delas acusa apenas o recebimento do turno."
+        ],
+        [
+          "Consultar o operador de reserva",
+          "“Ouvi a mensagem do farol. Segurei a página limpa para o plantonista copiar a fala.”",
+          "Ouvir o turno seguinte",
+          "“Também ouvi uma segunda voz.” Era a repetição do operador ao confirmar a recepção."
+        ],
+        [
+          "Cruzar os números de origem",
+          "A ficha do rádio abriu o protocolo às 21h04. Dois minutos depois o livro importou esse mesmo protocolo.",
+          "Contar os lançamentos",
+          "Há duas numerações de página. O índice lista o mesmo protocolo em seções diferentes."
+        ],
+        [
+          "Repor a fita do plantão",
+          "Após a chamada, o microfone aberto capta o operador ditando a mesma frase a quem escrevia no livro.",
+          "Sintonizar outro canal",
+          "A mesma voz chega alguns segundos depois pelo repetidor. Os dois canais usam a mesma antena do farol."
+        ]
+      ],
+      "3": [
+        [
+          "Recompor o panorama",
+          "No espelho do corredor, o assistente sai de mãos livres e o facho continua parado na porta.",
+          "Examinar a pilha",
+          "A pilha está quase gasta. Ainda assim a carga bastava para toda a duração da passagem."
+        ],
+        [
+          "Ouvir o contrarregra",
+          "“Passei pelo assistente no corredor vazio. Quando virei, a lanterna continuava brilhando na porta.”",
+          "Ouvir o vigia",
+          "“O ponto sumiu quando me virei.” A coluna encobre a porta a partir daquele ângulo."
+        ],
+        [
+          "Cruzar a porta e o fotômetro",
+          "Após a saída registrada aos 18 s, o sensor de luz da porta ainda recebe o mesmo facho por oito segundos.",
+          "Conferir a hora arredondada",
+          "Ambas as ocorrências caem no mesmo minuto. A ficha não discrimina segundos."
+        ],
+        [
+          "Repetir a caminhada",
+          "Carregar a lanterna desloca o facho. Deixá-la no apoio após a saída reproduz os oito segundos de luz fixa.",
+          "Testar o reflexo da fivela",
+          "A fivela dá um brilho curto no corredor. O brilho cessa ao parar a pessoa."
+        ]
+      ],
+      "4": [
+        [
+          "Ampliar o espelho",
+          "Na borda do espelho aparece o cabide com o casaco ao alcance de cada uma, em momentos diferentes antes das passagens.",
+          "Conferir as iniciais",
+          "A etiqueta confirma a dona da roupa. Não informa quem a vestiu para a travessia."
+        ],
+        [
+          "Ouvir a responsável pelo ensaio",
+          "“Antes de cruzarem, mostrei a cada uma onde estava o casaco. As duas chegaram a tocar a gola.”",
+          "Perguntar ao fotógrafo",
+          "“Reconheci a gola da dona.” O enquadramento corta o rosto e as mãos."
+        ],
+        [
+          "Cruzar o cabide e a entrada",
+          "O sensor de peso mostra o casaco no suporte comum nas duas entradas. Cada pessoa passou pelo suporte antes da travessia.",
+          "Ler o inventário pessoal",
+          "Só a dona declarou o casaco. O formulário pergunta a quem pertence, sem campo para empréstimo."
+        ],
+        [
+          "Sobrepor trajetos ao alcance",
+          "Usando as posições do ensaio, as duas alcançam a gola no cabide onde estava a peça antes das travessias.",
+          "Experimentar o tamanho",
+          "O ajuste parece melhor na dona. A visitante consegue fechar a peça sem dificuldade."
+        ]
+      ],
+      "5": [
+        [
+          "Ler o verso das amostras",
+          "Na chapa marcada com as fibras, linho e algodão refletem o clarão. A lã se perde no fundo.",
+          "Comparar os botões",
+          "A peça de lã tem botão claro. A faixa fotografada ocupa o punho inteiro."
+        ],
+        [
+          "Ouvir a iluminadora",
+          "“Marquei a lã, que sumiu na parede. O linho e o algodão apareceram com o mesmo brilho.”",
+          "Consultar a costureira",
+          "“Na vitrine o linho brilha mais.” A vitrine usa luz frontal, ao contrário da janela."
+        ],
+        [
+          "Conferir a ordem dos quadros",
+          "Só o segundo quadro ficou escuro. A ordem do ensaio era linho, lã, algodão.",
+          "Ler a lista de lavagem",
+          "A última peça lavada era de algodão. A ordem de lavagem difere da ordem de exibição."
+        ],
+        [
+          "Usar a lâmpada de referência",
+          "No mesmo ângulo da janela, o linho e o algodão dão a faixa clara. A lã só aparece com luz frontal.",
+          "Aumentar a exposição",
+          "A lã também clareia ao aumentar a exposição, mas a parede do teste fica branca demais."
+        ]
+      ],
+      "6": [
+        [
+          "Revelar as fichas de voz",
+          "A fita do ouvinte preserva duas senhas legíveis. Nas fichas dos postos, pertencem ao corredor e à escada.",
+          "Inspecionar a fresta",
+          "A fresta voltada ao pátio parece dar passagem ao som. Atrás dela há uma segunda porta fechada."
+        ],
+        [
+          "Ouvir quem ficou na divisória",
+          "“Reconheci as vozes do corredor e da escada. Quando falaram no pátio, só ouvi vento.”",
+          "Perguntar a quem falava fora",
+          "“Ouvi minha própria voz voltando.” A parede do pátio também produz eco."
+        ],
+        [
+          "Alinhar as faixas de som",
+          "As duas faixas inteligíveis coincidem com os turnos da escada e do corredor. O pátio caiu no trecho de vento.",
+          "Conferir o volume na origem",
+          "A fala mais forte saiu do pátio. O medidor estava junto à boca de quem falava."
+        ],
+        [
+          "Repetir a fala em cada posto",
+          "Com a divisória fechada, só as frases do corredor e da escada chegam inteiras ao ouvinte.",
+          "Abrir a porta externa",
+          "A voz do pátio fica nítida. No ensaio original essa porta ficou fechada."
+        ]
+      ],
+      "7": [
+        [
+          "Ampliar a tira de chegada",
+          "O segundo sinal surge na marca de 12 s. A ponta do sapato chega à linha em 13 s.",
+          "Medir a diagonal",
+          "A linha reta é um segundo mais curta. A divisória impede usá-la no percurso marcado."
+        ],
+        [
+          "Ouvir o caminhante",
+          "“O segundo toque me pegou a um passo da linha. Nesse ritmo cada passo dura um segundo.”",
+          "Ouvir o porteiro",
+          "“Chegaram juntos.” O porteiro arredondou ambos os horários para o mesmo minuto."
+        ],
+        [
+          "Comparar tempos absolutos",
+          "A partida foi aos 40 s, o segundo toque aos 52 s e a chegada aos 53 s.",
+          "Somar o tempo de espera",
+          "A espera inclui um segundo antes da partida. O cronômetro oficial só corre a partir do primeiro sinal."
+        ],
+        [
+          "Cronometrar a rota marcada",
+          "Em três caminhadas, o segundo sinal soa aos 12 s e o último passo termina aos 13 s.",
+          "Repetir a corrida",
+          "Correndo é possível chegar antes do toque. A pergunta exige o ritmo a passo da planta."
+        ]
+      ],
+      "8": [
+        [
+          "Ler as duas chapas de inspeção",
+          "O selo 6 continua ligando a portinhola do jardim ao batente antes e depois da passagem. As fibras coincidem.",
+          "Inspecionar a maçaneta",
+          "A maçaneta está molhada. A chuva também atinge o metal sem abrir a folha."
+        ],
+        [
+          "Ouvir a encarregada dos selos",
+          "“Fiquei diante da portinhola do jardim desde o começo. O selo 6 permaneceu esticado e sem rasgo até o fim.”",
+          "Ouvir o jardineiro",
+          "“Ouvi a porta bater.” Há outra porta solta na varanda que bate com o mesmo vento."
+        ],
+        [
+          "Reunir o mapa e a fita de controle",
+          "O circuito do selo 6 só cobre a portinhola do jardim. O sinal permanece contínuo dos 20 aos 40 s, incluindo a passagem aos 32 s.",
+          "Ordenar os passos no jardim",
+          "As marcas estão dos dois lados da entrada. A foto anterior ao ensaio já registra todas elas."
+        ],
+        [
+          "Ensaiar as três portas",
+          "Na portinhola do jardim, a abertura rompe o selo 6. As outras portas deixam intacta a fita, como nas vistorias.",
+          "Testar uma fita nova",
+          "A nova estica. A amostra usada no ensaio é de papel frágil, sem revestimento elástico."
+        ]
+      ],
+      "9": [
+        [
+          "Ler o mapa dobrado",
+          "O trajeto marcado exige 16 s a passo. A faixa de áudio junto à borda delimita apenas 6 s até o clarão.",
+          "Inspecionar a manga",
+          "Há uma manga branca no destino. O tecido também faz parte de outro uniforme da casa."
+        ],
+        [
+          "Ouvir quem marcou o passo",
+          "“Saí aos 66. Vi o clarão aos 72 e caminhei mais dez segundos até encostar no relógio.”",
+          "Ouvir quem servia água",
+          "“Reconheci uma voz na cozinha.” O ensaio usa uma gravação como sinal, sem identificar quem passou."
+        ],
+        [
+          "Projetar a chegada",
+          "Partindo aos 66 s, a chegada a passo seria aos 82 s. O clarão foi aos 72 s.",
+          "Incluir o tempo após o clarão",
+          "O apagão continua. Esse tempo só ajudaria a chegar depois da imagem que se quer explicar."
+        ],
+        [
+          "Repetir com áudio sincronizado",
+          "No ritmo previsto, a marca do último passo aparece dez segundos depois da luz. O áudio foi reproduzido na velocidade original.",
+          "Cortar caminho",
+          "Por uma porta lateral o tempo diminui. O resultado não mede a rota indicada nem exclui outra pessoa."
+        ]
+      ],
+      "10": [
+        [
+          "Examinar o clipe",
+          "Uma foto da leitura mostra o clipe na pasta pessoal. Sob ele estão {detalhe}. A fala sozinha não explica a intenção.",
+          "Ler a rubrica",
+          "A marca junto à borda parece uma assinatura. É o visto de quem separou a papelada."
+        ],
+        [
+          "Ouvir quem recolheu a pasta",
+          "“Recolhi a pasta da mão dela quando terminou a frase. Vi {detalhe}.”",
+          "Ouvir por trás da porta",
+          "A pessoa ouviu “{privado}” e concluiu que já existia acordo. A porta fechada impediu a leitura do papel."
+        ],
+        [
+          "Ordenar as entradas no arquivo",
+          "A ficha vinculada ao áudio descreve {detalhe}. A lista e a escala foram recolhidas depois, em outra pasta.",
+          "Medir a pausa",
+          "Uma pausa longa sugere hesitação. A folha seguinte precisou ser descolada antes da leitura."
+        ],
+        [
+          "Reconstituir a dobra",
+          "A cópia da mesa no instante da fala encaixa no clipe só o papel com {detalhe}. A posição da dobra é única.",
+          "Mudar de cadeira",
+          "De costas ouve-se a frase, mas toda a pasta fica oculta. O tom de voz não autentica o documento."
+        ]
+      ],
+      "11": [
+        [
+          "Encaixar as folhas da ata",
+          "A indicação “oito segundos de silêncio” fica sob a pergunta sobre quem poderá usar o quarto. O assunto anterior era a luz.",
+          "Ler a margem",
+          "Uma anotação diz “evitou responder”. A mesma mão cortou essa frase depois de ouvir a continuação."
+        ],
+        [
+          "Ouvir quem entrevistou",
+          "“Perguntei pelo futuro do quarto e esperei oito segundos. Só depois veio a resposta sobre {interesse}.”",
+          "Perguntar a uma pessoa no corredor",
+          "Ela ouviu a palavra “chave” antes de entrar. O relógio da portaria situa a entrada três minutos após a pausa."
+        ],
+        [
+          "Comparar pauta e ondas de áudio",
+          "A questão da moradia começa às 9h12, seguida de oito segundos sem voz. A pauta da chave começa às 9h15.",
+          "Contar palavras",
+          "A resposta sobre a luz é a mais curta. O tamanho de uma resposta não mede quanto se esperou por ela."
+        ],
+        [
+          "Sincronizar lábios e microfone",
+          "Depois da pergunta sobre o destino do quarto há oito segundos sem fala. A gravação seguinte registra “{privado}”.",
+          "Abafar o microfone",
+          "O ensaio também produz silêncio. Na fita original o ruído da chuva continua audível durante a pausa."
+        ]
+      ],
+      "12": [
+        [
+          "Conferir a tira numerada",
+          "As faixas 1 e 3 coincidem com o azul das linhas. Sob a dobra, a faixa 2 é violeta.",
+          "Procurar impressões no corpo da caneta",
+          "Há duas marcas de dedos na caneta 1. O objeto circulou durante o ensaio."
+        ],
+        [
+          "Ouvir quem guardou as canetas",
+          "“Comparei as linhas antes de guardar tudo. Só a 2 puxava para o roxo. As outras davam o mesmo azul.”",
+          "Ouvir o dono da caneta",
+          "“Sempre escrevo com a 3.” Naquela mesa outras pessoas também tinham acesso a ela."
+        ],
+        [
+          "Associar lacres às cores",
+          "A tabela de retirada liga a única faixa violeta à caneta 2. A 1 e a 3 deram azul nas duas comparações.",
+          "Datá-las pela compra",
+          "A 3 foi comprada por último. O recibo não mostra em qual momento se usou a tinta."
+        ],
+        [
+          "Usar papel do mesmo lote",
+          "Sob a mesma luz, 1 e 3 reproduzem o azul das duas linhas. A 2 dá violeta, inclusive em papel novo.",
+          "Acender a luz amarela",
+          "As três cores parecem próximas. Na referência branca volta a diferença entre azul e violeta."
+        ]
+      ],
+      "13": [
+        [
+          "Virar a sequência de fotos",
+          "Na primeira e na última imagem da travessia a guarda olha para fora. O contato contínuo confirma que só voltou depois.",
+          "Ver a imagem da porta",
+          "O pé ainda aparece enquanto a porta fecha. A foto foi feita do lado de fora, depois da passagem."
+        ],
+        [
+          "Ouvir quem filmou de cima",
+          "“Vi a guarda virar. A pessoa entrou e saiu. Só então a guarda olhou de volta.”",
+          "Ouvir a própria guarda",
+          "“Ouvi o passo ao voltar.” O som veio da escada depois do corredor."
+        ],
+        [
+          "Alinhar os relógios",
+          "A travessia durou de 33 a 38 s, dentro do desvio de 31 a 39 s. Havia dois segundos antes e um depois.",
+          "Comparar só as durações",
+          "O desvio dura mais que a passagem. Isso ainda permite dois intervalos parcialmente sobrepostos."
+        ],
+        [
+          "Repetir os quatro sinais",
+          "A guarda vira, passam dois segundos, o corredor é cruzado em cinco e ainda sobra um segundo até a volta do olhar.",
+          "Atrasar a saída",
+          "A passagem termina tarde se a pessoa espera dois segundos a mais. O atraso não consta no ensaio registrado."
+        ]
+      ],
+      "14": [
+        [
+          "Conferir a última chapa",
+          "Na tira ordenada, o último quadro iluminado mostra o distintivo junto ao corrimão do patamar. Os demais já estão escuros.",
+          "Ler a placa da porta",
+          "A placa do posto aparece refletida no vidro. Do patamar também se vê esse reflexo."
+        ],
+        [
+          "Ouvir a fotógrafa",
+          "“Fiz a última foto quando a pessoa parou no alto dos degraus. A luz caiu logo em seguida.”",
+          "Ouvir a chefia",
+          "“O turno era no posto.” A chefia leu a escala sem acompanhar a ronda."
+        ],
+        [
+          "Conciliar postos e horários",
+          "A escala prevê o posto. A visão no corredor veio antes da chapa que registra o patamar, última observação com luz.",
+          "Consultar a próxima ronda",
+          "O roteiro manda voltar ao corredor. O corte de luz interrompeu o exercício antes dessa volta."
+        ],
+        [
+          "Reconstituir a tomada final",
+          "Na última exposição iluminada, a curva do corrimão só fica alinhada ao distintivo com a pessoa no patamar.",
+          "Olhar pelo vão da porta",
+          "Dali se vê o distintivo na altura do corredor. A câmera original estava um andar acima."
+        ]
+      ],
+      "15": [
+        [
+          "Abrir o envelope da secretaria",
+          "A instrução impressa permite fechar primeiro a urna do quarto mesmo com a urna do relógio ainda aberta.",
+          "Contar os envelopes",
+          "As duas cédulas vieram num envelope só, destinado ao transporte. Cada uma tem seu próprio campo de votação."
+        ],
+        [
+          "Ouvir a presidência da reunião",
+          "“São dois votos. Podemos concluir o do quarto antes de falar da responsabilidade pelo relógio.”",
+          "Ouvir a família",
+          "“Para mim, uma decisão depende da outra.” É uma preferência de voto, sem força para mudar a pauta."
+        ],
+        [
+          "Conferir o regulamento",
+          "Cada tema recebe contagem própria. A ordem pode ser invertida por deliberação da mesa, sem invalidar o resultado anterior.",
+          "Ler a ata antiga",
+          "Na última reunião os assuntos foram unidos. A regra de hoje foi aprovada depois dela."
+        ],
+        [
+          "Simular dois resultados distintos",
+          "A ata aceita registrar a moradia e fechar sua contagem com o voto sobre o relógio em branco. A segunda contagem segue disponível.",
+          "Ensaiar unanimidade",
+          "Votos iguais nos dois assuntos geram um placar parecido. A igualdade de totais não torna única a votação."
+        ]
       ]
     }
+  },
+  "limites": {
+    "casa": {
+      "1": {
+        "02": "Os convites usados dão a contagem. Falta mostrar que a equipe já tinha entrado.",
+        "13": "O turno começou cedo. Ainda falta contar as pessoas com convite, uma por uma."
+      },
+      "2": {
+        "01": "Duas fontes situam o horário no fim do trabalho. Falta descobrir que tarefa era essa.",
+        "23": "Os dois indícios apontam para a pia. Não distinguem a primeira leva da última."
+      },
+      "3": {
+        "03": "A cor e a forma identificam a tira. É preciso situar a ruptura em relação à vistoria.",
+        "12": "A ordem dos fatos está clara. Ainda falta distinguir a tira do acesso da fita da caixa."
+      },
+      "4": {
+        "02": "Há consumo na madrugada. Falta verificar se a visita abrangia esse horário.",
+        "13": "A agenda deixa a madrugada livre. Falta conferir se o medidor realmente avançou nesse período."
+      },
+      "5": {
+        "03": "O intervalo está delimitado. Falta provar que a série medida se repetiu.",
+        "12": "Há regularidade e falta a data de início do trecho observado."
+      },
+      "6": {
+        "01": "A fala ficou gravada, mas uma voz idêntica poderia ter chegado por uma linha aberta.",
+        "23": "Os dois registros eliminam uma ligação externa. Também é preciso separar a fita do interfone."
+      },
+      "7": {
+        "02": "O desenho acompanha a reconstituição. Falta identificar qual dos dois pontos corresponde ao ouvinte.",
+        "13": "As fontes localizam o ouvinte. É preciso ligar a posição à cruz, sem confundi-la com o círculo."
+      },
+      "8": {
+        "01": "O relógio marca a hora. Ainda é preciso distinguir um instante de uma vigilância contínua.",
+        "23": "Houve uma passagem isolada. Para situá-la em relação ao apagão falta o horário."
+      },
+      "9": {
+        "03": "A data da mensagem está preservada. Falta apurar se houve confirmação de presença ao escutá-la.",
+        "12": "A posição atual segue incerta. Ainda falta distinguir gravação antiga de gravação feita na reunião."
+      },
+      "10": {
+        "02": "Uma vistoria ocorreu diante da porta. É preciso conferir de onde veio a outra descrição.",
+        "13": "A folha depende do livro. Falta saber se quem iniciou o registro realmente viu a marca."
+      },
+      "11": {
+        "03": "A marca só se forma na cera dura. Falta saber se a equipe ainda estava lá quando a cera endureceu.",
+        "12": "O grupo saiu antes da secagem. Falta datar a marca em relação ao endurecimento."
+      },
+      "12": {
+        "01": "O livro permite a comparação. Falta conferir se o entregador também recebeu os totais.",
+        "23": "A via externa é parcial. É preciso verificar se o arquivo interno permitia comparar as semanas."
+      },
+      "13": {
+        "03": "Há uma lista de itens. Falta estabelecer se alguém confirmou o recebimento.",
+        "12": "Alguém recebeu a sacola. Falta verificar o que o documento enumera."
+      },
+      "14": {
+        "02": "As solas diferem no calcanhar. Falta conferir se esse detalhe ainda está legível na impressão.",
+        "13": "A impressão perdeu o calcanhar. É preciso saber se o resto das solas também permitiria distingui-las."
+      },
+      "15": {
+        "02": "As fontes confirmam o rompimento. Falta conferir se ocorreu depois da última visita.",
+        "13": "O momento está delimitado. É preciso identificar o vestígio de uso e separar a roupa da gravação."
+      }
+    },
+    "imp": {
+      "1": {
+        "03": "O contraluz afeta o rosto. Falta situar a interrupção entre os clarões.",
+        "12": "A onda encobriu a imagem intermediária. É preciso verificar se algum rosto podia ser identificado."
+      },
+      "2": {
+        "01": "O livro reproduz outra fonte. Falta estabelecer qual registro veio primeiro.",
+        "23": "Os registros têm uma ordem conhecida. É preciso conferir se vieram da mesma observação."
+      },
+      "3": {
+        "02": "A saída está marcada. Falta localizar a luz depois desse instante.",
+        "13": "A luz permanece na porta até o segundo 26. É preciso comparar esse instante com a saída."
+      },
+      "4": {
+        "01": "A posição do casaco é conhecida. Falta conferir quem passou pelo cabide.",
+        "23": "As duas pessoas estiveram no vestíbulo. É preciso situar o casaco nesse intervalo."
+      },
+      "5": {
+        "03": "Sabemos qual tecido some contra a parede. Falta identificar os outros dois tecidos usados.",
+        "12": "A lista de tecidos está completa. É preciso descobrir qual amostra ficou escura."
+      },
+      "6": {
+        "02": "Duas falas chegaram. Falta identificar os postos usados nesses segundos.",
+        "13": "A ordem dos falantes está clara. É preciso saber quais frases chegaram ao ouvinte."
+      },
+      "7": {
+        "03": "A duração da caminhada está estabelecida. Falta conhecer a distância temporal entre os sinais.",
+        "12": "O prazo de doze segundos foi confirmado. É preciso medir o percurso a passo."
+      },
+      "8": {
+        "01": "O selo está na portinhola. É preciso verificar se permaneceu intacto durante a passagem.",
+        "23": "A integridade está demonstrada. Falta situar o selo numerado em uma das três portas."
+      },
+      "9": {
+        "02": "O intervalo disponível é de seis segundos. Falta a duração da caminhada.",
+        "13": "O trajeto exige dezesseis segundos. Falta saber quanto tempo havia até o clarão."
+      },
+      "10": {
+        "01": "A pista identifica o papel pessoal. Falta vinculá-lo ao instante da fala.",
+        "23": "A posição da pasta está confirmada. É preciso examinar o conteúdo do papel pessoal."
+      },
+      "11": {
+        "02": "O assunto das perguntas está situado no tempo. Falta localizar a pausa no áudio.",
+        "13": "O silêncio começa às 9h12. Falta descobrir qual pergunta foi feita nesse horário."
+      },
+      "12": {
+        "01": "A amostra do meio destoa. É preciso identificar o número da caneta naquela posição.",
+        "23": "A ordem dos testes foi recuperada. Falta saber qual amostra destoa das duas linhas."
+      },
+      "13": {
+        "03": "A guarda desviou o olhar dos 31 aos 39 segundos. Falta situar o início e o fim da travessia.",
+        "12": "A pessoa atravessou dos 33 aos 38 segundos. É preciso localizar o desvio de atenção."
+      },
+      "14": {
+        "02": "O local da foto está determinado. É preciso saber se foi a última observação antes do escuro.",
+        "13": "A última observação foi a fotografia. Falta localizar o ponto em que a pessoa aparece."
+      },
+      "15": {
+        "03": "As cédulas são independentes. Falta conferir se há obrigação de decidir primeiro o caso do relógio.",
+        "12": "A moradia pode vir primeiro. Falta saber se haverá votação própria ou apenas debate em uma decisão conjunta."
+      }
+    }
+  },
+  "pares": {
+    "casa": {
+      "1": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "2": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "3": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "4": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "5": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "6": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "7": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "8": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "9": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "10": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "11": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "12": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "13": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "14": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "15": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ]
+    },
+    "imp": {
+      "1": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "2": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "3": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "4": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "5": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "6": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "7": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "8": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "9": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "10": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "11": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "12": [
+        "02",
+        "03",
+        "12",
+        "13"
+      ],
+      "13": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ],
+      "14": [
+        "01",
+        "03",
+        "12",
+        "23"
+      ],
+      "15": [
+        "01",
+        "02",
+        "13",
+        "23"
+      ]
+    }
+  },
+  "desfechos": {
+    "casa": [
+      "A portaria retifica a lista. A equipe permanece na escala de serviço.",
+      "A louça volta ao inventário. A hora de chegada terá de vir de outro registro.",
+      "O responsável preserva o acesso para comparar o vestígio com a hora da vistoria.",
+      "A administração pede a leitura do ramal entre as visitas.",
+      "O inventário registra a mudança na rotina sem inventar um dia exato.",
+      "A ata preserva o áudio e suspende a conclusão sobre presença física.",
+      "O croqui marca o observador. A fonte do som continua sob investigação.",
+      "A reunião corrige a legenda do avistamento e preserva o intervalo verificado.",
+      "A gravação deixa de servir como lista de quem estava no cômodo.",
+      "A mesa funde os dois relatos na ficha de uma única observação.",
+      "O objeto entra na sequência da vistoria. A identidade de quem o usou segue aberta.",
+      "A administração é chamada a explicar o que pôde observar no livro.",
+      "A relação de itens vai para o inventário. A promessa exige outro documento.",
+      "A equipe preserva as duas hipóteses até recuperar a marca de desgaste.",
+      "A vistoria passa a registrar uso recente. A identidade do ocupante fica resguardada."
+    ],
+    "imp": [
+      "A janela continua na planta como ponto observado. A ata admite a troca de ocupantes.",
+      "O livro cita a transmissão do vigia. A observação só é contada uma vez.",
+      "A ronda deixa de usar a luz como confirmação da presença da guarda.",
+      "As duas pessoas continuam na reconstituição do vestuário.",
+      "A perícia guarda as duas amostras. O clarão não identifica uma profissão.",
+      "A equipe conserva os dois pontos de escuta na planta.",
+      "A ata distingue a caminhada medida de um trajeto mais rápido.",
+      "A vistoria retira uma passagem do ensaio. Os demais acessos continuam em exame.",
+      "A mesa descarta a caminhada ensaiada e pede outra medida antes de excluir alguém.",
+      "O documento é guardado com o depoimento. A intenção fica para o debate.",
+      "A pergunta que antecedeu a pausa entra na ata sem atribuir culpa pelo silêncio.",
+      "A perícia conserva as canetas compatíveis e pede uma amostra de referência.",
+      "A guarda retifica o intervalo observado. A autoria da distração continua aberta.",
+      "A ronda corrige a última posição verificada e conserva o trecho sem testemunha.",
+      "O uso do quarto vai a uma votação própria. A decisão não depende da acusação."
+    ]
   }
 };
   const cor = livro.cor;
@@ -639,44 +1909,80 @@
     casa=livro.modos[o.modo];menu=livro.bancos[casa.banco];
     arquivo=ler(k);
     if(!arquivo || !Array.isArray(arquivo.historico))arquivo={historico:[],seq:0,pares:[],funcao:0};
-    if(!arquivo.atual || turno!==arquivo.atual.turno) nova();
+    // Cada edição dos autos mantém as assinaturas e arquiva esboços incompatíveis.
+    if(arquivo.edicao!==2){
+      const velha=arquivo.atual;
+      if(velha&&!velha.fim&&velha.leads?.length)arquivo.esboco=velha.leads.map(l=>l.texto);
+      arquivo.pares=arquivo.historico.filter(h=>h.pontos===3&&h.par?.length===2).map(h=>h.par.slice().sort().join('/')).filter((x,i,a)=>a.indexOf(x)===i);
+      arquivo.atual=null; arquivo.edicao=2;
+    }
+    if(!arquivo.atual || turno!==arquivo.atual.turno) nova(arquivo.atual?.fim?(arquivo.atual.indice+1)%menu.length:arquivo.atual?.indice);
     else {ficha=arquivo.atual;ficha.turno=turno;salvar();}
     anterior=o.modo==='noite'&&o.anterior?.parecer ? o.anterior:null;
     return resumo();
   }
-  function nova() {
-    ficha=arquivo.atual={turno:chaveTurno(ctx),indice:arquivo.seq%menu.length,leads:[],rascunho:null,decisao:null,confianca:'',fim:false,desvios:0,par:[],operacoes:[],papel:arquivo.funcao};
+  function nova(indice=arquivo.seq%menu.length) {
+    const abertura=Date.now();
+    ficha=arquivo.atual={turno:chaveTurno(ctx),indice,abriu:abertura,leads:[],rascunho:null,decisao:null,confianca:'',fim:false,desvios:0,par:[],operacoes:[],papel:arquivo.funcao};
+    const visitas=arquivo.historico.filter(x=>x.partida===indice+1).length;
+    ficha.olhar=visitas%3;
     face=0;status='';painel=0;mao=null;salvar();
   }
   function dados(){
-    const v=livro.variantes[String(ctx.variante)]||{};
-    const tags=Object.assign({peso:ctx.peso,atraso:ctx.atraso,margem:60-Number(ctx.atraso||0)},v,livro.bio?.[ctx.personalidade]||{});
+    const v=livro.variantes[String(ctx.variante)]||livro.variantes.base||{};
+    const tags=Object.assign({peso:ctx.peso,atraso:ctx.atraso,margem:60-Number(ctx.atraso||0)},v,livro.bio?.[ctx.personalidade]||livro.bio?.guardia||{});
     const preencher=x=>String(x).replace(/\{(\w+)\}/g,(_,ch)=>tags[ch]??'—');
     const card=menu[ficha.indice].map(preencher);
     const ramos=livro.diligencias[casa.banco]?.[ficha.indice+1]?.map(d=>d.map(preencher));
-    return {ramos,q:card[0],fato:card[1],teses:[card[2],card[3],card[8]],obs:card.slice(4,8)};
+    const consequencia=preencher(livro.desfechos[casa.banco][ficha.indice]);
+    return {consequencia,ramos,q:card[0],fato:card[1],teses:[card[2],card[3],card[8]],obs:card.slice(4,8)};
   }
   function origens(){return [...new Set(ficha.leads.map(l=>l.origem))];}
-  function pontosLivres(){return Math.max(0,(casa.tardia?.includes(ficha.indice)?4:3)-ficha.operacoes.length);}
+  function matriz(){return livro.pares[casa.banco][ficha.indice+1];}
+  function codigoPar(a,b){return [a%4,b%4].sort().join('');}
+  function serve(a,b){
+    if(![a,b].every(n=>Number.isInteger(n)&&n>=0&&n<=7)||a===b)return false;
+    // A diligência suplementar acompanha a pista de origem. As quatro
+    // observações iniciais também permitem confrontos entre vias.
+    return a>=4||b>=4 ? a%4===b%4 : matriz().includes(codigoPar(a,b));
+  }
+  function fragilidade(par=ficha.par){
+    if(par.length<2)return 'Há apenas uma origem citada.';
+    if(serve(...par))return '';
+    if(par.some(n=>n>=4))return 'A diligência complementar precisa acompanhar a pista que deu origem à verificação.';
+    return livro.limites[casa.banco][ficha.indice+1][codigoPar(...par)]||'As duas pistas deixam a mesma questão em aberto.';
+  }
+  function orcamento(){
+    const o=origens(),semPar=o.length>0&&!o.some(a=>o.some(b=>serve(a,b)));
+    if(!ficha.reserva&&semPar&&ficha.operacoes.length>=3)ficha.reserva=true;
+    return (casa.tardia?.includes(ficha.indice)||ficha.desvios>=2||ficha.reserva?4:3)+(ficha.extra||0);
+  }
+  function pontosLivres(){return Math.max(0,orcamento()-ficha.operacoes.length);}
   function chave(i){return (ficha.indice+1)+'·'+['M','T','L','E'][i%4]+(i>=4?'2':'');}
   function tituloFonte(i){return i<4?fonte[i]:dados().ramos[i-4][0];}
   function resumo(){
     if(!ficha) return {estado:'aberto',parecer:'',pontos:0,origens:[],rota:'',confianca:''};
     const card=dados(),o=origens(),assinado=ficha.decisao!=null;
-    const valido=assinado && ficha.decisao===0 && ficha.par.length===2 && ficha.par.every(i=>o.includes(i)) && ficha.par[0]!==ficha.par[1];
+    const valido=assinado && ficha.decisao===0 && ficha.par.length===2 && ficha.par.every(i=>o.includes(i)) && serve(...ficha.par);
     const estado=!assinado?'aberto':!valido&&ficha.decisao!==0?'rever':valido?'sustentado':'hipotese';
     return {estado,parecer:assinado?card.teses[ficha.decisao]:'',pontos:valido?3:0,origens:o.map(chave),rota:rotas[o[0]]||'',confianca:ficha.confianca,
       pergunta:card.q,partida:ficha.indice+1,perfil:funcoes[ficha.papel],desvios:ficha.desvios,acoes:ficha.operacoes.length,
       hipotese:ficha.rascunho==null?'':card.teses[ficha.rascunho],revisao:assinado&&ficha.rascunho!==null&&ficha.decisao!==ficha.rascunho,
-      par:ficha.par.map(chave),inedito:!!ficha.inedito};
+      par:ficha.par.map(chave),inedito:!!ficha.inedito,limite:assinado?fragilidade():'',
+      efeito:!assinado?'':valido?card.consequencia:ficha.decisao===0?'A providência fica suspensa até comprovar o que falta.':'A mesa devolve a conclusão para revisão. Os registros continuam válidos.',
+      fez:ficha.usou||'',oficina:ficha.oficina||null,entrada:ficha.abriu,certezaInicial:ficha.antes||'',
+      angulo:perspectiva().nome,consultas:ficha.leads.map(l=>l.hora),orcamento:orcamento()};
   }
   function gravarAta() {
     if(ficha.fim || ficha.decisao==null)return;
-    const r=resumo(), par=ficha.par.slice().sort().join('/');
+    const r=resumo(), par=r.par.slice().sort().join('/');
     if(r.pontos===3 && !arquivo.pares.includes(par)){ficha.inedito=true;arquivo.pares.push(par);}
     ficha.fim=true;
-    const entry={...resumo(),fontes:ficha.leads.map(l=>({chave:chave(l.origem),titulo:l.eco?'Pista inconclusiva':tituloFonte(l.origem),nota:l.texto})),caminho:ficha.operacoes.slice(),hora:Date.now()};
-    arquivo.historico.push(entry);arquivo.historico=arquivo.historico.slice(-30);arquivo.seq++;salvar();
+    const entry={...resumo(),fontes:ficha.leads.map(l=>({chave:chave(l.origem),titulo:l.eco?'Pista inconclusiva':tituloFonte(l.origem),nota:l.texto})),caminho:ficha.operacoes.slice(),hora:Date.now(),registro:ficha.diario||{},provisorio:ficha.provisorio||'',reuso:!!ficha.reuso};
+    arquivo.historico.push(entry);arquivo.historico=arquivo.historico.slice(-90);arquivo.seq++;
+    arquivo.validas??={};
+    if(entry.pontos===3)arquivo.validas[ficha.indice]=true;
+    salvar();
   }
   function fecharPartida(){
     if(!ctx)return resumo();
@@ -695,10 +2001,14 @@
       'O total do relatório coincide com o primeiro registro. A planilha apenas importou a mesma linha.',
       'O laudo reproduz o resultado anterior. A oficina não repetiu o ensaio com outro controle.'
     ][i]) : i>=4 ? card.ramos[i-4][1] : card.obs[i];
-    ficha.leads.push({origem:i,eco,texto});
+    ficha.leads.push({origem:i,eco,texto,hora:Date.now()});
     ficha.operacoes.push((eco?'via ':'')+chave(i));
+    if(i<4)ficha.foco=i;
     if(eco)ficha.desvios++;
-    status=eco?(pontosLivres()?'Essa pista não acrescenta uma origem.':'Consultas esgotadas. Confira as origens antes de assinar.'):'';
+    if(ficha.operacoes.length===1)ficha.primeira=i;
+    status=eco?(pontosLivres()?'A pista abriu um desvio. A origem ainda precisa de confirmação.':'Consultas esgotadas. Confira as origens antes de assinar.'):'';
+    if(eco&&ficha.desvios===2)status+=' Uma consulta de revisão foi reservada.';
+    if(ficha.operacoes.length===3&&pontosLivres()&&ficha.reserva)status='Ainda falta um confronto pertinente. Uma consulta de revisão foi reservada.';
     etapa='campo';painel=1;mao=null;delete ficha.minuta;salvar();
   }
   function redigir(i){
@@ -711,7 +2021,14 @@
     if(ficha.fim || mao===null || !ficha.confianca || !ficha.par.length || bloqueio)return;
     bloqueio=true;ficha.decisao=mao;gravarAta();etapa='fim';bloqueio=false;
   }
+  function esperaAnexo(n=ficha.indice){
+    return !!(casa.requerAnexo?.includes(n+1)&&livro.variantes[ctx.variante]?.tardia&&typeof ctx.anexo==='function'&&!ctx.anexo());
+  }
+  function falta(n){
+    return typeof ctx.capitulo==='function'?Math.max(0,Number(casa.minimo?.[n]||0)-Number(ctx.capitulo()||0)):0;
+  }
   function marcos(){
+    if(esperaAnexo())return 100;
     if(typeof ctx.capitulo!=='function')return 0;
     return Math.max(0,Number(casa.minimo?.[ficha.indice]||0)-Number(ctx.capitulo()||0));
   }
@@ -723,18 +2040,158 @@
   }
   function relatorio(x){
     const nomes={aberto:'Em aberto',rever:'Rever conclusão',hipotese:'Hipótese sem confronto',sustentado:'Conclusão sustentada'};
-    return '<div class="label">'+nomes[x.estado]+' · '+x.pontos+'/3</div>'+bloco(x.parecer)+inf([x.perfil,x.rota,x.confianca,x.par?.length?'Fontes citadas '+x.par.join(' + '):''].filter(Boolean).join(' · '));
+    return '<div class="label">'+nomes[x.estado]+' · '+x.pontos+'/3</div>'+bloco(x.parecer)+inf([x.perfil,x.rota,x.confianca,x.par?.length?'Fontes citadas '+x.par.join(' + '):''].filter(Boolean).join(' · '))+
+      (x.limite?inf(x.limite):'')+(x.efeito?'<div class="retorno">'+escape(x.efeito)+'</div>':'')+
+      (x.fez?inf('Contribuição · '+x.fez):'')+(x.oficina?inf(x.oficina.modo+' · '+x.oficina.observacao):'');
   }
   function opcoes(card){
     return '<div class="stack">'+misturar([0,1,2],k+'|'+arquivo.seq).map(i=>bot('t'+i,escape(card.teses[i]),mao===i?'ativo':'')).join('')+'</div>';
   }
   function historico(){
-    return '<h2>Memória do caso</h2>'+inf('Neste aparelho · '+arquivo.seq+' pareceres · '+arquivo.pares.length+' pares de rotas distintos.' )+
+    return '<h2>Memória do caso</h2>'+painelSerie()+(arquivo.esboco?'<details><summary>Anotações da edição anterior</summary>'+arquivo.esboco.map(bloco).join('')+'</details>':'')+inf('Neste aparelho · '+arquivo.seq+' pareceres · '+arquivo.pares.length+' pares de rotas distintos.' )+
     (!arquivo.historico.length?bloco('Seu primeiro parecer ficará aqui. Você pode consultar os anteriores sem gastar uma ação.'):
     arquivo.historico.slice().reverse().map(x=>'<details><summary>'+escape(x.partida+' · '+x.pergunta)+'</summary>'+relatorio(x)+
-    inf('Primeira leitura · '+x.hipotese)+inf((x.revisao?'Revisão · ':'')+x.acoes+' ações · '+x.desvios+' desvios')+x.fontes.map(l=>bloco(l.chave+' · '+(l.titulo?l.titulo+' · ':'')+l.nota)).join('')+'</details>').join(''))+
-    bot('campo','Voltar à pergunta','prim');
+    inf('Primeira leitura · '+x.hipotese)+inf((x.revisao?'Revisão · ':'')+x.acoes+' ações · '+x.desvios+' desvios')+(x.registro?.lembranca?inf('Antes de investigar · '+x.registro.lembranca):'')+(x.registro?.motivo?inf('Justificativa · '+x.registro.motivo):'')+(x.registro?.valor?inf('Defendi · '+x.registro.valor):'')+x.fontes.map(l=>bloco(l.chave+' · '+(l.titulo?l.titulo+' · ':'')+l.nota)).join('')+'</details>').join(''))+
+    bot('campo','Voltar à pergunta','prim')+bot('baixar','Salvar meu histórico em JSON','sec');
   }
+  // Cada mediador quer preservar algo. Muda a ordem da consulta, nunca o fato.
+  const interesses={
+    costa:[['A responsável pela casa','“Se essa história circular, alguém pode perder uma casa. Mostre primeiro o que foi visto.”'],
+    ['O encarregado do inventário','“Preciso entregar o inventário hoje. O que é possível registrar sem adivinhar?”'],
+    ['A vizinha','“Conheço essa rotina há anos. Tenho medo de tomar o costume por prova.”']],
+    banco:[['A responsável pela remessa','“A agência espera uma resposta rápida. Quanto desta história posso confirmar?”'],
+    ['O conferente','“Assino pelo que contei. Quero entender o que passou pelo controle.”'],
+    ['A representante da equipe','“Um erro no relatório pode custar um emprego. Qual hipótese ainda cabe?”']],
+    eco:[['A guardiã do acervo','“Eu prometi preservar as lembranças. Investigue sem abrir o conteúdo pessoal.”'],
+    ['O supervisor de turno','“Preciso restabelecer a operação. Qual etapa já está comprovada?”'],
+    ['A representante da equipe','“Conheço quem trabalha aqui. Não quero que minha confiança substitua o registro.”']]
+  };
+  function perspectiva(){
+    const p=interesses[livro.id][(ficha.indice+ficha.olhar+(ctx.modo==='noite'?1:ctx.modo==='solo'?2:0))%3];
+    return {nome:p[0],frase:p[1]};
+  }
+  function voz(){
+    const p=perspectiva();
+    return '<details class="voz"><summary>'+escape(p.nome)+' · ouvir a preocupação</summary>'+bloco(p.frase)+inf('Fala de contexto. Não conta como prova.')+'</details>';
+  }
+  function certeza(){
+    return '<div class="pills"><span class="mi">Primeira leitura</span>'+['Com ressalva','Com segurança'].map((x,i)=>bot('g'+i,x,ficha.antes===x?'ativo':'')).join('')+'</div>';
+  }
+  const recursos=['Mapear as diligências','Contestar minha hipótese','Rastrear a procedência','Recuperar uma consulta','Protocolar minuta'];
+  const ajuda=['Veja as quatro verificações possíveis antes de escolher onde gastar sua próxima ação.',
+    'Registre uma explicação rival e abra uma verificação independente da primeira pista sem consumir outra ação.',
+    'Identifique os registros derivados e confira o alcance do par antes de assinar.',
+    'Reconstrua a ordem de consulta e recupere o custo de um desvio.',
+    'Registre a primeira versão e reserve uma consulta adicional para a retificação.'];
+  function diario(id,legenda){
+    return '<details class="anotar"><summary>'+escape(legenda)+'</summary><label class="mi">Anotação opcional neste aparelho<textarea data-nota="'+id+'" rows="2" maxlength="240" placeholder="Escreva aqui…">'+escape(ficha.diario?.[id]||'')+'</textarea></label></details>';
+  }
+  function escrever(e){
+    const n=e.target?.dataset?.nota;
+    if(!ficha||!['lembranca','motivo','interesse','clareza','participacao','proxima','valor'].includes(n))return;
+    const val=String(e.target.value||'').slice(0,240);
+    if(ficha.fim){
+      const ultima=arquivo.historico.at(-1);
+      if(ultima?.entrada!==ficha.abriu)return;
+      (ultima.registro??={})[n]=val;
+    }
+    (ficha.diario??={})[n]=val;salvar();
+  }
+  function introducao(){
+    const visto=arquivo.historico.filter(x=>x.partida===ficha.indice+1).at(-1);
+    return '<div class="preparar">'+(visto?inf('Você já examinou esta dúvida. A ata anterior continua no histórico.'):'')+
+      diario('lembranca','O que lembra?')+
+      bot('escolher','Outra pergunta','sec')+'</div>';
+  }
+  function painelSerie(){
+    const hs=arquivo.historico;
+    const cont=rotas.map(r=>hs.filter(h=>h.rota===r).length);
+    return '<div class="curso"><strong>'+Object.keys(arquivo.validas||{}).length+' de 15</strong> dúvidas sustentadas neste caso'+
+      '<div class="faixa">'+menu.map((_,i)=>'<i class="'+(arquivo.validas?.[i]?'sim':hs.some(h=>h.partida===i+1)?'talvez':'')+'"></i>').join('')+'</div></div>'+
+      (hs.length?inf(rotas.map((v,i)=>v+' '+cont[i]).join(' · ')):'');
+  }
+  function escolher(){
+    return '<h2>O mesmo caso, outra pergunta</h2>'+painelSerie()+inf('As atas e as observações ficam disponíveis no Histórico. Cada nova pergunta tem seu próprio limite de consultas.')+
+      '<div class="stack perguntas">'+menu.map((l,i)=>{
+        const cap=falta(i),t=esperaAnexo(i);
+        const texto=cap?'A partir do capítulo '+casa.minimo[i]:t?'Aguardando o termo da tarde':l[0].replace(/\{(\w+)\}/g,(_,n)=>livro.variantes[ctx.variante]?.[n]||'…');
+        return bot('q'+i,'<b>'+String(i+1).padStart(2,'0')+'</b> '+escape(texto)+(arquivo.validas?.[i]?' · ✓':''),i===ficha.indice?'ativo':'',!!(cap||t));
+      }).join('')+'</div>'+bot('campo','Voltar','sec');
+  }
+  function contribuicao(){
+    const f=ficha;
+    if(f.papel===0)return dados().ramos.map((r,i)=>bloco(rotas[i]+' · '+r[0])).join('');
+    if(f.papel===1)return bloco('Leitura rival · '+dados().teses[f.rival]);
+    if(f.papel===2)return f.leads.map(l=>inf(chave(l.origem)+' · '+(l.eco?'derivada, sem nova origem':tituloFonte(l.origem)))).join('');
+    if(f.papel===3)return bloco('Ordem de abertura · '+f.operacoes.join(' → '))+inf('Um desvio foi recuperado. O histórico conserva o custo.');
+    return bloco('Minuta · '+f.provisorio)+inf('Uma consulta ficou reservada para revisão.');
+  }
+  function contribuir(){
+    const f=ficha, papel=f.papel;
+    const anterior=anotacao();
+    let acao=bot('papel',recursos[papel],'sec',papel===3&&!f.desvios);
+    if(papel===1){
+      const reserva=(f.primeira??0)+4;
+      acao=origens().includes(reserva)?inf('A verificação independente já foi feita.'):
+        '<div class="stack">'+misturar([0,1,2].filter(i=>i!==f.rascunho),k+f.indice).map(i=>bot('b'+i,escape(dados().teses[i]))).join('')+'</div>';
+    }
+    return '<details class="oficio" '+(f.usou&&f.mostrar?'open':'')+'><summary>'+funcoes[papel]+' · '+(f.usou?'contribuição registrada':recursos[papel])+'</summary>'+
+      inf(ajuda[papel])+(f.usou?contribuicao():acao)+'</details>'+
+      (anterior?bot('trazer','Recuperar registro já consultado · '+anterior.chave,'sec'):'');
+  }
+  function especial(rival){
+    const f=ficha;
+    if(f.usou||f.rascunho===null||f.fim)return;
+    if(f.papel===1){
+      if(![0,1,2].includes(rival)||rival===f.rascunho||origens().includes(f.primeira+4))return;
+      f.rival=rival;f.extra=1;lancar(f.primeira+4);
+    }else if(f.papel===3){
+      if(!f.desvios)return;
+      f.extra=1;
+    }else if(f.papel===4){f.provisorio=dados().teses[f.rascunho];f.extra=1;}
+    f.usou=recursos[f.papel];f.mostrar=true;
+    status=funcoes[f.papel]+' · '+f.usou;salvar();
+  }
+  function anotacao(){
+    if(ficha.reuso||ficha.fim||!origens().length)return;
+    const card=dados();
+    for(const h of arquivo.historico.slice().reverse()){
+      if(h.partida!==ficha.indice+1||h.pergunta!==card.q)continue;
+      for(const l of h.fontes||[]){
+        const i=card.obs.findIndex((t,j)=>t===l.nota&&chave(j)===l.chave);
+        if(i>=0&&!origens().includes(i))return {...l,i};
+      }
+    }
+  }
+  function recuperar(){
+    const a=anotacao();if(!a)return;
+    ficha.reuso=true;
+    ficha.leads.push({origem:a.i,texto:a.nota,hora:Date.now(),arquivo:true});
+    ficha.foco=a.i;status='Origem recuperada da sua ata anterior. Nenhuma consulta gasta.';painel=1;salvar();
+  }
+  function depois(){
+    const p=perspectiva();
+    const valores={
+      costa:[['Conservar o nome em sigilo','Dar acesso ao inventário'],['Manter o quarto como está','Ouvir quem precisa dele'],['Informar a família agora','Aguardar nova vistoria']],
+      banco:[['Avisar a equipe agora','Aguardar a auditoria'],['Preservar a identidade','Ouvir o responsável em separado'],['Priorizar a restituição','Reconstituir primeiro a operação']],
+      eco:[['Preservar o sigilo da lembrança','Pedir consentimento para o exame'],['Reabrir a torre','Concluir a perícia antes'],['Informar a equipe','Ouvir a pessoa afetada primeiro']]
+    }[livro.id][(ficha.indice+ficha.olhar)%3];
+    const escala=(id,t)=>'<label>'+t+'<select data-nota="'+id+'"><option value="">—</option>'+[1,2,3,4,5].map(x=>'<option '+(String(x)===ficha.diario?.[id]?'selected':'')+'>'+x+'</option>').join('')+'</select></label>';
+    return '<details class="opinar"><summary>Decisão da mesa e avaliação</summary>'+bloco(p.frase)+
+      '<label>Que prioridade você defenderia?<select data-nota="valor"><option value="">Deixar em aberto</option>'+valores.map(x=>'<option '+(ficha.diario?.valor===x?'selected':'')+'>'+escape(x)+'</option>').join('')+'</select></label>'+inf('O debate é facultativo e não muda os pontos.')+
+      inf('Sua avaliação é opcional e fica neste aparelho. De 1 (pouco) a 5 (muito).')+
+      escala('clareza','Entendi as consequências')+escala('participacao','Minha ação fez diferença')+escala('interesse','Quero voltar ao caso')+
+      diario('proxima','O que tentaria de outro jeito?')+'</details>';
+  }
+  function exportar(){
+    if(!w.Blob||!w.URL?.createObjectURL){status='O navegador não permite baixar o histórico aqui.';desenhar();return;}
+    const dados={jogo:livro.id,modalidade:ctx.modo,versao:2,pareceres:arquivo.historico};
+    const a=w.document.createElement('a');
+    a.href=w.URL.createObjectURL(new w.Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));
+    a.download='MOSAICO-'+livro.id+'-'+ctx.modo+'.json';a.click();
+    setTimeout(()=>w.URL.revokeObjectURL(a.href),15000);
+  }
+
   function modelo(){
     const i=face, tipo=casa.banco==='casa'&&ficha.indice===0?'convites':livro.id;
     const rot=acesso2D?0:i*-90;
@@ -745,29 +2202,38 @@
       '<div class="stack">'+bot('plano',acesso2D?'Girar em 3D':'Vistas em 2D','alt')+
       '<div class="label">'+fonte[i]+'</div>'+
       '<p>'+escape(tipo==='convites'?['Inspecione os canhotos do portão.','Pergunte a quem conferiu os convites.','Compare as chegadas com o turno da equipe.','Separe os originais das cópias da cozinha.'][i]:casa.gestos[i])+'</p>'+bot('p'+i,olhou?'Ver fonte '+chave(i):'Consultar · 1 ação','prim',!olhou&&!pontosLivres())+'</div></div>'+
-      '<div class="pills">'+rotas.map((t,j)=>bot('f'+j,(origens().includes(j)?'✓ ':'')+t,i===j?'ativo':'')).join('')+'</div>';
+      '<div class="pills vias">'+rotas.map((t,j)=>bot('f'+j,(origens().includes(j)?'✓ ':'')+t,i===j?'ativo':'')).join('')+'</div>';
   }
   // Uma só origem. Mudar o ângulo, remover a capa ou voltar na linha do tempo
   // nunca conta como outra testemunha. O texto dá a mesma leitura na vista 2D.
   function bancada(){
-    const n=ficha.indice, b=casa.banco, dadosCaso=livro.variantes[ctx.variante]||{};
-    if(!origens().some(i=>i===0||i===3))return '';
-    let tit='',rot=[],vis=[],tipo=livro.id;
-    if(b==='imp' && tipo==='costa' && n===0){
-      tit='Esboços do vigia';rot=['1º clarão','2º clarão','3º clarão'];
-      vis=['Contorno à esquerda, sem feições','Vidro encoberto pela onda','Contorno à direita, sem feições'];
-    }else if(b==='casa' && n===0){
-      tipo='convites';tit='Controle da entrada';rot=['Frente','Verso'];
-      vis=['Três pares de canhotos','Caixa de crachás da equipe à parte'];
-    }else if(tipo==='banco' && ((b==='manha' && n===3)||(b==='captura' && n===1)||(b==='imp' && n===1))){
-      tit='Lacre e invólucro';rot=['Sob a dobra','Comparar a saída'];
-      vis=['Removido · '+(b==='imp'?'ML-8842':dadosCaso.antigo),'Despachado · '+(b==='imp'?'ML-8847':dadosCaso.novo)];
-    }else if(tipo==='eco' && n===4){
-      tit='Mídias sem a capa';rot=['Pessoal','Distribuidor'];
-      vis=['18 g · contatos separados',(18+Number(ctx.peso))+' g · ponte de cobre'];
-    }else return '';
-    const j=Math.min(ficha.pos||0,vis.length-1);
-    return '<details class="bancada"><summary>Examinar · '+escape(tit)+'</summary><div class="label">'+tit+' · inspeção</div><div class="mesa"><div class="arte '+tipo+' a'+([0,2,1][j])+' vista'+j+'" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong>'+escape(vis[j])+'</strong></div><div class="pills">'+rot.map((r,i)=>bot('z'+i,r,i===j?'ativo':'')).join('')+'</div></details>';
+    const n=ficha.indice, b=casa.banco;
+    if(!origens().length)return '';
+    if(b==='casa' && n===0){
+      return '<details class="bancada"><summary>Examinar o controle da entrada</summary><div class="mesa"><div class="arte convites a0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><strong>'+escape(ficha.pos?'Crachás da equipe em separado':'Três pares de canhotos')+'</strong></div><div class="pills">'+bot('z0','Frente')+bot('z1','Verso')+'</div></details>';
+    }
+    const cena=cenaAtual();
+    if(!cena)return '';
+    return '<div class="pericia">'+bot('oficina',cena,'sec')+(ficha.oficina?inf(ficha.oficina.observacao):'')+'</div>';
+  }
+  function cenaAtual(){
+    const n=ficha.indice,b=casa.banco;
+    if(livro.id==='costa'&&b==='imp'&&n===0)return 'Reconstituir os clarões';
+    if(livro.id==='banco'&&((b==='manha'&&n===3)||(b==='captura'&&n===1)||(b==='imp'&&n===1)))return 'Sobrepor os lacres';
+    if(livro.id==='eco'&&n===4)return 'Inspecionar os dois suportes';
+    return '';
+  }
+  function oficina(){
+    if(!cenaAtual()||!origens().length||marcos())return;
+    const v=livro.variantes[ctx.variante]||{},sessao=ficha;
+    abrirOficina({tipo:livro.id,antigo:v.antigo||'ML-8842',novo:v.novo||'ML-8847',peso:ctx.peso,plano:!!acesso2D,aoFechar:r=>{
+      if(ficha!==sessao||!dialog.open)return;
+      if(r?.concluida&&!ficha.fim){
+        ficha.oficina={modo:r.modo,observacao:r.observacao};
+        status='Observação guardada. A maquete conserva a origem da pista.';salvar();
+      }
+      desenhar(true);root.querySelector('[data-a=oficina]')?.focus();
+    }});
   }
   function notas(){
     return ficha.leads.map(l=>'<div class="nota"><div class="label">'+chave(l.origem)+' · '+(l.eco?'Pista inconclusiva':escape(tituloFonte(l.origem)))+'</div><p>'+escape(l.texto)+'</p></div>').join('');
@@ -776,22 +2242,23 @@
     if(!root||!dialog||!dialog.open||!ctx)return;
     const c=dados(),o=origens(),livres=pontosLivres(),f=ficha;
     const contador=()=>'<div class="row"><strong>'+livres+' '+(livres===1?'ação restante':'ações restantes')+'</strong>'+(livres&&!painel?bot('notas','Anotações ('+f.leads.length+')','alt'):'')+'</div>';
-    const papel=()=>'<details class="papel"><summary>'+funcoes[f.papel]+' · mudar papel</summary><div class="pills">'+funcoes.map((s,i)=>bot('r'+i,s,i===f.papel?'ativo':'')).join('')+'</div>'+inf(dicas[f.papel])+'</details>';
-    if(f.fim && etapa!=='arquivo' && etapa!=='nova')etapa='fim';
+    const papel=()=>'<details class="papel"><summary>'+funcoes[f.papel]+' · mudar papel</summary><div class="pills">'+funcoes.map((s,i)=>bot('r'+i,s,i===f.papel?'ativo':'')).join('')+'</div>'+inf(ajuda[f.papel])+'</details>';
+    if(f.fim && !['arquivo','nova','escolher'].includes(etapa))etapa='fim';
     let body='',intro='';
     if(etapa==='arquivo')body=historico();
+    else if(etapa==='escolher'){body=escolher();}
     else if(marcos()>0 && !f.fim){
-      body='<h2>Registro ainda lacrado</h2>'+bloco('Esta pergunta depende do capítulo '+casa.minimo[f.indice]+'. Volte ao caderno quando a cena acontecer.')+bot('x','Voltar ao jogo','prim');
+      body='<h2>Registro ainda lacrado</h2>'+bloco(esperaAnexo()?'A regional ainda precisa comunicar a contagem. Consulte o termo na revisão da tarde antes de assinar.':'Esta pergunta depende do capítulo '+casa.minimo[f.indice]+'. Volte ao caderno quando a cena acontecer.')+bot('escolher','Ver perguntas disponíveis','sec')+bot('x','Voltar ao jogo','prim');
     }else if(etapa==='fim'){
       const x=resumo();
-      body='<h2>'+escape(c.q)+'</h2>'+relatorio(x)+
+      body='<h2>'+escape(c.q)+'</h2><section class="lado-ata">'+relatorio(x)+
       (x.estado==='sustentado'?bloco(x.revisao?'Você reviu a primeira leitura. A ata conserva as duas versões.':'O par citado sustenta esta leitura.')+
         (f.inedito?inf('Novo par de rotas registrado no caderno.'):''):
-        bloco(x.estado==='hipotese'?'A afirmação é compatível com o caso. Para sustentá-la faltou citar uma segunda origem independente.':'O confronto permite registrar o seguinte. '+c.teses[0])+
-        inf(x.estado==='hipotese'?x.desvios?'O segundo documento repassou sua hipótese. Os dois registros têm a mesma origem e contam uma vez.':'Tente conferir a fonte por outro caminho na próxima investigação.':'A primeira interpretação precisa de revisão. '+ (c.obs.find((_,i)=>!o.includes(i)) || 'Confira as fontes.')))+
-      '<details><summary>Conferir as quatro vias</summary>'+c.obs.map((obs,i)=>bloco(fonte[i]+' · '+obs)).join('')+'</details>'+
+        bloco(x.estado==='hipotese'?'Sua hipótese é compatível com o caso, mas o par citado não resolve a questão.':'O confronto permite registrar o seguinte. '+c.teses[0])+
+        inf(x.estado==='hipotese'?x.desvios&&f.par.length<2?'O segundo documento repassou sua hipótese. Os dois registros têm a mesma origem e contam uma vez.':'Tente conferir a fonte por outro caminho na próxima investigação.':'A primeira interpretação precisa de revisão. Observe de novo o alcance das fontes citadas.'))+
+      '</section><section class="lado-controle"><details><summary>Rever as fontes consultadas</summary>'+notas()+'</details>'+depois()+
       inf('A ata está salva. O placar principal do jogo continua separado.')+
-      bot('x','Voltar ao jogo','prim')+bot('mais',arquivo.seq%15===0?'Reabrir a série':'Reabrir o caso com outra pergunta','sec');
+      (x.estado!=='sustentado'?bot('rever','Reinvestigar esta dúvida','prim'):'')+bot('x','Voltar ao jogo','prim')+bot('mais','Próxima pergunta','sec')+bot('escolher','Reabrir por outra perspectiva','sec')+'</section>';
     }else if(etapa==='nova'){
       body='<h2>Reabrir o mesmo caso?</h2>'+bloco('As provas anteriores ficam no histórico. A pergunta e o orçamento de ações mudam. A próxima ata substitui o parecer ativo para esta etapa.')+
         bot('iniciar','Investigar a próxima dúvida','prim')+bot('ata','Manter o parecer','sec');
@@ -800,18 +2267,20 @@
       if(etapa==='ata'){
         intro='<h2>'+escape(c.q)+'</h2>';
         const citadas=f.par.length;
-        body='<details><summary>Rever as anotações ('+f.leads.length+')</summary>'+notas()+'</details>'+
+        body='<section class="lado-ata"><details><summary>Rever as anotações ('+f.leads.length+')</summary>'+notas()+'</details>'+
           '<h3>O que entra na ata?</h3>'+opcoes(c)+
-          '<h3>Quais fontes sustentam a frase? · '+citadas+'/2</h3>'+
+          '</section><section class="lado-controle"><h3>Quais fontes sustentam a frase? · '+citadas+'/2</h3>'+
           '<div class="pills fontes">'+o.map(x=>bot('v'+x,(f.par.includes(x)?'✓ ':'')+chave(x)+' '+escape(tituloFonte(x)),f.par.includes(x)?'ativo':'')).join('')+'</div>'+
-          (citadas<2?inf('Com uma única origem, a assinatura vale como hipótese.'):'')+
+          (o.some(i=>i>=4)?inf('Cite uma diligência extra junto da pista da mesma via ou combine duas pistas iniciais.'):'' )+
+          (citadas<2?inf('Com uma única origem, a assinatura vale como hipótese.'):f.papel===2&&f.usou?inf(fragilidade()||'As duas origens cobrem aspectos complementares.'):'')+
+          diario('motivo','Que fato sustenta a conclusão?')+
           '<div class="pills">'+['Com ressalva','Com segurança'].map((t,j)=>bot('c'+j,t,f.confianca===t?'ativo':'')).join('')+'</div>'+
-          bot('assinar',citadas===1?'Assinar apenas como hipótese':'Assinar e encerrar esta dúvida','prim',mao==null||!f.confianca||!citadas)+bot('campo','Retomar investigação','sec');
+          bot('assinar',citadas===1?'Assinar apenas como hipótese':'Assinar e encerrar esta dúvida','prim',mao==null||!f.confianca||!citadas)+bot('campo','Retomar investigação','sec')+'</section>';
       }else if(!o.length){
         if(anterior)body+='<details><summary>Despacho da manhã</summary>'+bloco(anterior.parecer)+'</details>';
-        body+='<div class="row"><strong>Qual pista investigar?</strong><span class="label">'+livres+' ações</span></div>'+modelo()+papel();
+        body+='<div class="row"><strong>Qual pista investigar?</strong><span class="label">'+livres+' ações</span></div>'+modelo()+papel()+introducao();
       }else if(f.rascunho==null){
-        body=notas()+'<h3>Qual é sua primeira hipótese?</h3>'+inf('Você pode mudar de ideia depois de conferir outra fonte.')+opcoes(c)+bancada();
+        body=notas()+voz()+'<h3>Qual é sua primeira hipótese?</h3>'+certeza()+inf('Você pode mudar de ideia depois de conferir outra fonte.')+opcoes(c)+bancada();
       }else {
         intro='<div class="label">'+escape(casa.nome)+' · '+(f.indice+1)+'/15</div><h2>'+escape(c.q)+'</h2>';
         body=contador();
@@ -822,17 +2291,18 @@
             body+='<div class="nota"><div class="label">'+chave(ult.origem)+' · '+(ult.eco?'Pista inconclusiva':escape(tituloFonte(ult.origem)))+'</div><p>'+escape(ult.texto)+'</p></div><details><summary>Rever todas as pistas ('+f.leads.length+')</summary>'+notas()+'</details>';
           }else body+=notas();
           if(livres){
-            const i=o.filter(j=>j<4).at(-1);
+            const i=o.filter(j=>j<4).includes(f.foco)?f.foco:o.filter(j=>j<4).at(-1);
             const isDup=f.leads.some(l=>l.eco&&l.origem===i);
             const r=c.ramos?.[i];
             const acts=[];
+            if(o.filter(j=>j<4).length>1)body+='<div class="pills">'+o.filter(j=>j<4).map(j=>bot('u'+j,rotas[j],i===j?'ativo':'')).join('')+'</div>';
             if(r&&!o.includes(i+4))acts.push(bot('p'+(i+4),escape(r[0])+' · 1 ação'));
             if(!isDup&&(o.length>=2||livres>1))acts.push(bot('e'+i,escape(r?.[2]||deriva[i])+' · 1 ação'));
             body+='<div class="stack">'+misturar(acts,k+f.indice+o.length).join('')+'</div>'+bot('outra','Explorar outra via','prim');
           }else body+=inf('As consultas terminaram. Você ainda pode rever as provas e assinar.');
 
         }
-        body+=bot('ata','Redigir parecer',!livres?'prim':'sec')+bancada();
+        body+=bot('ata','Redigir parecer',!livres?'prim':'sec')+bancada()+contribuir();
         if(typeof ctx.maquete==='function' && (!ctx.liberada || ctx.liberada()))body+=bot('maquete','Explorar a maquete do jogo','sec');
         body+='<details><summary>Minha hipótese · '+funcoes[f.papel]+'</summary>'+bloco(c.teses[f.rascunho])+inf(dicas[f.papel])+bloco(c.fato)+'</details>';
       }
@@ -852,14 +2322,27 @@
   function agir(a){
     if(!ctx||!a)return;
     const i=Number(a.slice(1)),op=a[0];
+    ficha.mostrar=false;
     status='';
     if(a==='x')return sair();
+    if(a==='baixar')return exportar();
+    if(a==='rever'&&ficha.fim){nova(ficha.indice);etapa='campo';desenhar();return;}
+    if(a==='escolher'&&(ficha.fim||!ficha.leads.length)){etapa='escolher';desenhar();return;}
+    if(etapa==='escolher'&&op==='q'&&Number.isInteger(i)&&i>=0&&i<menu.length&&!falta(i)&&!esperaAnexo(i)&&(ficha.fim||!ficha.leads.length)){
+      nova(i);etapa='campo';desenhar();return;
+    }
     if(a==='maquete'&&typeof ctx.maquete==='function'&&(!ctx.liberada||ctx.liberada())){sair();ctx.maquete();return;}
     if(a==='arquivo'||a==='campo'||a==='ata'){etapa=a;if(a==='ata'&&ficha.rascunho===null)etapa='campo';}
     else if(a==='mais'&&ficha.fim){etapa='nova';}
-    else if(a==='iniciar'&&ficha.fim){nova();etapa='campo';}
+    else if(a==='iniciar'&&ficha.fim){nova((ficha.indice+1)%menu.length);etapa='campo';}
     else if(!ficha.fim && !marcos()){
       if(a==='assinar')assinar();
+      else if(a==='oficina')return oficina();
+      else if(a==='papel')especial();
+      else if(op==='b'&&a.length===2&&ficha.papel===1)especial(i);
+      else if(a==='trazer')recuperar();
+      else if(op==='u'&&i<4&&origens().includes(i)){ficha.foco=i;salvar();}
+      else if(op==='g'&&[0,1].includes(i)&&ficha.rascunho===null){ficha.antes=i?'Com segurança':'Com ressalva';salvar();}
       else if(a==='notas')painel=1-painel;
       else if(a==='plano')acesso2D=!acesso2D;
       else if(a==='outra'){painel=0;for(let j=1;j<=4;j++)if(!origens().includes((face+j)%4)){face=(face+j)%4;break;}}
@@ -885,6 +2368,7 @@
     }
   }
   function sair(){
+    encerrarOficina();
     clearInterval(temporizador);
     if(dialog?.open){if(dialog.close)dialog.close();else dialog.removeAttribute('open');}
     if(origemFoco?.isConnected)origemFoco.focus?.({preventScroll:true});
@@ -897,6 +2381,8 @@
       const host=d.createElement('div');host.id='mosaico-caderno';root=host.attachShadow({mode:'open'});
       root.innerHTML='<style>'+css+'</style><dialog aria-label="Caderno de provas"><header><div><span>MOSAICO</span><b>Caderno de provas</b></div>'+bot('x','Fechar','alt')+'</header><main></main></dialog>';
       dialog=root.querySelector('dialog');
+      root.addEventListener('input',escrever);
+      root.addEventListener('change',escrever);
       root.addEventListener('click',e=>{
         const b=e.target.closest('button');
         if(!b||b.disabled)return;
@@ -908,7 +2394,7 @@
           if(item){if(item.tagName==='H2')item.tabIndex=-1;item.focus({preventScroll:false});}
         }
       });
-      root.addEventListener('keydown',e=>{if(e.key==='Escape')sair();e.stopPropagation();});
+      root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.classList.contains('of-aberta'))sair();e.stopPropagation();});
       dialog.addEventListener('cancel',sair);
       dialog.addEventListener('click',e=>{if(e.target===dialog)sair();});
       root.addEventListener('pointerdown',e=>{inicioX=e.target.closest('.scene')?e.clientX:null;});
@@ -919,13 +2405,407 @@
       if(root.host.parentNode!==pai)pai.appendChild(root.host);
       etapa=ficha.fim?'fim':'campo';face=0;painel=ficha.leads.length?1:0;mao=ficha.minuta??null;status='';origemFoco=d.activeElement;
       if(dialog.showModal)dialog.showModal();else {dialog.setAttribute('open','');dialog.style.zIndex='2147483647';dialog.style.boxShadow='0 0 0 100vmax #040b13d9';}
-      if(typeof ctx.capitulo==='function'){
+      if(typeof ctx.capitulo==='function'||typeof ctx.anexo==='function'){
         let m=marcos();
         temporizador=setInterval(()=>{if(!dialog.open){clearInterval(temporizador);return;}if(m!==marcos()){m=marcos();desenhar();}},800);
       }
     }
     desenhar();return true;
   }
-  const css=":host{all:initial;--oro:#f3ca83;--ink:#0f1e29;--edge:#435967;--txt:#f5f1e8;--mut:#bfd0d9}\n*{box-sizing:border-box}\ndialog{padding:0;position:fixed;inset:0;margin:auto;width:min(620px,96vw);max-width:none;max-height:94vh;max-height:94dvh;overflow:hidden;background:linear-gradient(145deg,#172e3a,#0c1620 64%);color:var(--txt);border:1px solid #667e85;border-radius:20px;box-shadow:0 28px 94px #000a;font:16px/1.4 system-ui,sans-serif;color-scheme:dark;text-align:left}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#040b13d9;backdrop-filter:blur(5px)}\nheader,.row,.vistas,nav,.pills,.insp{display:flex;align-items:center;gap:8px}\nheader,.row{justify-content:space-between}\nheader{padding:13px 20px;background:linear-gradient(125deg,#1e3947,#172732);border-bottom:1px solid var(--edge)}\nheader b,header span{display:block}header b{font:600 22px Georgia,serif}header span,.label{color:var(--oro);text-transform:uppercase;font-weight:750;font-size:12px;letter-spacing:1.4px}\nmain{overflow:auto;overscroll-behavior:contain;padding:14px 20px max(22px,env(safe-area-inset-bottom));scrollbar-width:thin}\nnav{margin:0 0 15px;border-bottom:1px solid var(--edge);padding-bottom:11px}\nbutton,summary{font:600 15px/1.35 system-ui,sans-serif;cursor:pointer;color:inherit;min-height:44px;padding:10px 13px;touch-action:manipulation}\nbutton{border:1px solid #536d7c;box-shadow:0 3px #081521;background:linear-gradient(#2c4657,#1d3444);border-radius:11px;text-align:center;overflow-wrap:anywhere}\nbutton:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}\nbutton:not(:disabled):hover{border-color:var(--oro);filter:brightness(1.08)}\nbutton:not(:disabled):active{transform:translateY(2px);box-shadow:none}\nbutton:disabled{opacity:.46;cursor:default}nav button,.pills button{flex:1;padding:7px;font-size:14px}\nnav button,.alt{background:transparent;box-shadow:none}\n.ativo{background:#0c1924;border-color:var(--oro);color:var(--oro);box-shadow:inset 0 -3px var(--oro)}\n.prim,.sec{width:100%;margin:6px 0}.prim{background:var(--oro);color:#12202b;border-color:#fffc;box-shadow:0 3px #08131d;font-weight:800}\nh2{font:600 clamp(22px,4.3vw,29px)/1.12 Georgia,serif;margin:7px 0 13px;text-wrap:balance}\nh3{font-size:16px;margin:15px 0 7px}.mi{color:var(--mut);font-size:14px}p{margin:8px 0 12px;overflow-wrap:anywhere}\n.paper,.aviso,.nota{border-left:3px solid var(--oro);background:#fff1;padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:12px}\n.aviso{background:#12272a;color:#c5f5e7;border-color:#81d5b8;font-size:14px}\n.nota p{margin-bottom:0}.row{margin:10px 0}.stack{display:grid;gap:8px;flex:1}.stack button:not(.prim){text-align:left}.pills{flex-wrap:wrap;margin:12px 0}.pills button{flex:1 0 auto}\ndetails{margin:9px 0;border-bottom:1px solid var(--edge)}summary{padding-left:0}\n.vistas{justify-content:center;gap:0;isolation:isolate}.flecha{min-width:44px;font:28px/1 Georgia,serif;padding:7px;z-index:2}\n.scene{--tam:150px;--z:75px;width:202px;height:220px;display:grid;place-items:center;perspective:660px;touch-action:pan-y;user-select:none;position:relative}\n.obj{width:var(--tam);height:var(--tam);position:relative;transform-style:preserve-3d;transform:rotateY(var(--graus));}\n.lado{position:absolute;inset:0;transform:rotateY(var(--ang)) translateZ(var(--z));backface-visibility:hidden;background:linear-gradient(140deg,#425969,#0e2131);border:1px solid #9fb5b9;border-radius:9px;box-shadow:inset 0 0 26px #0004;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}\n.l0{--ang:0deg}.l1{--ang:90deg}.l2{--ang:180deg}.l3{--ang:270deg}\n.lado small{font:11px ui-monospace,monospace;letter-spacing:2px;color:#f4e7c7}\n.lado b{font:600 14px Georgia,serif}.plano .lado{display:none;transform:none}.plano .lado.atual{display:flex}\n.arte{width:97px;height:75px;position:relative;border:3px solid #0f1d26;box-shadow:0 5px 8px #0006,inset 0 0 8px #0008;background:#123144}\n.arte i{display:block;position:absolute}\n.costa{background:linear-gradient(140deg,#a6c1cb,#345a70 60%,#192d3c);border:5px ridge #b68a59}\n.costa i:nth-child(1){width:4px;left:47%;inset-block:0;background:#c29268;z-index:1}\n.costa i:nth-child(2){height:4px;top:39%;inset-inline:0;background:#c29268;z-index:1}\n.costa i:nth-child(3){border-radius:100% 100% 8% 8%;bottom:0;left:23%;width:20px;height:32px;background:#1d3138;box-shadow:0 -13px 0 -3px #1d3138}\n.costa i:nth-child(4){width:50%;height:100%;right:0;background:linear-gradient(108deg,transparent 27%,#fff4 30%,transparent 52%)}\n.costa.a1 i:nth-child(3){left:50%}.costa.a2 i:nth-child(3){opacity:0}.costa.a3 i:nth-child(3){left:38%}\n.banco{border-radius:11px;background:repeating-linear-gradient(30deg,#88785b,#88785b 1px,#726348 2px,#726348 4px);border-color:#ceb589}\n.banco i:nth-child(1){inset:10px -3px auto;height:5px;background:repeating-linear-gradient(90deg,#564c43 0 2px,#e4cf9e 2px 4px)}\n.banco i:nth-child(2){left:29px;top:23px;background:#e8e4cc;width:45px;height:30px;transform:rotate(-4deg);border:1px solid #dec7a1}\n.banco i:nth-child(3){top:4px;left:14px;height:33px;width:9px;background:#cf6254;border:1px solid #ffb497;border-radius:3px;transform:rotate(15deg)}\n.banco i:nth-child(4){background:repeating-linear-gradient(90deg,#121c26 0 2px,transparent 2px 3px);left:35px;top:31px;width:31px;height:14px}\n.banco.a1 i:nth-child(3){transform:rotate(-35deg)}.banco.a2 i:nth-child(2){background:#b7c5bf}.banco.a3 i:nth-child(3){left:69px;background:#c67536}\n.eco{border-color:#92bfdc;border-radius:4px 4px 13px 4px;background:repeating-linear-gradient(90deg,#164768 0 8px,#338194 8px 9px)}\n.eco i:nth-child(1){left:32px;top:12px;width:25px;height:26px;background:#07151e;border:3px inset #4b585d;box-shadow:0 1px 4px #000}\n.eco i:nth-child(2){left:8px;right:8px;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#ecb964 0 5px,#113049 5px 9px)}\n.eco i:nth-child(3){top:8px;left:8px;width:8px;height:8px;border-radius:50%;background:var(--oro);box-shadow:0 0 7px var(--oro)}\n.eco.a2 i:nth-child(4),.eco.a3 i:nth-child(4){bottom:10px;left:14px;width:13px;height:7px;border:2px solid #e1ebff;border-bottom:none}\n@media(max-width:560px){main{padding:10px 14px 20px}header{padding:9px 14px}header b{font-size:19px}.insp{flex-direction:column;gap:0}.scene{height:179px;--tam:139px;--z:69.5px}.insp .stack{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}.insp .stack p{width:100%;margin:1px 0}.insp .alt{order:1}nav{margin-bottom:10px}.pills button{font-size:13px}.insp .label{order:0}.insp p{order:2}.insp .prim{order:3}.mi{margin:6px 0}.paper{padding:10px}}\n@media(max-height:460px){header{padding:4px 14px}header span{display:none}main{padding-block:6px}}\n\n.bancada{border:1px solid #607582;border-radius:14px;background:#152733;padding:14px 12px;margin-bottom:14px}\n.bancada .mesa{display:flex;align-items:center;gap:18px;justify-content:center;perspective:420px;margin-top:10px}\n.mesa .arte{flex:none;transform:rotateY(16deg) rotateX(8deg);box-shadow:4px 4px #06121a,6px 10px 12px #0005}\n.mesa .vista1{transform:rotateY(-15deg) rotateX(4deg)}\n.mesa .vista2{transform:rotateY(-26deg) rotateX(-3deg)}\n.mesa .banco.a2 i:nth-child(3){left:57px;transform:rotate(-18deg)}\n.bancada .pills{margin-bottom:0}\n.convites{background:linear-gradient(150deg,#483b31,#8f714e);border:2px solid #b1926e;border-radius:7px}\n.convites i{width:72px;height:29px;left:9px;top:22px;background:repeating-linear-gradient(90deg,#e6cca0 0 22px,#876641 22px 23px);border:2px solid #ffe5af;border-radius:3px;box-shadow:0 3px 4px #0006;transform:rotate(10deg)}\n.convites i:nth-child(2){transform:translateY(-8px) rotate(-12deg)}\n.convites i:nth-child(3){transform:translateY(9px) rotate(6deg)}\n.convites i:nth-child(4){width:16px;height:16px;top:30px;left:38px;background:radial-gradient(#cc7553,#993729);border-radius:50%;border:2px solid #c35c3e}\n.convites.a1 i:nth-child(3){transform:rotate(-28deg)}.convites.a2 i:nth-child(3){transform:rotate(0deg) translateY(16px)}.convites.a3 i:nth-child(2){transform:translateY(-18px)}\n.bancada{padding:0 13px}.bancada[open]{padding-bottom:10px}.bancada[open] .label{display:none}\n.pills button{white-space:normal;max-width:100%;overflow-wrap:anywhere}\n.stack,.insp,.insp .stack,.vistas{min-width:0}.stack{grid-template-columns:minmax(0,1fr)}\n.stack .prim{margin-block:3px}.pills.fontes{gap:6px}\n.papel{border:none;margin:3px 0}.papel summary{color:var(--mut);font-size:14px}\ndialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:min(95dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px))}\n@media(max-width:560px){\n .pills{margin-block:7px}.insp .pills{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.insp{gap:0}\n .insp .stack{width:100%}.scene{width:min(196px,54vw);height:165px;--tam:129px;--z:64.5px}\n .lado{gap:6px}.label{letter-spacing:1px;font-size:11px}\n .row{margin:7px 0}p{margin:5px 0 8px}.paper,.aviso,.nota{margin-bottom:8px}\n h3{margin:8px 0 6px}h2{font-size:22px;margin:6px 0 9px}nav{padding-bottom:7px;margin-bottom:9px}\n main{padding:10px 12px 14px}header{padding:7px 14px}\n .bancada .mesa{gap:9px;font-size:14px}.bancada .mesa strong{overflow-wrap:anywhere}\n}\n@media(max-height:480px) and (min-width:561px){\n header{padding:4px 16px}header span{display:none}main{padding-top:6px}nav{margin-bottom:6px;padding-bottom:4px}.scene{height:161px;--tam:130px;--z:65px}\n}\nsummary{list-style:none}summary::-webkit-details-marker{display:none}\nsummary:before{content:'›';display:inline-block;width:17px;color:var(--oro);font:bold 20px/1 Georgia}\ndetails[open]>summary:before{transform:rotate(90deg);transform-origin:28% 53%}\n@media(max-height:510px) and (min-width:700px){\n dialog{width:min(95vw,910px)}\n main[data-tela=inicio]{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:5px 19px;align-items:start;padding:7px 15px}\n main[data-tela=inicio] nav{grid-row:1;grid-column:1;margin:0}\n main[data-tela=inicio] .label,main[data-tela=inicio] h2,main[data-tela=inicio] .paper,main[data-tela=inicio] .papel{grid-column:1;margin:1px 0}\n main[data-tela=inicio] h2{font-size:21px}\n main[data-tela=inicio] .paper{padding:7px 10px;font-size:14px}\n main[data-tela=inicio] .row{grid-area:1/2;margin:0;align-self:center}\n main[data-tela=inicio] .insp{display:grid;grid-template-columns:1fr 1fr;grid-area:2/2/6/3;gap:6px}\n main[data-tela=inicio] .insp .vistas{grid-column:1;gap:0}\n main[data-tela=inicio] .scene{width:127px;--tam:104px;--z:52px;height:132px}\n main[data-tela=inicio] .lado{gap:2px}.lado .arte{transform:scale(.88)}\n main[data-tela=inicio] .flecha{min-width:34px;padding:2px}\n main[data-tela=inicio] .insp .stack{gap:4px}\n main[data-tela=inicio] .insp .stack p{margin:0;font-size:13px}\n main[data-tela=inicio] .insp .stack button{font-size:13px;padding:4px;margin:0}\n main[data-tela=inicio] .insp .label{display:none}\n main[data-tela=inicio] .insp .pills{grid-column:1/-1;gap:4px;margin:2px 0}\n main[data-tela=inicio] .insp .pills button{font-size:12px;padding:4px}\n}\n@media(max-width:360px), (max-height:690px) and (max-width:560px){\n header{padding:4px 10px}header span{display:none}header b{font-size:18px}\n main{padding:6px 10px 10px;font-size:14px}h2{font-size:19px;margin:6px 0}\n button{font-size:14px;padding:6px 8px}\n .paper,.aviso,.nota{padding:6px 8px}\n .row,.pills{margin:4px 0}.insp .stack p{font-size:13px}\n .scene{height:127px;--tam:102px;--z:51px}.lado{gap:1px}.lado .arte{transform:scale(.9)}\n main[data-tela=inicio] .insp .pills{display:flex;gap:4px}\n main[data-tela=inicio] .insp .pills button{padding:4px 3px;font-size:12px}\n}\n";
+  function encerrarOficina(){if(typeof fecharOficina==='function')fecharOficina();}
+    // Oficina do Caderno. Uma projeção ortográfica dos mesmos modelos fornece a
+  // planta e a vista elevada. Em RA a inscrição no vídeo é manual, sem rastrear
+  // superfícies, fotografar, transmitir nem gravar a imagem da câmera.
+  let oficinaAtiva = null;
+  function fecharOficina() { if (oficinaAtiva) oficinaAtiva(); }
+  function abrirOficina({tipo, antigo, novo, peso, plano, aoFechar}={}) {
+    if (!dialog?.open || !['costa','banco','eco'].includes(tipo)) return false;
+    fecharOficina();
+    const doc = dialog.ownerDocument, win = doc.defaultView;
+    const casa = tipo==='costa', banco = tipo==='banco';
+    const n = casa ? 'A janela da casa' : banco ? 'Lacres em confronto' : 'Mídias sob a lupa';
+    const selos = [antigo,novo].map(s=>String(s||'').replace(/[^\dA-Za-z-]/g,'').slice(0,12)||'—');
+    const diferenca = Number(peso), temMassa = Number.isFinite(diferenca) && diferenca>0;
+    const origem = root.activeElement;
+    const painel = doc.createElement('section');
+    painel.className='of-lab';
+    painel.setAttribute('aria-label','Oficina de investigação');
+    const botao=(id,t,extra='')=>'<button type="button" data-of="'+id+'" '+extra+'>'+t+'</button>';
+    const pista=(id,rotulo,min,max,valor,passo=1)=>'<label class="of-pista"><span>'+rotulo+'</span><input type="range" aria-label="'+rotulo+'" min="'+min+'" max="'+max+'" value="'+valor+'" step="'+passo+'" data-of="'+id+'"><output></output></label>';
+    const comandos = casa ?
+      pista('posto','Posição',-1,1,-1)+'<div class="of-fila">'+[1,2,3].map(i=>botao('cl'+i,i+'º clarão')).join('')+'</div>'+botao('troca','Simular troca') :
+      banco ? pista('giro','Girar',-35,35,25,5)+pista('registro','Registro',-60,60,-45,5)+botao('alternar','Ver selo anterior') :
+      '<div class="of-fila">'+botao('capaA','Retirar capa A')+botao('capaB','Retirar capa B')+'</div><div class="of-fila">'+botao('girar','Girar peça B')+botao('lupa','Usar lupa')+'</div>';
+    painel.innerHTML=`
+    <style>
+      dialog.of-aberta{width:min(96vw,610px)}
+      dialog.of-aberta>header,dialog.of-aberta>main{display:none!important}
+      .of-lab{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:15px 17px max(16px,env(safe-area-inset-bottom));display:grid;gap:11px;background:radial-gradient(ellipse at 20% -8%,#264458 0,#152735 45%,#0c1924 100%);color:#f4f6f8}
+      .of-lab *{min-width:0}
+      .of-lab [hidden]{display:none!important}
+      .of-lab button{min-height:43px;padding:7px 10px;font-size:14px;font-weight:640;line-height:1.25;border-radius:10px}
+      .of-lab button[aria-pressed=true]{border-color:var(--oro);box-shadow:inset 0 -3px var(--oro);background:#102130;color:var(--oro)}
+      .of-lab button[data-of=voltar]{box-shadow:none;background:#183041}
+      .of-lab button[data-of=guardar]{width:100%;background:var(--oro);color:#0a1924;border:1px solid #fff9;font-weight:800}
+      .of-head,.of-fila,.of-lab .of-pista{display:flex;align-items:center;gap:8px}
+      .of-head{justify-content:space-between}
+      .of-head strong{font:600 clamp(18px,4.8vw,24px)/1.1 Georgia,serif;display:block}
+      .of-head small,.of-lab .of-passos{display:block;color:var(--oro);text-transform:uppercase;font-size:11px;letter-spacing:1.45px;font-weight:750;margin-bottom:4px}
+      .of-fila button{flex:1 1 0}
+      .of-cena,.of-ferramentas{display:grid;gap:10px;align-content:start}
+      .of-palco{position:relative;isolation:isolate;overflow:hidden;border:1px solid #4b6879;border-radius:14px;background:radial-gradient(ellipse at 50% 25%,#1d394c,#061420 88%);box-shadow:inset 0 0 25px #04101b66;aspect-ratio:1.56;user-select:none;-webkit-user-select:none}
+      .of-palco>video,.of-palco>.of-arte,.of-palco svg,.of-reticula{position:absolute;width:100%;height:100%;inset:0}
+      .of-palco>video{object-fit:cover;opacity:.72;pointer-events:none}
+      .of-palco.of-video{touch-action:none;cursor:move}.of-palco.of-volume{touch-action:pan-x;cursor:ns-resize}.of-palco:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+      .of-arte{pointer-events:none}
+      .of-reticula{background:linear-gradient(#89b9cf10 1px,transparent 1px) center/24px 24px,linear-gradient(90deg,#89b9cf10 1px, transparent 1px) center/24px 24px;pointer-events:none}
+      .of-aba button{box-shadow:none;background:#0e2332;color:#d1e6ef}
+      .of-msg,.of-orientar{font-size:14px;line-height:1.34;color:#e2eef1}
+      .of-orientar{font-size:13px;color:#c2dce7}
+      .of-msg{border-left:3px solid var(--oro);padding:6px 10px;border-radius:0 8px 8px 0;background:#040e193f}
+      .of-lab .of-pista{font-size:14px;font-weight:630;line-height:1.2}
+      .of-pista span{flex:0 0 64px}.of-pista output{flex:0 0 56px;font-size:13px;color:var(--oro);text-align:right;font-variant-numeric:tabular-nums}
+      .of-pista input{accent-color:var(--oro);margin:0;flex:1;min-height:39px;cursor:grab;touch-action:pan-y}
+      .of-pista input:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+      .of-lab .of-ar button{padding:4px;min-height:36px}
+      .of-comandos{display:grid;gap:8px}
+      @media(max-height:740px){.of-lab,.of-cena,.of-ferramentas,.of-comandos{gap:6px}.of-lab{padding:9px 12px 12px}.of-head small{display:none}.of-lab button{font-size:13px;min-height:40px}.of-lab .of-pista input{min-height:34px}}
+      @media(max-width:360px){.of-lab{padding:7px 9px 12px}.of-lab button{font-size:13px;padding:7px}.of-msg{font-size:13px}.of-head small{display:none}.of-fila{gap:5px}}
+      @media(max-height:600px) and (max-width:370px){.of-lab .of-palco{height:29dvh;aspect-ratio:auto}.of-lab .of-msg{line-height:1.2}.of-lab .of-passos{margin-bottom:2px}}
+      @media(orientation:landscape) and (min-width:560px) and (max-height:620px){
+        dialog.of-aberta{width:min(97vw,985px)}
+        .of-lab{grid-template-columns:1.05fr 1fr;align-items:center;column-gap:16px}
+        .of-head{grid-column:1/-1}.of-lab .of-palco{aspect-ratio:auto;height:min(56dvh,317px)}
+        .of-lab .of-head strong{font-size:20px}
+        .of-lab .of-msg{font-size:13px}
+      }
+    </style>
+    <div class="of-head"><div><small>MOSAICO · Oficina</small><strong>${n}</strong></div>${botao('voltar','Voltar')}</div>
+    <div class="of-cena">
+      <div class="of-fila of-aba" role="group" aria-label="Visualização">${botao('m2','Planta 2D')}${botao('m3','Modelo 3D')}${botao('mar','Câmera RA')}</div>
+      <div class="of-palco"><video muted playsinline hidden aria-hidden="true"></video><div class="of-reticula"></div><div class="of-arte" role="img"></div></div>
+      <div class="of-orientar" role="status" hidden></div>
+      <div class="of-ar" hidden><div class="of-fila">${botao('reduzir','Reduzir')}${botao('centrar','Centralizar')}${botao('ampliar','Ampliar')}</div></div>
+    </div>
+    <div class="of-ferramentas">
+      <div class="of-msg" role="status" aria-atomic="true"></div>
+      <div class="of-comandos">${comandos}</div>
+      ${botao('guardar','Registrar observação','disabled')}
+    </div>`;
+    const el=(q)=>painel.querySelector(q), ac=(id)=>el('[data-of="'+id+'"]');
+    const palco=el('.of-palco'), arte=el('.of-arte'), video=el('video'), aviso=el('.of-orientar');
+    const seleciona=(id,b)=>ac(id).setAttribute('aria-pressed',String(b));
+    const saida=(id,t)=>{const inp=ac(id);inp.nextElementSibling.textContent=t;inp.setAttribute('aria-valuetext',t);};
+    let modo=plano?'2D':'3D', finalizada=false, observacao='', fechada=false;
+    let luz=1, troca=false, anterior=false, abertaA=false, abertaB=false, girada=false, lupa=false;
+    const vistos=new Set();
+    let camera=null, sessao=0, ponteiro=null, zoom=1, dx=0, dy=0, inclinacao=36;
+    const angulo=()=>modo==='2D'?0:inclinacao*Math.PI/180;
+    const encurtamento=()=>Math.cos(angulo());
+    const limita=(x,a,b)=>Math.max(a,Math.min(b,x));
+    function ajustar(){
+      arte.style.transform=modo==='RA'?'translate('+dx+'%, '+dy+'%) scale('+zoom+')':'';
+    }
+    function recado(msg){
+      aviso.hidden=!msg; aviso.textContent=msg;
+    }
+    function desligar(msg=''){
+      sessao++;
+      const fluxo=camera;camera=null;
+      if(fluxo)fluxo.getTracks().forEach(t=>t.stop());
+      video.srcObject=null; video.hidden=true;
+      palco.classList.remove('of-video'); palco.removeAttribute('tabindex'); palco.removeAttribute('aria-label');
+      el('.of-ar').hidden=true;
+      ac('mar').textContent='Câmera RA';
+      ponteiro=null;
+      if(modo==='RA')modo='3D';
+      ajustar();recado(msg);
+    }
+    async function ligar(){
+      if (camera || ac('mar').textContent==='Cancelar') {desligar();desenho();return;}
+      if(!win.navigator.mediaDevices?.getUserMedia){
+        recado('A câmera está indisponível. Todas as operações podem ser feitas em 2D e 3D.');return;
+      }
+      const minha=++sessao;
+      ac('mar').textContent='Cancelar';
+      recado('Aguardando autorização. O vídeo fica neste aparelho e não é gravado.');
+      try {
+        const fluxo=await win.navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+        if(fechada || minha!==sessao || doc.hidden || !dialog.open){
+          fluxo.getTracks().forEach(t=>t.stop());return;
+        }
+        camera=fluxo;
+        fluxo.getVideoTracks().forEach(t=>t.addEventListener('ended',()=>{if(camera===fluxo){desligar('Câmera encerrada.');desenho();}},{once:true}));
+        video.muted=true;video.srcObject=fluxo;video.hidden=false;
+        await video.play();
+        if(fechada||minha!==sessao)return;
+        modo='RA';zoom=.86;dx=dy=0;
+        palco.classList.add('of-video');palco.tabIndex=0;palco.setAttribute('aria-label','Alinhe o modelo por arraste ou pelas setas.');
+        el('.of-ar').hidden=false;
+        ac('mar').textContent='Desligar RA';
+        recado('Alinhamento manual sobre vídeo local. Arraste o modelo ou use as setas. Sem gravação nem rastreamento.');
+        desenho();
+      } catch(e) {
+        if(!fechada && minha===sessao){desligar('A câmera não abriu. Continue por qualquer vista sem perder o ensaio.');desenho();}
+      }
+    }
+    const esconder=()=>{if(doc.hidden){desligar();desenho();}};
+    const sumir=()=>{if(!fechada){desligar();desenho();}};
+    function tecla(e){
+      if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();terminar(false);}
+    }
+    // O menu de origem fica oculto, para que o foco nunca escape da oficina.
+    const observa=new win.MutationObserver(()=>{if(!dialog.open || !dialog.isConnected || !painel.isConnected)terminar(null);});
+    function terminar(registrar){
+      if(fechada)return;
+      fechada=true;
+      const resultado={concluida:!!registrar&&finalizada,observacao:registrar&&finalizada?observacao:'',modo};
+      observa.disconnect();desligar();
+      doc.removeEventListener('visibilitychange',esconder);
+      win.removeEventListener('pagehide',sumir);
+      root.removeEventListener('keydown',tecla,true);
+      dialog.removeEventListener('close',cancelar);
+      dialog.classList.remove('of-aberta');painel.remove();
+      oficinaAtiva=null;
+      if(registrar!==null){
+        if(origem?.isConnected)origem.focus({preventScroll:true});
+        if(typeof aoFechar==='function')aoFechar(resultado);
+      }
+    }
+    function cancelar(){terminar(null);}
+    oficinaAtiva=cancelar;
+    doc.addEventListener('visibilitychange',esconder);
+    win.addEventListener('pagehide',sumir);
+    root.addEventListener('keydown',tecla,true);
+    dialog.addEventListener('close',cancelar);
+    observa.observe(dialog,{attributes:true,attributeFilter:['open'],childList:true});
+    if(root.host?.parentNode)observa.observe(root.host.parentNode,{childList:true});
+    painel.addEventListener('pointerdown',e=>e.stopPropagation());
+    painel.addEventListener('pointerup',e=>e.stopPropagation());
+    palco.addEventListener('pointerdown',e=>{
+      if(modo==='2D'||ponteiro)return;
+      palco.setPointerCapture?.(e.pointerId);
+      ponteiro={id:e.pointerId,x:e.clientX,y:e.clientY,a:dx,b:dy,t:inclinacao};
+    });
+    palco.addEventListener('pointermove',e=>{
+      if(ponteiro?.id!==e.pointerId)return;
+      if(modo==='3D'){
+        const prox=limita(Math.round(ponteiro.t+68*(e.clientY-ponteiro.y)/palco.clientHeight),15,57);
+        if(prox!==inclinacao){inclinacao=prox;desenho();}
+        return;
+      }
+      dx=limita(ponteiro.a+100*(e.clientX-ponteiro.x)/palco.clientWidth,-42,42);
+      dy=limita(ponteiro.b+100*(e.clientY-ponteiro.y)/palco.clientHeight,-42,42);ajustar();
+    });
+    for(const evento of ['pointerup','pointercancel','lostpointercapture'])palco.addEventListener(evento,()=>ponteiro=null);
+    palco.addEventListener('keydown',e=>{
+      if(modo==='3D'&&['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();e.stopPropagation();inclinacao=limita(inclinacao+(e.key==='ArrowUp'?-6:6),15,57);desenho();return;
+      }
+      if(modo!=='RA'||!e.key.startsWith('Arrow'))return;
+      e.preventDefault();e.stopPropagation();
+      dx=limita(dx+(e.key==='ArrowLeft'?-4:e.key==='ArrowRight'?4:0),-42,42);
+      dy=limita(dy+(e.key==='ArrowUp'?-4:e.key==='ArrowDown'?4:0),-42,42);ajustar();
+    });
+    // Losangos de referência, malha e sólidos projetados em três eixos.
+    const lista=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+    const texto=(x,y,t,tam=18,cor='#e2f3ff',al='middle')=>`<text x="${x}" y="${y}" text-anchor="${al}" fill="${cor}" font-family="system-ui,sans-serif" font-size="${tam}" font-weight="700">${t}</text>`;
+    const defs=`<defs>
+       <linearGradient id="of-aco" x2=".35" y2="1"><stop stop-color="#fcf7cf"/><stop offset=".31" stop-color="#9b7140"/><stop offset=".55" stop-color="#ffdfa0"/><stop offset="1" stop-color="#91603e"/></linearGradient>
+       <linearGradient id="of-tecido" x2=".77" y2=".95"><stop stop-color="#ae8960"/><stop offset=".56" stop-color="#7a5436"/><stop offset="1" stop-color="#452d27"/></linearGradient>
+       <linearGradient id="of-mar" x2="0" y2="1"><stop stop-color="#1e556e"/><stop offset="1" stop-color="#0b283e"/></linearGradient>
+       <linearGradient id="of-azul" x2=".6" y2="1"><stop stop-color="#5086cd"/><stop offset=".56" stop-color="#245198"/><stop offset="1" stop-color="#142f5b"/></linearGradient>
+       <linearGradient id="of-placa" x2=".8" y2="1"><stop stop-color="#23706a"/><stop offset="1" stop-color="#0b2432"/></linearGradient>
+       <linearGradient id="of-luz" x2=".7" y2="1"><stop stop-color="#fff7c6"/><stop offset="1" stop-color="#cb9453"/></linearGradient>
+       <pattern id="of-trama" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1L7 3M3 0L1 7" stroke="#ffe6ac" stroke-width=".7" opacity=".3"/></pattern>
+    </defs>`;
+    function solido(x,y,larg,prof,altura,ang,face,lateral){
+      const t=ang*Math.PI/180, c=Math.cos(t),s=Math.sin(t),h=Math.sin(angulo())*altura/.59;
+      const k=encurtamento(), a=larg/2,b=prof/2;
+      const vertices=[[-a,-b],[a,-b],[a,b],[-a,b]].map(([u,v])=>[u*c-v*s,k*(u*s+v*c)]);
+      const pontos=vertices.map(([u,v])=>[u+x,v+y]);
+      let lados='';
+      for(let i=0;i<4;i++){
+        const [X,Y]=pontos[i],[U,V]=pontos[(i+1)%4];
+        if(U<X && h)lados+=`<path d="M${X} ${Y}L${U} ${V}v${h}L${X} ${Y+h}Z" fill="${lateral}" stroke="#0a1724" stroke-width="1.2"/>`;
+      }
+      return lados+`<g transform="matrix(${c} ${k*s} ${-s} ${k*c} ${x} ${y})">${face}</g>`;
+    }
+    function janela(){
+      const pos=+ac('posto').value, vigia=pos===0, x=171+pos*114, ocupante=troca&&luz===3?'B':'A';
+      const lado=luz===1?-1:luz===3?1:0, alvo=171+lado*38;
+      const bloqueado=luz===2 || pos!==0;
+      if(vigia)vistos.add(luz===3&&troca?4:luz);
+      const via=['Popa','Vigia','Proa'][pos+1];
+      saida('posto',via);seleciona('troca',troca);
+      ac('troca').textContent=troca?'Desfazer a troca':'Simular a troca';
+      [1,2,3].forEach(i=>seleciona('cl'+i,i===luz));
+      const prox=[1,2,3,4].find(i=>!vistos.has(i));
+      const instr=!vigia?'Mova a mira para o posto do vigia.':
+        prox===4?'Simule a troca e examine o 3º clarão.':
+        prox===3&&troca?'Desfaça a troca e examine o 3º clarão.':
+        prox?'Confira o '+prox+'º clarão na posição do vigia.':'Compare a imagem do 3º clarão com e sem troca.';
+      const visao=luz===2?'A onda encobre o vidro.':vigia?'O vidro revela uma silhueta sem rosto.':'A mira aponta para a parede.';
+      observacao='No ensaio, uma pessoa e duas em revezamento produzem os mesmos contornos no 1º e no 3º clarões. A onda encobre o 2º. O registro não identifica quem estava ali.';
+      finalizada=vistos.size===4;
+      const msg=finalizada?'O mesmo contorno é possível com ou sem troca. O ensaio testa essa possibilidade, sem identificar ninguém.':instr+' '+visao;
+      const silhueta=`<path d="M412 171Q414 133 437 133H459Q483 133 484 171V181H412Z" fill="#172534"/><ellipse cx="448" cy="116" rx="16" ry="21" fill="#172534"/>`;
+      const casa3=solido(171,90,258,118,23,0,`
+        <rect x="-129" y="-59" width="258" height="118" fill="url(#of-tecido)" stroke="#d4b793" stroke-width="3"/>
+        ${lista(11,i=>`<path d="M${-110+i*22} -58v116" stroke="#ffdda84d"/>`)}
+        <path d="M-125 58V-54H125V58M-129 54h66M129 54H63" fill="none" stroke="#ebd2a9" stroke-width="10"/>
+        <path d="M-63 55H63" stroke="#97edf5" stroke-width="6"/>
+        <path d="${troca?'M-38 21Q-85 10 -83 -21 M78 -18Q78 25 38 21':'M-38 21H40'}" stroke="#f0e7c4" stroke-width="2.5" stroke-dasharray="5,5" fill="none"/>
+        <text x="0" y="-20" font-size="18" font-family="system-ui" font-weight="700" fill="#fff4d8" text-anchor="middle">ENSAIO</text>
+        ${luz===2&&troca?`<circle cx="-83" cy="-21" r="18" fill="#152634" stroke="#ffe2a0" stroke-width="2"/>${texto(-83,-15,'A',19)}<circle cx="78" cy="-18" r="18" fill="#164850" stroke="#79ede3" stroke-width="2"/>${texto(78,-12,'B',19)}`:
+          `<circle cx="${lado*38}" cy="21" r="19" fill="${ocupante==='A'?'#152634':'#164850'}" stroke="${ocupante==='A'?'#ffe2a0':'#79ede3'}" stroke-width="3"/>${texto(lado*38,28,ocupante,20)}`}
+      `,'#3e3026');
+      const janelaY=90+54*encurtamento();
+      const svg=`
+      <rect x="18" y="154" width="308" height="170" rx="25" fill="url(#of-mar)"/>
+      ${lista(8,i=>`<path d="M${26+i%2*15} ${171+i*19} q12 -6 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0" stroke="#8dd4ef" opacity=".23" fill="none"/>`)}
+      ${casa3}
+      <path d="M${x} 281 L${vigia?111:x-27} ${janelaY}H${vigia?231:x+27}Z" fill="#fff397" opacity=".26"/>
+      <path d="M${x} 281L${vigia?alvo:x} ${janelaY}" stroke="#ffe9aa" stroke-dasharray="5 5" stroke-width="2.7"/>
+      ${luz===2?'<path d="M28 201Q89 177 152 201T319 190L316 225Q163 223 28 233Z" fill="#4186a8"/><path d="M28 201Q89 177 152 201T319 190" stroke="#d4fbff" stroke-width="9" fill="none"/>':''}
+      <path d="M32 257H270Q299 259 318 280Q304 301 270 304H32Z" fill="#20344a" stroke="#d9e6df" stroke-width="4"/>
+      <path d="M57 266V295M171 266V295M285 266V295" stroke="#8eacc4" stroke-width="5"/>
+      <circle cx="${x}" cy="280" r="15" fill="#ffdb84" stroke="#1e343d" stroke-width="4"/>
+      <g transform="translate(-4,0)">
+      ${texto(438,44,'MIRA FIXA',18,'#edd5a2')}
+      <rect x="355" y="62" width="166" height="135" rx="8" fill="#08131a" stroke="#ac8860" stroke-width="7"/>
+      <rect x="368" y="75" width="140" height="109" fill="url(#of-luz)"/>
+      ${luz===2?`<path d="M368 90Q393 69 424 89T508 86V184H368Z" fill="#4683a0"/><path d="M368 90Q393 69 424 89T508 86" stroke="#e2f3ff" stroke-width="6" fill="none"/>`:bloqueado?'<rect x="368" y="75" width="140" height="109" fill="url(#of-tecido)"/>':`<g transform="translate(${lado*24-10},0)">${silhueta}</g>`}
+      <path d="M438 74V185M366 118H510" stroke="#352f29" stroke-width="6"/>
+      ${texto(438,230,via,20)}${texto(438,262,luz+'º clarão',20,'#b6d0dc')}
+      ${texto(438,298,troca?'A → B':'A → A',23,'#91ebdb')}
+      </g>`;
+      return [svg,msg,via+'. '+luz+'º clarão. '+visao+' Ensaio '+(troca?'com':'sem')+' troca.'];
+    }
+    function malote(){
+      const gir=+ac('giro').value, reg=+ac('registro').value, reto=gir===0, encaixe=reto&&reg===0;
+      const id=anterior?selos[0]:selos[1];
+      saida('giro',gir+'°');saida('registro',reg===0?'Centro':(reg<0?'← ':'→ ')+Math.abs(reg));
+      if(encaixe)vistos.add(anterior?'A':'B');
+      finalizada=vistos.size===2;
+      ac('alternar').textContent=anterior?'Ver selo da saída':'Ver selo anterior';
+      const instr=!reto?'Gire o malote até nivelar a costura branca com a linha tracejada.':
+        !encaixe?'Desloque o registro até os dois anéis cobrirem os rebites.':
+        !finalizada?'As marcas coincidem. Alterne o selo para comparar os códigos no mesmo encaixe.':'Os pontos de fixação coincidem. Os códigos mudam entre os dois registros.';
+      observacao='Os dois pontos da trava coincidem. O lacre '+selos[0]+' foi retirado e '+selos[1]+' seguiu na saída. A troca não demonstra o conteúdo.';
+      const face=`
+        <rect x="-157" y="-77" width="314" height="154" rx="11" fill="url(#of-tecido)" stroke="#d2ab76" stroke-width="3"/>
+        <rect x="-155" y="-75" width="310" height="150" rx="10" fill="url(#of-trama)"/>
+        <path d="M-141 -60H141V59H-141Z" stroke="#d5ba95" stroke-width="2.4" stroke-dasharray="5 4" fill="none"/>
+        <path d="M-105 -75V64M105 -75V64" stroke="#3f2921" stroke-width="21"/>
+        <path d="M-105 -75V65M105 -75V65" stroke="#b9a685" stroke-width="2" stroke-dasharray="8 5"/>
+        <path d="M-69 -13Q-64 -60 0 -57Q64 -60 69 -13" stroke="#37281d" stroke-width="27" fill="none"/>
+        <path d="M-69 -13Q-64 -60 0 -57Q64 -60 69 -13" stroke="#fff7dc" stroke-width="4" stroke-dasharray="6 3" fill="none"/>
+        <path d="M-156 -8H156" stroke="#1c1715" stroke-width="17"/>
+        <path d="M-156 -8H156" stroke="url(#of-aco)" stroke-width="10" stroke-dasharray="4 3"/>
+        <rect x="-87" y="-28" width="174" height="40" rx="9" fill="#283945" stroke="#d4c19a" stroke-width="2"/>
+        ${[-64,64].map(x=>`<circle cx="${x}" cy="-8" r="12" fill="url(#of-aco)"/><circle cx="${x}" cy="-8" r="6" fill="#261e1b"/>`).join('')}
+        <rect x="-52" y="-23" width="104" height="31" rx="7" fill="${anterior?'#8b3636':'#074c51'}" stroke="#fbe8bc" stroke-width="2"/>
+        ${texto(0,0,encaixe?id:'••••',20,'#fff8e8')}
+        <path d="M-118 49H118" stroke="#ffffee" stroke-width="4" stroke-dasharray="7 4"/>
+        <path d="M-84 24H84" stroke="#fff3d025" stroke-width="8"/>
+      `;
+      const k=encurtamento(), c=encaixe?'#77ffe3':'#ffdd8a';
+      const svg=`<ellipse cx="273" cy="200" rx="174" ry="72" opacity=".52" fill="#000a12"/>
+        ${solido(270,161,303,147,31,gir,face,'#423028')}
+        <g transform="translate(${270+reg},161)">
+          <rect x="-165" y="${-k*82}" width="330" height="${k*164}" fill="#86d4e311" stroke="#84dce97f" stroke-width="2" rx="11"/>
+          <path d="M-185 ${k*49}H185" stroke="${c}" stroke-dasharray="10 6" stroke-width="3" fill="none"/>
+          ${[-64,64].map(x=>`<circle cx="${x}" cy="${-8*k}" r="19" stroke="${c}" stroke-width="3" fill="none"/><path d="M${x} ${-8*k-27}v11M${x} ${-8*k+16}v11" stroke="${c}" stroke-width="3"/>`).join('')}
+        </g>
+        <rect x="28" y="10" width="484" height="35" rx="10" fill="#071924"/>
+        ${texto(270,34,'REGISTRO  ·  '+(anterior?'ANTES DO CORTE':'NA SAÍDA'),19,'#cfecf3')}
+        <rect x="104" y="292" width="332" height="44" fill="#08151d" rx="10"/>
+        ${texto(270,321,encaixe?id:'Alinhe as duas marcas',23,c)}`;
+      return [svg,instr,(anterior?'Antes do corte':'Na saída')+'. '+(encaixe?'Selo '+id:instr)];
+    }
+    function midias(){
+      seleciona('capaA',abertaA);seleciona('capaB',abertaB);
+      seleciona('girar',girada);seleciona('lupa',lupa);
+      ac('capaA').textContent=abertaA?'Repor capa A':'Retirar capa A';
+      ac('capaB').textContent=abertaB?'Repor capa B':'Retirar capa B';
+      ac('lupa').textContent=lupa?'Afastar lupa':'Usar lupa';
+      ac('lupa').disabled=!(abertaA&&abertaB&&girada);
+      const ok=abertaA&&abertaB&&girada&&lupa;
+      if(ok)finalizada=true;
+      const instr=!abertaA||!abertaB?'Retire as duas capas. Preserve o conteúdo pessoal.':
+        !girada?'Gire a peça B para alinhar as fileiras de contatos.':
+        !lupa?'Aproxime a lupa das duas fileiras alinhadas.':
+        'Em A há um vão entre os contatos centrais. Em B um fio de cobre liga os dois.';
+      observacao='Só a peça B, do distribuidor, tem uma ponte de cobre entre os contatos centrais.'+(temMassa?' A mídia pessoal pesa 18 g e B pesa '+(18+diferenca)+' g.':'')+' Nenhum conteúdo foi aberto.';
+      const contatos=(b)=>`<path d="M-74 53H74V104H-74Z" fill="#0c222d" stroke="#86a1aa" stroke-width="1.5"/>
+       ${lista(6,i=>`<rect x="${-68+i*24}" y="58" width="16" height="40" rx="3.4" fill="url(#of-aco)" stroke="#f1d697" stroke-width="1.5"/>`)}
+       ${b?'<path d="M-12 74Q0 66 12 74" fill="none" stroke="#391807" stroke-width="11"/><path d="M-12 74Q0 66 12 74" fill="none" stroke="#fc9850" stroke-width="8"/><path d="M-12 73Q0 65 12 73" fill="none" stroke="#ffdbaf" stroke-width="2"/><g fill="#ffefd5" stroke="#cf5827" stroke-width="2"><circle cx="-12" cy="74" r="5"/><circle cx="12" cy="74" r="5"/></g>':''}`;
+      const placa=b=>{
+        const ab=b?abertaB:abertaA, x=b?397:143;
+        const face=ab?`<rect x="-89" y="-111" width="178" height="222" rx="11" fill="url(#of-placa)" stroke="#66aaa0" stroke-width="3"/>
+          ${lista(6,i=>`<path d="M${-60+i*24} 58 v-12 L${-35+i*14} 14V-39" stroke="#64baaa" stroke-width="2.5" fill="none"/>`)}
+          <path d="M-67 25V-64L-42 -88H16M67 25V-82H42" fill="none" stroke="#9ab4ae" stroke-width="2.5"/>
+          ${lista(8,i=>`<path d="M-52 ${-47+i*8}h104" stroke="#d7cd9e" stroke-width="4"/>`)}
+          <rect x="-42" y="-55" width="84" height="76" rx="6" fill="#0c1721" stroke="#719293" stroke-width="2"/>
+          ${texto(0,-8,b?'B':'A',26,'#c3eae4')}
+          <circle cx="-67" cy="25" r="5" fill="#ffdd9b"/><circle cx="67" cy="25" r="5" fill="#ffdd9b"/>
+          ${contatos(b)}`:`<rect x="-90" y="-112" width="180" height="224" rx="14" fill="url(#of-azul)" stroke="#92c6fa" stroke-width="3"/>
+          <rect x="-77" y="-99" width="154" height="198" rx="8" fill="none" stroke="#0f274a" stroke-width="4"/>
+          ${lista(7,i=>`<path d="M${-54+i*18} -80v42" stroke="#163967" stroke-width="10" stroke-linecap="round"/><path d="M${-51+i*18} -79v40" stroke="#6fb3ee" stroke-width="2" stroke-linecap="round"/>`)}
+          ${texto(0,17,b?'B':'A',33,'#bde9fa')}
+          <path d="M-28 57L0 80L28 57Z" fill="#88c4fd"/>`;
+        const massa=ab&&(!b||temMassa)?(18+(b?diferenca:0))+' g':'Capa';
+        return `<rect x="${x-107}" y="7" width="214" height="34" rx="9" fill="#091e2f"/>
+          ${texto(x,31,b?'B · Distribuidor':'A · Pessoal',20)}
+          <ellipse cx="${x}" cy="254" rx="107" ry="36" fill="#020d16" opacity=".7"/>
+          ${solido(x,167,169,212,20,b&&!girada?180:0,face,'#0d2938')}
+          ${ok?`<g transform="translate(${x} 186)"><rect x="-120" y="-54" width="240" height="108" rx="40" stroke="#c6eafa" stroke-width="4" fill="#0c1b27"/><g transform="scale(1.52) translate(0,-78)">${contatos(b)}</g></g>`:''}
+          <rect x="${x-64}" y="296" width="128" height="39" rx="9" fill="#0a1b28"/>
+          ${texto(x,323,massa,23,'#9ce4d6')}`;
+      };
+      return [placa(false)+placa(true),instr,'A, mídia pessoal. B, distribuidor. '+(ok?observacao:instr)];
+    }
+    function desenho(){
+      if(fechada)return;
+      seleciona('m2',modo==='2D');seleciona('m3',modo==='3D');seleciona('mar',modo==='RA');
+      palco.classList.toggle('of-volume',modo==='3D');
+      ac('m3').textContent=modo==='3D'?'Inclinar 3D':'Modelo 3D';
+      if(modo==='3D'){
+        palco.tabIndex=0;palco.setAttribute('aria-label','Inclinação de '+inclinacao+' graus. Arraste na vertical ou use as setas para cima e para baixo.');
+      } else if(modo==='2D'){palco.removeAttribute('tabindex');palco.removeAttribute('aria-label');}
+      const [grafico,msg,descricao]=casa?janela():banco?malote():midias();
+      arte.setAttribute('aria-label',descricao);
+      arte.innerHTML=`<svg viewBox="0 0 540 346" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${grafico}</svg>`;
+      el('.of-msg').innerHTML='<span class="of-passos">'+(finalizada?'Observação disponível':casa?'Ensaio · '+vistos.size+'/4':banco?'Ajuste · '+vistos.size+'/2':'Inspeção sem leitura')+'</span>'+msg;
+      ac('guardar').disabled=!finalizada;
+      ajustar();
+    }
+    painel.addEventListener('input',e=>{if(e.target.type==='range')desenho();});
+    painel.addEventListener('click',e=>{
+      e.stopPropagation();
+      const b=e.target.closest('button[data-of]');
+      if(!b||b.disabled)return;
+      const op=b.dataset.of;
+      if(op==='voltar'||op==='guardar'){terminar(op==='guardar');return;}
+      if(op==='mar'){ligar();return;}
+      if(op==='m3'&&modo==='3D'){inclinacao=inclinacao<30?36:inclinacao<43?53:16;}
+      else if(op==='m2'||op==='m3'){desligar();modo=op==='m2'?'2D':'3D';}
+      if(op==='reduzir'||op==='ampliar')zoom=limita(zoom+(op==='reduzir'?-.13:.13),.45,1.95);
+      if(op==='centrar'){zoom=.86;dx=dy=0;}
+      if(/^cl[123]$/.test(op))luz=+op[2];
+      if(op==='troca')troca=!troca;
+      if(op==='alternar')anterior=!anterior;
+      if(op==='capaA'){abertaA=!abertaA;lupa=false;}
+      if(op==='capaB'){abertaB=!abertaB;lupa=false;}
+      if(op==='girar'){girada=!girada;lupa=false;}
+      if(op==='lupa')lupa=!lupa;
+      desenho();
+    });
+    dialog.appendChild(painel);dialog.classList.add('of-aberta');
+    desenho();ac('voltar').focus({preventScroll:true});return true;
+  }
+
+  const css=":host{all:initial;--oro:#f3ca83;--ink:#0f1e29;--edge:#435967;--txt:#f5f1e8;--mut:#bfd0d9}\n*{box-sizing:border-box}\ndialog{padding:0;position:fixed;inset:0;margin:auto;width:min(620px,96vw);max-width:none;max-height:94vh;max-height:94dvh;overflow:hidden;background:linear-gradient(145deg,#172e3a,#0c1620 64%);color:var(--txt);border:1px solid #667e85;border-radius:20px;box-shadow:0 28px 94px #000a;font:16px/1.4 system-ui,sans-serif;color-scheme:dark;text-align:left}\ndialog[open]{display:flex;flex-direction:column}\ndialog::backdrop{background:#040b13d9;backdrop-filter:blur(5px)}\nheader,.row,.vistas,nav,.pills,.insp{display:flex;align-items:center;gap:8px}\nheader,.row{justify-content:space-between}\nheader{padding:13px 20px;background:linear-gradient(125deg,#1e3947,#172732);border-bottom:1px solid var(--edge)}\nheader b,header span{display:block}header b{font:600 22px Georgia,serif}header span,.label{color:var(--oro);text-transform:uppercase;font-weight:750;font-size:12px;letter-spacing:1.4px}\nmain{overflow:auto;overscroll-behavior:contain;padding:14px 20px max(22px,env(safe-area-inset-bottom));scrollbar-width:thin}\nnav{margin:0 0 15px;border-bottom:1px solid var(--edge);padding-bottom:11px}\nbutton,summary{font:600 15px/1.35 system-ui,sans-serif;cursor:pointer;color:inherit;min-height:44px;padding:10px 13px;touch-action:manipulation}\nbutton{border:1px solid #536d7c;box-shadow:0 3px #081521;background:linear-gradient(#2c4657,#1d3444);border-radius:11px;text-align:center;overflow-wrap:anywhere}\nbutton:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}\nbutton:not(:disabled):hover{border-color:var(--oro);filter:brightness(1.08)}\nbutton:not(:disabled):active{transform:translateY(2px);box-shadow:none}\nbutton:disabled{opacity:.46;cursor:default}nav button,.pills button{flex:1;padding:7px;font-size:14px}\nnav button,.alt{background:transparent;box-shadow:none}\n.ativo{background:#0c1924;border-color:var(--oro);color:var(--oro);box-shadow:inset 0 -3px var(--oro)}\n.prim,.sec{width:100%;margin:6px 0}.prim{background:var(--oro);color:#12202b;border-color:#fffc;box-shadow:0 3px #08131d;font-weight:800}\nh2{font:600 clamp(22px,4.3vw,29px)/1.12 Georgia,serif;margin:7px 0 13px;text-wrap:balance}\nh3{font-size:16px;margin:15px 0 7px}.mi{color:var(--mut);font-size:14px}p{margin:8px 0 12px;overflow-wrap:anywhere}\n.paper,.aviso,.nota{border-left:3px solid var(--oro);background:#fff1;padding:12px 14px;border-radius:0 10px 10px 0;margin-bottom:12px}\n.aviso{background:#12272a;color:#c5f5e7;border-color:#81d5b8;font-size:14px}\n.nota p{margin-bottom:0}.row{margin:10px 0}.stack{display:grid;gap:8px;flex:1}.stack button:not(.prim){text-align:left}.pills{flex-wrap:wrap;margin:12px 0}.pills button{flex:1 0 auto}\ndetails{margin:9px 0;border-bottom:1px solid var(--edge)}summary{padding-left:0}\n.vistas{justify-content:center;gap:0;isolation:isolate}.flecha{min-width:44px;font:28px/1 Georgia,serif;padding:7px;z-index:2}\n.scene{--tam:150px;--z:75px;width:202px;height:220px;display:grid;place-items:center;perspective:660px;touch-action:pan-y;user-select:none;position:relative}\n.obj{width:var(--tam);height:var(--tam);position:relative;transform-style:preserve-3d;transform:rotateY(var(--graus));}\n.lado{position:absolute;inset:0;transform:rotateY(var(--ang)) translateZ(var(--z));backface-visibility:hidden;background:linear-gradient(140deg,#425969,#0e2131);border:1px solid #9fb5b9;border-radius:9px;box-shadow:inset 0 0 26px #0004;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center}\n.l0{--ang:0deg}.l1{--ang:90deg}.l2{--ang:180deg}.l3{--ang:270deg}\n.lado small{font:11px ui-monospace,monospace;letter-spacing:2px;color:#f4e7c7}\n.lado b{font:600 14px Georgia,serif}.plano .lado{display:none;transform:none}.plano .lado.atual{display:flex}\n.arte{width:97px;height:75px;position:relative;border:3px solid #0f1d26;box-shadow:0 5px 8px #0006,inset 0 0 8px #0008;background:#123144}\n.arte i{display:block;position:absolute}\n.costa{background:linear-gradient(140deg,#a6c1cb,#345a70 60%,#192d3c);border:5px ridge #b68a59}\n.costa i:nth-child(1){width:4px;left:47%;inset-block:0;background:#c29268;z-index:1}\n.costa i:nth-child(2){height:4px;top:39%;inset-inline:0;background:#c29268;z-index:1}\n.costa i:nth-child(3){border-radius:100% 100% 8% 8%;bottom:0;left:23%;width:20px;height:32px;background:#1d3138;box-shadow:0 -13px 0 -3px #1d3138}\n.costa i:nth-child(4){width:50%;height:100%;right:0;background:linear-gradient(108deg,transparent 27%,#fff4 30%,transparent 52%)}\n.costa.a1 i:nth-child(3){left:50%}.costa.a2 i:nth-child(3){opacity:0}.costa.a3 i:nth-child(3){left:38%}\n.banco{border-radius:11px;background:repeating-linear-gradient(30deg,#88785b,#88785b 1px,#726348 2px,#726348 4px);border-color:#ceb589}\n.banco i:nth-child(1){inset:10px -3px auto;height:5px;background:repeating-linear-gradient(90deg,#564c43 0 2px,#e4cf9e 2px 4px)}\n.banco i:nth-child(2){left:29px;top:23px;background:#e8e4cc;width:45px;height:30px;transform:rotate(-4deg);border:1px solid #dec7a1}\n.banco i:nth-child(3){top:4px;left:14px;height:33px;width:9px;background:#cf6254;border:1px solid #ffb497;border-radius:3px;transform:rotate(15deg)}\n.banco i:nth-child(4){background:repeating-linear-gradient(90deg,#121c26 0 2px,transparent 2px 3px);left:35px;top:31px;width:31px;height:14px}\n.banco.a1 i:nth-child(3){transform:rotate(-35deg)}.banco.a2 i:nth-child(2){background:#b7c5bf}.banco.a3 i:nth-child(3){left:69px;background:#c67536}\n.eco{border-color:#92bfdc;border-radius:4px 4px 13px 4px;background:repeating-linear-gradient(90deg,#164768 0 8px,#338194 8px 9px)}\n.eco i:nth-child(1){left:32px;top:12px;width:25px;height:26px;background:#07151e;border:3px inset #4b585d;box-shadow:0 1px 4px #000}\n.eco i:nth-child(2){left:8px;right:8px;bottom:0;height:14px;background:repeating-linear-gradient(90deg,#ecb964 0 5px,#113049 5px 9px)}\n.eco i:nth-child(3){top:8px;left:8px;width:8px;height:8px;border-radius:50%;background:var(--oro);box-shadow:0 0 7px var(--oro)}\n.eco.a2 i:nth-child(4),.eco.a3 i:nth-child(4){bottom:10px;left:14px;width:13px;height:7px;border:2px solid #e1ebff;border-bottom:none}\n@media(max-width:560px){main{padding:10px 14px 20px}header{padding:9px 14px}header b{font-size:19px}.insp{flex-direction:column;gap:0}.scene{height:179px;--tam:139px;--z:69.5px}.insp .stack{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px}.insp .stack p{width:100%;margin:1px 0}.insp .alt{order:1}nav{margin-bottom:10px}.pills button{font-size:13px}.insp .label{order:0}.insp p{order:2}.insp .prim{order:3}.mi{margin:6px 0}.paper{padding:10px}}\n@media(max-height:460px){header{padding:4px 14px}header span{display:none}main{padding-block:6px}}\n\n.bancada{border:1px solid #607582;border-radius:14px;background:#152733;padding:14px 12px;margin-bottom:14px}\n.bancada .mesa{display:flex;align-items:center;gap:18px;justify-content:center;perspective:420px;margin-top:10px}\n.mesa .arte{flex:none;transform:rotateY(16deg) rotateX(8deg);box-shadow:4px 4px #06121a,6px 10px 12px #0005}\n.mesa .vista1{transform:rotateY(-15deg) rotateX(4deg)}\n.mesa .vista2{transform:rotateY(-26deg) rotateX(-3deg)}\n.mesa .banco.a2 i:nth-child(3){left:57px;transform:rotate(-18deg)}\n.bancada .pills{margin-bottom:0}\n.convites{background:linear-gradient(150deg,#483b31,#8f714e);border:2px solid #b1926e;border-radius:7px}\n.convites i{width:72px;height:29px;left:9px;top:22px;background:repeating-linear-gradient(90deg,#e6cca0 0 22px,#876641 22px 23px);border:2px solid #ffe5af;border-radius:3px;box-shadow:0 3px 4px #0006;transform:rotate(10deg)}\n.convites i:nth-child(2){transform:translateY(-8px) rotate(-12deg)}\n.convites i:nth-child(3){transform:translateY(9px) rotate(6deg)}\n.convites i:nth-child(4){width:16px;height:16px;top:30px;left:38px;background:radial-gradient(#cc7553,#993729);border-radius:50%;border:2px solid #c35c3e}\n.convites.a1 i:nth-child(3){transform:rotate(-28deg)}.convites.a2 i:nth-child(3){transform:rotate(0deg) translateY(16px)}.convites.a3 i:nth-child(2){transform:translateY(-18px)}\n.bancada{padding:0 13px}.bancada[open]{padding-bottom:10px}.bancada[open] .label{display:none}\n.pills button{white-space:normal;max-width:100%;overflow-wrap:anywhere}\n.stack,.insp,.insp .stack,.vistas{min-width:0}.stack{grid-template-columns:minmax(0,1fr)}\n.stack .prim{margin-block:3px}.pills.fontes{gap:6px}\n.papel{border:none;margin:3px 0}.papel summary{color:var(--mut);font-size:14px}\ndialog{max-width:calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 12px);max-height:min(95dvh,calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 8px))}\n@media(max-width:560px){\n .pills{margin-block:7px}.insp .pills{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}.insp{gap:0}\n .insp .stack{width:100%}.scene{width:min(196px,54vw);height:165px;--tam:129px;--z:64.5px}\n .lado{gap:6px}.label{letter-spacing:1px;font-size:11px}\n .row{margin:7px 0}p{margin:5px 0 8px}.paper,.aviso,.nota{margin-bottom:8px}\n h3{margin:8px 0 6px}h2{font-size:22px;margin:6px 0 9px}nav{padding-bottom:7px;margin-bottom:9px}\n main{padding:10px 12px 14px}header{padding:7px 14px}\n .bancada .mesa{gap:9px;font-size:14px}.bancada .mesa strong{overflow-wrap:anywhere}\n}\n@media(max-height:480px) and (min-width:561px){\n header{padding:4px 16px}header span{display:none}main{padding-top:6px}nav{margin-bottom:6px;padding-bottom:4px}.scene{height:161px;--tam:130px;--z:65px}\n}\nsummary{list-style:none}summary::-webkit-details-marker{display:none}\nsummary:before{content:'›';display:inline-block;width:17px;color:var(--oro);font:bold 20px/1 Georgia}\ndetails[open]>summary:before{transform:rotate(90deg);transform-origin:28% 53%}\n@media(max-height:510px) and (min-width:700px){\n dialog{width:min(95vw,910px)}\n main[data-tela=inicio]{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:5px 19px;align-items:start;padding:7px 15px}\n main[data-tela=inicio] nav{grid-row:1;grid-column:1;margin:0}\n main[data-tela=inicio] .label,main[data-tela=inicio] h2,main[data-tela=inicio] .paper,main[data-tela=inicio] .papel{grid-column:1;margin:1px 0}\n main[data-tela=inicio] h2{font-size:21px}\n main[data-tela=inicio] .paper{padding:7px 10px;font-size:14px}\n main[data-tela=inicio] .row{grid-area:1/2;margin:0;align-self:center}\n main[data-tela=inicio] .insp{display:grid;grid-template-columns:1fr 1fr;grid-area:2/2/6/3;gap:6px}\n main[data-tela=inicio] .insp .vistas{grid-column:1;gap:0}\n main[data-tela=inicio] .scene{width:127px;--tam:104px;--z:52px;height:132px}\n main[data-tela=inicio] .lado{gap:2px}.lado .arte{transform:scale(.88)}\n main[data-tela=inicio] .flecha{min-width:34px;padding:2px}\n main[data-tela=inicio] .insp .stack{gap:4px}\n main[data-tela=inicio] .insp .stack p{margin:0;font-size:13px}\n main[data-tela=inicio] .insp .stack button{font-size:13px;padding:4px;margin:0}\n main[data-tela=inicio] .insp .label{display:none}\n main[data-tela=inicio] .insp .pills{grid-column:1/-1;gap:4px;margin:2px 0}\n main[data-tela=inicio] .insp .pills button{font-size:12px;padding:4px}\n}\n@media(max-width:360px), (max-height:690px) and (max-width:560px){\n header{padding:4px 10px}header span{display:none}header b{font-size:18px}\n main{padding:6px 10px 10px;font-size:14px}h2{font-size:19px;margin:6px 0}\n button{font-size:14px;padding:6px 8px}\n .paper,.aviso,.nota{padding:6px 8px}\n .row,.pills{margin:4px 0}.insp .stack p{font-size:13px}\n .scene{height:127px;--tam:102px;--z:51px}.lado{gap:1px}.lado .arte{transform:scale(.9)}\n main[data-tela=inicio] .insp .pills{display:flex;gap:4px}\n main[data-tela=inicio] .insp .pills button{padding:4px 3px;font-size:12px}\n}\n\ntextarea,select{font:inherit;color:var(--txt);background:#0b1720;border:1px solid var(--edge);border-radius:9px;padding:10px;min-height:44px}\ntextarea{display:block;width:100%;margin:5px 0 10px;resize:vertical}\nselect{min-width:72px}\n.opinar label:not(.mi){display:flex;align-items:center;gap:8px;justify-content:space-between;margin:5px 0}\n.curso{margin:12px 0;color:var(--mut);font-size:14px}\n.curso strong,.pericia button,.preguntas b,.perguntas b{color:var(--oro)}\n.faixa{display:flex;gap:4px;margin-top:7px}\n.faixa i{flex:1;height:6px;border-radius:3px;background:#445663}\n.faixa .sim{background:var(--oro)}\n.faixa .talvez{background:#a4b5c1}\n.retorno{margin:12px 0;padding:12px 16px;border:1px solid #70bea7;border-radius:10px;color:#d4ffed;background:#17413870}\n.anotar,.voz,.oficio{margin:1px 0;border-color:#344e5d}\n.anotar summary,.voz summary,.oficio summary{font-size:14px;color:var(--mut)}\n.oficio summary{color:var(--oro)}.pills .mi{font-size:13px}\n.perguntas b{margin-right:6px;font:600 14px system-ui}\n.papel summary,.anotar summary,.voz summary,.oficio summary,button,summary{min-height:44px}\n@media(max-height:470px) and (min-width:600px){\n dialog{width:min(820px,98vw)}\n main[data-tela=inicio]{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:14px;align-content:start}\n main[data-tela=inicio] nav{grid-column:1/-1;grid-row:1;margin:0 0 4px;padding:0}\n main[data-tela=inicio]>.label{grid-column:1;grid-row:2}\n main[data-tela=inicio]>h2{grid-column:1;grid-row:3;font-size:19px}\n main[data-tela=inicio]>.paper{grid-column:1;grid-row:4;font-size:14px}\n main[data-tela=inicio]>.row{grid-column:2;grid-row:2;margin:0}\n main[data-tela=inicio]>.insp{grid-column:2;grid-row:3/7;display:grid;grid-template-columns:minmax(150px,1fr) 1fr;gap:4px}\n main[data-tela=inicio]>.insp .pills{grid-column:1/-1;gap:4px;margin:2px 0}\n main[data-tela=inicio]>.insp .pills button{padding:4px;font-size:12px}\n main[data-tela=inicio]>.insp .scene{height:123px;--tam:96px;--z:48px}\n main[data-tela=inicio]>.insp .arte{transform:scale(.78)}\n main[data-tela=inicio]>.insp .stack p{margin:0;font-size:13px}\n main[data-tela=inicio]>.insp .stack .label{display:none}\n main[data-tela=inicio]>.insp .stack button{margin:0;padding:4px;font-size:13px}\n main[data-tela=inicio] .lado{gap:1px}main[data-tela=inicio] .flecha{padding:1px}\n main[data-tela=inicio]>.papel{grid-column:1;grid-row:5}\n main[data-tela=inicio]>.anotar{grid-column:1;grid-row:6}\n}\n.preparar{display:flex;align-items:start;justify-content:space-between;gap:8px}\n.preparar>details{min-width:0;flex:1;border-bottom:0}\n.preparar>button{max-width:49%;margin:0}\n.preparar:has(>p),.preparar:has(details[open]){display:block}\n.preparar:has(>p)>button,.preparar:has(details[open])>button{max-width:100%}\n.opinar label:has(select[data-nota=valor]){display:block}\nselect[data-nota=valor]{display:block;width:100%;max-width:100%;margin-top:8px}\n.lado-ata,.lado-controle{min-width:0}\nmain[data-tela=fim] .lado-controle .mi{margin-block:6px}\nmain[data-tela=fim] .lado-controle button{margin:4px 0}\n@media(min-width:850px) and (min-height:490px), (min-width:700px) and (max-height:490px){\n dialog:has(main[data-tela=ata]),dialog:has(main[data-tela=fim]){width:min(920px,96vw)}\n main[data-tela=ata],main[data-tela=fim]{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-items:start}\n main:is([data-tela=ata],[data-tela=fim])>:is(nav,h2,.aviso){grid-column:1/-1}\n}\n@media(min-width:700px) and (max-height:490px){\n main:is([data-tela=ata],[data-tela=fim]){font-size:14px;padding-block:4px}\n main:is([data-tela=ata],[data-tela=fim]) h2{font-size:19px;margin:3px 0}\n main:is([data-tela=ata],[data-tela=fim]) :is(button,summary){font-size:13px;padding:4px 8px}\n main:is([data-tela=ata],[data-tela=fim]) :is(details,.pills,h3,.mi,.paper,.retorno){margin-block:3px}\n main[data-tela=inicio]>.vias{grid-column:2;grid-row:5;gap:4px;margin:0}\n main[data-tela=inicio]>.vias button{padding-inline:4px;font-size:12px}\n main[data-tela=inicio]>.insp{grid-area:3/2/5/3}\n main[data-tela=inicio]>.preparar{grid-column:2;grid-row:6}\n main[data-tela=inicio]>.papel{grid-row:5/7;align-self:center}\n main[data-tela=inicio]>.row{grid-column:2;grid-row:1}\n main[data-tela=inicio]>nav{grid-column:1;grid-row:1}\n main[data-tela=inicio]>.insp{grid-row:2/5}\n main[data-tela=inicio]>.insp .flecha{min-width:44px}\n main[data-tela=inicio]>.insp .scene{min-width:100px;width:108px}\n}\n@media(max-width:560px) and (min-width:361px) and (max-height:880px){\n main[data-tela=inicio] .scene{height:147px;--tam:121px;--z:60.5px}\n main[data-tela=inicio] .lado{gap:3px}\n main[data-tela=inicio] .paper{padding:8px 10px;font-size:15px}\n main[data-tela=inicio] .row{margin:3px 0}\n}\n@media(max-width:360px){\n main[data-tela=inicio] .vias{display:grid;grid-template-columns:1fr 1fr;gap:5px}\n .preparar>button{padding-inline:4px;font-size:13px}\n}\n";
   w.MosaicoCaso=Object.freeze({iniciar,abrir,fecharPartida,resumo,fechar:sair});
 })(window);

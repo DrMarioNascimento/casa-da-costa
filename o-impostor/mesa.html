@@ -783,7 +783,7 @@ button:active,.caixa:active,.redondo:active,.chip:active{
 /* o ícone das peças da RA fica no canto de cima: o título longo (três linhas) subia por baixo dele */
 .peca{padding-top:48px}
 </style>
-<script src="../assistencia-telas.js?v=assistencia-20261103"></script><meta name="author" content="Prof. Mário César Nascimento, PhD e Osana Melo Nascimento"><meta name="application-name" content="Studio Dragon Games · Universo MOSAICO"><script src="../investigar.js?v=20261217"></script>
+<script src="../assistencia-telas.js?v=assistencia-20261103"></script><meta name="author" content="Prof. Mário César Nascimento, PhD e Osana Melo Nascimento"><meta name="application-name" content="Studio Dragon Games · Universo MOSAICO"><script src="../investigar.js?v=20261217-r4"></script>
 </head>
 <body>
 <div class="scene" aria-hidden="true"></div>
@@ -3789,11 +3789,66 @@ function provasAta(){
   return lista;
 }
 function idLivreRodada(){return MP?SALA:(Q.get('rodada')||'1')}
+// A pergunta surge depois do voto. Levar o nome de uma visita anterior
+// não resolve uma contradição desta trama. O relator deve escolher o teste
+// que discrimina entre as duas explicações, sem que o jogo lhe indique o autor.
+var REVISOES_CASA = [
+ null,
+ ['Há grafite nos dedos. O contato pode ter ocorrido quando o pêndulo foi religado em público. Que comparação separa os momentos?',
+  'O gesto de religar e a posição no quarto clarão','A cor do grafite e o tom do casaco no segundo clarão','A duração do apagão e o horário do conserto'],
+ ['Depois de três adiamentos, a assinatura ainda poderia ter ocorrido em outra visita. Qual registro examinar?',
+  'O livro de visitas do cartório após o último adiamento','A data do primeiro agendamento no calendário da família','O registro de quem entregou a primeira minuta ao secretário'],
+ ['A capa foi emprestada. Como testar se quem era dono dela também estava diante do pêndulo?',
+  'A hora do empréstimo e a resposta pessoal pelo rádio','A medida da capa e a largura da cadeira junto à mesa da ata','O local de devolução da capa e a identificação na etiqueta'],
+ ['O peixe pode ter sido preparado para outra pessoa. Que confronto testa o relato sobre as últimas refeições do proprietário?',
+  'Datas da dieta e turnos de quem serviu o proprietário','Datas das compras e saldo de peixe na despensa','Dias de pesca e entregas recebidas na cozinha'],
+ ['A ata situa duas pessoas na biblioteca. Que informação permite verificar se as duas ficaram até o clarão?',
+  'O percurso da luz verde e a vista pela porta de vidro','A lista de nomes na ata e a assinatura do secretário','A hora de abertura da ata e o número de lugares da biblioteca'],
+ ['A tinta azul também aparece no caderno do quarto. Como distinguir autoria de simples acesso à caneta?',
+  'Traçado de escrita conhecido e acesso à folha do adendo','A cor da tinta e a marca da caneta do quarto','Número de linhas e espaço disponível para o texto da frase final'],
+ ['Há uma xícara de café, mas duas pessoas usavam o quarto. Que confronto situa a bebida do proprietário?',
+  'Data da mudança para cidreira e serviço de louça usado','Quantidade de xícaras e largura da mesa do quarto','Cor do café e hora de chegada da última visita'],
+ ['A teia da alavanca está intacta. Como testar se alguém desceu sem acionar o quadro?',
+  'Percurso da lanterna e passagem livre até o porão','Tensão da rede e resistência da alavanca','Idade da teia e data da instalação da tomada'],
+ ['O microfone registrou a janela, mas não registrou respiração. Como avaliar se havia alguém ali?',
+  'Ensaio com pessoa imóvel e vista pelo Farol','Nova ampliação dos dois rangidos da mesma gravação','Duração da gravação e data de fabricação do microfone'],
+ ['O barro junto ao relógio pode ter vindo de outro acesso. Que comparação testa a passagem pelo jardim naquele intervalo?',
+  'Amostras dos acessos e duração do trajeto entre clarões','Cor da terra no jardim e tamanho do vaso de jasmim','Comprimento da varanda e duração da chuva no dia'],
+ ['A luz ficou parada e a portinhola estava lacrada. Como testar a permanência da guarda?',
+  'Deixar o telefone no chão e reconstruir a saída pela porta','Conferir o lacre da passagem e contar as aparições da luz no piso','Repetir a leitura da tela e medir o consumo da bateria'],
+ ['Havia perfume, blazer e celular junto à mesa. Que reconstituição distingue objeto de pessoa?',
+  'Recriar a vista com e sem alguém na cadeira','Comparar o perfume do blazer e o da cadeira ao seu lado','Repetir a chamada e medir a luz do telefone sobre a mesa'],
+ ['Uma visita foi confirmada. Como testar a conversa alegada para o último dia?',
+  'Cobertura do registro do último dia e condição de fala naquela data','Duração da primeira visita e condição de fala naquela manhã','Autoria do primeiro registro e nome de quem atendeu no cartório'],
+ ['Um casaco voltou molhado. Como distinguir uma passagem no jardim de exposição à chuva na varanda?',
+  'Alcance da chuva inclinada e posições vistas entre clarões','Cor da lã ainda encharcada e cor da sombra vista no sexto clarão','Tempo de secagem do casaco e temperatura da sala após o apagão'],
+ ['Uma mensagem chegou aos 60 segundos. Que informação demonstra uma oportunidade de acesso naquele instante?',
+  'Direção do olhar da guarda e horário dos passos na passagem','Hora do caldo na cozinha e cor da roupa de quem serviu','O total de mensagens recebidas e a carga restante do aparelho'],
+ ['Aos 66 s ouviram uma voz no filtro. Aos 72 s viram uma manga branca no relógio. O trajeto a passo leva 16 s. O que falta para excluir alguém?',
+  'Reconhecer a voz e testar se o menor percurso passa de 6 s','Reconhecer a cor da manga e repetir os 16 s a passo','Comparar os 16 s de caminhada com o apagão de 122 s'],
+ ['O óleo pode ter chegado ao vidro por contato indireto. Que confronto testa a versão de quem disse ter ido ao galpão?',
+  'Quem amarrou a lona e quantos vultos havia no galpão','A composição do resíduo no vidro e a do óleo utilizado no barco','A direção do vento e a largura da lona do galpão'],
+ ['Houve um brilho no bolso e mudança no cuidado noturno. O que testa a identificação do objeto e o relato sobre os remédios?',
+  'Reflexos de outros objetos e data da troca da medicação','Número de clarões e quantidade de remédios na mesa de cabeceira','O horário do apagão e o momento em que a carta foi mostrada']
+];
+function alternativasRevisao(){
+  var lista=[1,2,3],sortear=gerador(PARTIDA+'|margem|'+idLivreRodada());
+  for(var n=2;n>0;n--){var j=Math.floor(sortear()*(n+1)),x=lista[n];lista[n]=lista[j];lista[j]=x}
+  return lista;
+}
+function testarVersao(){
+  var r=REVISOES_CASA[P_R2];
+  return '<h2>Confronte outra explicação</h2><p class="lede">'+textoCasa(r[0])+'</p><div class="opcoes">'+
+    alternativasRevisao().map(function(x,i){
+      var marcada=livroCasa.revisao===x;
+      return '<button type="button" class="op'+(marcada?' on':'')+'" data-revisao="'+i+'" aria-pressed="'+marcada+'"><i>'+(marcada?'✓':String.fromCharCode(65+i))+'</i><span>'+textoCasa(r[x])+'</span></button>';
+    }).join('')+'</div>';
+}
 function sustentaAta(qual){
   var disponiveis=provasAta().map(function(x){return x.i});
   if(qual==='impostor'){
     var vale=function(k){return livroCasa.ata.includes(k)&&disponiveis.includes(k)};
-    return livroCasa.ata.length===2&&vale('r')&&(vale('c')||vale('h'));
+    return livroCasa.revisao===1&&livroCasa.ata.length===2&&vale('r')&&(vale('c')||vale('h'));
   }
   return livroCasa.ajuda==='a'&&disponiveis.includes('a');
 }
@@ -3809,10 +3864,20 @@ function telaAtaCasa(){
     '<p class="lede">Seu palpite ficou guardado. Para sustentar a autoria, combine um vestígio da passagem com uma contradição ou um sinal independente de acesso prévio ao mecanismo. Para a ajuda, localize o gesto que deu oportunidade ou cobertura.</p>'+
     arquivoCasa(6)+resumoArquivo()+
     '<h2>Autoria · escolha dois registros</h2><p class="lede" id="ataCasaAviso" role="status">Selecionados · '+par.length+' de 2</p>'+opcoes(false)+
-    '<h2>Ajuda · escolha um registro</h2>'+opcoes(true)+
-    '<p class="lede">Pode manter uma hipótese em aberto. O nome certo sem apoio fica no registro de palpites. Uma acusação errada continua afetando os pontos conforme a confiança.</p>'+
+    '<h2>Ajuda · escolha um registro</h2>'+opcoes(true)+testarVersao()+
+    '<p class="lede">Para sustentar a autoria, escolha também o teste que separa as versões. Uma hipótese em aberto fica no registro de palpites. Uma acusação errada continua afetando os pontos conforme a confiança.</p>'+
     '<div class="acoes"><button type="button" id="assinarCasa">Registrar e ver o desfecho</button></div>';
   ligarArquivo(telaAtaCasa);
+  document.querySelectorAll('#fecho [data-revisao]').forEach(function(b){b.onclick=function(){
+    var op=alternativasRevisao()[+b.dataset.revisao];
+    livroCasa.revisao=livroCasa.revisao===op?null:op;
+    salvarLivro();
+    document.querySelectorAll('#fecho [data-revisao]').forEach(function(el){
+      var i=+el.dataset.revisao,on=alternativasRevisao()[i]===livroCasa.revisao;
+      el.classList.toggle('on',on);el.setAttribute('aria-pressed',String(on));el.querySelector('i').textContent=on?'✓':String.fromCharCode(65+i);
+    });
+  }});
+
   document.querySelectorAll('[data-elo]').forEach(function(b){b.onclick=function(){
     var k=lista[+b.dataset.elo].i;
     if(b.dataset.uso==='ajuda')livroCasa.ajuda=livroCasa.ajuda===k?null:k;
@@ -3836,6 +3901,7 @@ function mostrarAtaCasa(){
     return !r.certa?'Rever a atribuição.':r.sustentada?'Identificação apoiada nos registros.':'Nome certo, ainda sem sustentação.';
   }
   return '<h2>Ata da mesa</h2><p class="lede"><b>Autoria</b> · '+linha(rf[0])+' <b>Ajuda</b> · '+linha(rf[1])+'</p>'+
+    '<p class="lede"><b>'+(livroCasa.revisao===1?'Contraprova pertinente':'Contraprova pendente')+'</b> · '+textoCasa(REVISOES_CASA[P_R2][1])+'.</p>'+
     (parecerCasa&&parecerCasa.parecer?'<p class="lede"><b>Caderno de provas</b> · '+textoCasa(parecerCasa.parecer)+'</p>':'');
 }
 function telaArgumento(cap,depois){
