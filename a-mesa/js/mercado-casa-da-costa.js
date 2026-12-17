@@ -62,7 +62,7 @@
      para fechar a decisão inteira de graça, bastando saber as respostas. */
   function tetoAcoes() { return Number(regras().acoesPorPessoa) || 3; }
   function acoesUsadas() { var eu = meuEstado(); return Math.max(0, Number(eu && eu.acoesMercado) || 0); }
-  function podeAgir() { return acoesUsadas() < tetoAcoes(); }
+  function podeAgir() { return !meuEstado()?.mercadoPronto && acoesUsadas() < tetoAcoes(); }
 
   /* O monte é o que sobrou: fragmentos do dossiê que ninguém descobriu nas
      atividades e que também não estão no balaio. Se o banco não estiver
@@ -95,7 +95,7 @@
   }
   function abertos() {
     var t = travados();
-    return campos().filter(function (c) { return !t[c.id]; });
+    return campos().filter(function (c) { return !t[c.id] && !meuEstado()?.revisoesCasa?.[c.id]; });
   }
 
   /* ── Gravação ───────────────────────────────────────────────────────── */
@@ -252,11 +252,7 @@
     STATE.mercadoPainel = null;
     var eu = meuEstado(); if (!eu) return;
     var c = campos().find(function (x) { return x.id === campoId; }); if (!c) return;
-    var certo = valor === c.resposta;
-    /* Acertar é de graça: a moeda volta. Errar custa 3 E prende você à
-       resposta errada, que entra assim na decisão final. Quem cobra é o
-       Mestre — o acerto vai junto para ele não precisar do gabarito duas
-       vezes, e ele reconfere antes de aplicar. */
+    var certo = CriteriosCasa.corresponde(valor,c.resposta);
     await pedir("mercadoArriscar", { campo: campoId, resposta: valor, ok: certo });
     if (typeof Mosaico3D !== "undefined") { Mosaico3D.som.encaixe(); }
     render();
@@ -312,7 +308,17 @@
       return "ok";
     }
     /* o teto vale para tudo que não é encerrar */
-    if (usadas >= tetoAcoes()) return "sem-acao";
+    if (usadas >= tetoAcoes() || eu.mercadoPronto) return "sem-acao";
+    if (a.tipo === "mercadoRever") {
+      const t=Object.assign({},eu.travados||{}), aposta=t[a.campo];
+      if (!aposta || aposta.ok || !campos().some(x=>x.id===a.campo)) return "sem-aposta";
+      if (!contraprovas(eu).some(x=>x.frag===a.frag)) return "sem-registro";
+      const historico=Object.assign({},eu.revisoesCasa||{});
+      historico[a.campo]={anterior:aposta.resposta,fonte:a.frag};
+      delete t[a.campo];
+      await FB.atualizarJogador(codigo,eu.id,{travados:t,revisoesCasa:historico,acoesMercado:usadas+1});
+      return "ok";
+    }
 
     if (a.tipo === "mercadoComprar") {
       var f = frag(a.frag); if (!f) return "sem-fragmento";
@@ -346,6 +352,7 @@
       if (!minhas.some(function (p) { return p.frag === a.frag; })) return "nao-tem";
       await salvarBalaio(balaio().concat([{ frag: a.frag, dono: eu.id }]));
       await FB.atualizarJogador(codigo, eu.id, {
+        recibosCasa: [...(eu.recibosCasa||[]).filter(p=>p.frag!==a.frag),minhas.find(p=>p.frag===a.frag)],
         pistas: minhas.filter(function (p) { return p.frag !== a.frag; }),
         acoesMercado: usadas + 1
       });
@@ -356,7 +363,8 @@
       var c = campos().find(function (x) { return x.id === a.campo; }); if (!c) return "sem-campo";
       /* o acerto é reconferido aqui: o que veio do aparelho é palpite, não
          gabarito */
-      var certo = a.resposta === c.resposta;
+      if (eu.travados?.[c.id] || eu.revisoesCasa?.[c.id] || !c.opcoes.includes(a.resposta)) return "invalida";
+      var certo = CriteriosCasa.corresponde(a.resposta,c.resposta);
       var custo2 = certo ? 0 : preco("arriscar");
       if (moeda < custo2) return "sem-moeda";
       var t = Object.assign({}, (eu.travados || {}));
@@ -407,6 +415,26 @@
   `;
   document.head.appendChild(css);
 
+  function contraprovas(eu){
+    const c=caso(), k=STATE.doc?.partidaId||STATE.partidaId||c.perguntaPadrao;
+    const centrais=c.selecao?.[k]?.centrais||[];
+    const relacionados=(c.relacoes||[]).filter(r=>r.pecas.flat().some(id=>centrais.includes(id))).flatMap(r=>r.pecas.flat());
+    return [...(eu.pistas||[]),...(eu.recibosCasa||[])].filter(p=>p.frag && frag(p.frag) && (centrais.includes(p.frag)||relacionados.includes(p.frag)));
+  }
+  global.mercadoRever=async function(campo,frag){
+    if (!podeAgir() || !frag) return;
+    await pedir("mercadoRever",{campo,frag});
+  };
+  function revisao(c,v,eu) {
+    if(v.ok||!podeAgir()) return '';
+    const pistas=contraprovas(eu);
+    if(!pistas.length) return '<p>Procure uma pista relacionada à pergunta. Reserve uma ação para rever a aposta.</p>';
+    return '<details><summary>Reabrir com uma fonte · 1 ação</summary><p>A aposta fica no histórico e o custo é mantido. Qual pista mudou sua leitura?</p>'+
+      pistas.map(p=>'<button class="mkt-campo" onclick="mercadoRever(\''+esc0(c.id)+'\',\''+esc0(p.frag)+'\')">'+esc0(CriteriosCasa.origem(p.frag,caso())+' · '+p.txt)+'</button>').join('')+'</details>';
+  }
+  function historico(eu){
+    return Object.entries(eu?.revisoesCasa||{}).map(([id,r])=>'<p class="muted">Você reviu “'+esc0(r.anterior)+'” após consultar '+esc0(CriteriosCasa.origem(r.fonte,caso()))+'. Responda na decisão final.</p>').join('');
+  }
   function painelHtml() {
     var p = STATE.mercadoPainel; if (!p) return "";
     if (p.tipo === "arriscar") {
@@ -420,7 +448,7 @@
     if (p.tipo === "arriscar-resposta") {
       var c = campos().find(function (x) { return x.id === p.campoId; }); if (!c) return "";
       return '<div class="card"><span class="eyebrow">' + esc0(c.rotulo) + '</span>' +
-        '<p class="muted">Errando, você fica preso a esta resposta na decisão final.</p>' +
+        '<p class="muted">Se errar, perde as moedas. Para reabrir, reserve uma ação e cite um registro relacionado.</p>' +
         (global.ordemOpcoesCasa ? global.ordemOpcoesCasa(c.id, c.opcoes) : c.opcoes).map(function (o) {
           return '<button class="mkt-campo" onclick="mercadoResponder(\'' + esc0(c.id) + '\',this.dataset.v)" data-v="' + esc0(o) + '">' + esc0(o) + '</button>';
         }).join('') +
@@ -428,20 +456,20 @@
     }
     if (p.tipo === "consignar") {
       return '<div class="card"><span class="eyebrow">Consignar no balaio</span>' +
-        '<p class="muted">Você entrega agora e só recebe se alguém levar. Se ninguém levar, ficou sem a peça.</p>' +
+        '<p class="muted">Você entrega agora e só recebe se alguém levar. Sua anotação continua disponível na decisão.</p>' +
         '<div class="mkt-lacres">' + p.opcoes.map(function (cod) {
           var f = frag(cod); if (!f) return '';
           return '<button class="mkt-lacre peca" onclick="mercadoConfirmaConsignar(\'' + esc0(cod) + '\')">' + esc0(f.t) + '</button>';
         }).join('') + '</div>' +
         '<button class="btn btn-frio" onclick="mercadoFechaPainel()">Voltar</button></div>';
     }
-    /* Compra: as peças ficam de costas. Só a COR diz a procedência. */
+    /* Origem e hora acompanham o invólucro. O conteúdo exige a consulta. */
     var rot = regras().rotulos || {};
     var nome = p.tipo === "nova" ? (rot.nova || "Nova") : (rot.repassada || "Repassada");
     return '<div class="card"><span class="eyebrow">' + esc0(nome) + ' · ' + preco(p.tipo) + ' moedas</span>' +
       '<p class="muted">Escolha uma. O conteúdo só aparece depois de paga.</p>' +
       '<div class="mkt-lacres">' + p.opcoes.map(function (cod, i) {
-        return '<button class="mkt-lacre ' + (p.tipo === "nova" ? "nova" : "repassada") + '" onclick="mercadoLevar(\'' + esc0(cod) + '\')">' + esc0(nome) + '<br>' + (i + 1) + '</button>';
+        return '<button class="mkt-lacre ' + (p.tipo === "nova" ? "nova" : "repassada") + '" onclick="mercadoLevar(\'' + esc0(cod) + '\')">' + esc0(CriteriosCasa.origem(cod,caso())) + '<br>' + esc0(frag(cod)?.h||'—') + '</button>';
       }).join('') + '</div>' +
       '<button class="btn btn-frio" onclick="mercadoFechaPainel()">Voltar</button></div>';
   }
@@ -452,14 +480,14 @@
     var t = travados(), fechados = Object.keys(t).length, total = campos().length;
     var lista = campos().filter(function (c) { return t[c.id]; }).map(function (c) {
       var v = t[c.id];
-      return '<div class="mkt-travado ' + (v.ok ? 'ok' : 'erro') + '"><b>' + esc0(c.rotulo) + '</b><span>' + esc0(v.resposta) + '</span></div>';
+      return '<div class="mkt-travado ' + (v.ok ? 'ok' : 'erro') + '"><b>' + esc0(c.rotulo) + '</b><span>' + esc0(v.resposta) + '</span>'+revisao(c,v,eu)+'</div>';
     }).join('');
     var m = monte().length, b = balaio().length, moeda = moedas();
     var moedas3D = (typeof Mosaico3D !== "undefined" && Mosaico3D.htmlMoedas) ? Mosaico3D.htmlMoedas(moeda) : "";
 
     return (typeof cronometroMercadoHTML === "function" ? cronometroMercadoHTML() : '') +
       '<span class="eyebrow">Mercado</span><h2>' + moeda + ' moedas</h2>' +
-      moedas3D +
+      moedas3D + CriteriosCasa.botao() + historico(eu) +
       '<p class="muted">' + (tetoAcoes() - acoesUsadas()) + ' de ' + tetoAcoes() + ' ações restantes</p>' +
       '<p class="lead">Nova nunca esteve com ninguém. Repassada alguém decidiu não querer.</p>' +
       '<div class="mkt-linha">' +
@@ -483,10 +511,9 @@
   /* ── A decisão herda o que foi comprometido ─────────────────────────── */
   var deducaoBase = global.telaDeducao;
   global.telaDeducao = function () {
-    var html = deducaoBase.apply(this, arguments);
+    var html = historico(meuEstado())+deducaoBase.apply(this, arguments);
     var t = travados(); if (!html || !Object.keys(t).length) return html;
-    /* Campo comprometido no Mercado chega preenchido e travado — inclusive o
-       errado. Foi o que a pessoa comprou; voltar atrás anularia o risco. */
+    /* Campo comprometido no Mercado chega preenchido e travado — exceto se já revisto com uma fonte. */
     Object.keys(t).forEach(function (id) {
       var v = t[id], marca = 'id="ded-' + id + '"';
       html = html.replace(marca, marca + ' disabled data-travado="' + (v.ok ? "ok" : "erro") + '"')

@@ -35,7 +35,7 @@
 "use strict";
 const ORDEM=["sete","cinco","apagao","nome","corpo","perceber"];
 const CHAVE_ROT="mosaico_casa_ultima_partida_noite";
-const CHAVE_ESTADO="mosaico_noite_costa_auto";
+const CHAVE_ESTADO="mosaico_noite_costa_ata_v2";
 
 
 const MODULOS={sete:["janela","escuro","sala"],cinco:["vidro","escuro"],apagao:["sala","escuro","janela"],nome:["vidro","escuro"],corpo:["vidro","sala","janela"],perceber:["escuro","vidro"]};
@@ -65,6 +65,29 @@ const $=s=>document.querySelector(s),app=()=>$("#app");
    conduzido, quando ele libera. Ninguém avança sozinho. */
 const SALA=window.MosaicoSala||null;
 const ONLINE=!!(SALA&&SALA.online&&SALA.db&&SALA.roomCode);
+let sequencia="",ata={},consultas=1,estudo=false;
+function chavePartida(){
+ return ONLINE?[CHAVE_ESTADO,SALA.roomCode,SALA.roomData?.criadaEmMs||"",meuUid()].join("|"):CHAVE_ESTADO;
+}
+function vincular(){
+ CriteriosCasa.iniciar("noite","base",meuUid()||"local",sequencia);
+}
+function ordem(a,grupo){
+ let h=2166136261;
+ const chave=sequencia+"|"+partida+"|"+grupo;
+ for(const letra of chave)h=Math.imul(h^letra.charCodeAt(0),16777619)>>>0;
+ const copia=a.slice();
+ for(let i=copia.length-1;i>0;i--){
+  h=(Math.imul(h^(h>>>15),2246822519)+0x6D2B79F5)>>>0;
+  const j=h%(i+1);
+  [copia[i],copia[j]]=[copia[j],copia[i]];
+ }
+ return copia;
+}
+function avancarTerco(){
+ if(fase==="dossie"&&tercoDisponivel()>=2&&aberto<2)aberto=2;
+ if(tercoDisponivel()===3&&ata.assinada)aberto=3;
+}
 let naMesa=[],concluidos={},unsubSala=null,unsubJog=null,unsubTar=null;
 function meuUid(){try{return SALA.auth.currentUser.uid}catch(e){return ""}}
 function souMestre(){return ONLINE&&SALA.role==="master"}
@@ -82,7 +105,7 @@ function ouvirSala(){
   const antes=modsFeitos.length;
   modsFeitos=Array.isArray(d.modsFeitos)?d.modsFeitos.slice():[];
   /* o terço acompanha a mesa, como acompanhava o clique quando era local */
-  if(modsFeitos.length>antes&&aberto<tercoDisponivel())aberto++;
+  avancarTerco();
   salvar();
   if(fase==="dossie")renderDossie();
  },e=>console.error("sala",e));
@@ -132,7 +155,7 @@ async function liberar(id){
 async function marcarConcluida(id){
  if(!ONLINE){
   if(!modsFeitos.includes(id))modsFeitos.push(id);
-  if(aberto<tercoDisponivel())aberto++;
+  avancarTerco();
   salvar();
   return;
  }
@@ -172,12 +195,13 @@ function fecho(c){const b=banco();return !!(b[c]&&b[c].fecho);}
 function valida(id){return !!(CASO&&CASO.partidas&&CASO.partidas[id]);}
 function proxima(){let u="";try{u=localStorage.getItem(CHAVE_ROT)||""}catch(e){}let i=ORDEM.indexOf(u);for(let n=1;n<=ORDEM.length;n++){let id=ORDEM[(i+n+ORDEM.length)%ORDEM.length];if(valida(id))return id}return CASO.perguntaPadrao||"sete";}
 function marcarUsada(){try{localStorage.setItem(CHAVE_ROT,partida)}catch(e){}}
-function salvar(){try{localStorage.setItem(CHAVE_ESTADO,JSON.stringify({partida,fase,duracao,dossie,tercos,aberto,modsFeitos,respostas,limite}))}catch(e){}}
+function salvar(){try{localStorage.setItem(chavePartida(),JSON.stringify({sequencia,ata,consultas,inicioTurno,partida,fase,duracao,dossie,tercos,aberto,modsFeitos,respostas,limite}))}catch(e){}}
 function carregar(){
  try{
-  let s=JSON.parse(localStorage.getItem(CHAVE_ESTADO)||"null");
+  let s=JSON.parse(localStorage.getItem(chavePartida())||"null");
   if(s&&valida(s.partida)&&s.fase&&s.fase!=="inicio"&&Array.isArray(s.tercos)&&s.tercos.length===3){
-   partida=s.partida;fase=s.fase;duracao=s.duracao||"padrao";dossie=s.dossie||[];tercos=s.tercos;
+   sequencia=s.sequencia;ata=s.ata||{};consultas=s.consultas??1;inicioTurno=s.inicioTurno||0;
+   partida=s.partida;fase=s.fase;vincular();duracao=s.duracao||"padrao";dossie=s.dossie||[];tercos=s.tercos;
    aberto=s.aberto||1;modsFeitos=s.modsFeitos||[];respostas=s.respostas||{};limite=s.limite||60;
    /* com mesa, a fila é da SALA. Restaurá-la do aparelho faria este telefone
       achar que a mesa já passou por atividades que ela não fez. */
@@ -185,7 +209,7 @@ function carregar(){
    return;
   }
  }catch(e){}
- partida=proxima();fase="inicio";
+ partida=ONLINE&&valida(SALA.roomData?.partidaId)?SALA.roomData.partidaId:proxima();fase="inicio";
 }
 function pergunta(){return CASO.partidas[partida]||null;}
 
@@ -216,7 +240,7 @@ function montarDossie(){
 
  dossie=lista;tercos=distribuirTercos(lista);aberto=1;
 }
-function embaralhar(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function embaralhar(a){return ordem(a,"lote-"+a.join(","))}
 
 /* §18 — o primeiro terço não recebe pista de fechamento e o segundo recebe no
    máximo duas. Sem isso, identidade, duração e localização chegam juntas e a
@@ -253,23 +277,57 @@ function fatosHtml(){
  const b=banco();
  return tercos.slice(0,aberto).map((lote,i)=>
   `<div class="wave"><small>${TERCO_ROT[i]} · ${lote.length} fragmento${lote.length===1?"":"s"}</small>`+
-  lote.map(c=>`<div class="fact f-${esc(b[c].f||"")}"><strong>${esc(b[c].t)}</strong><time>${esc(b[c].h||"—")} · ${esc(FUNCAO_ROT[b[c].f]||"")}</time><p>${esc(b[c].d)}</p></div>`).join("")+
+  lote.map(c=>`<div class="fact f-${esc(b[c].f||"")}"><strong>${esc(b[c].t)}</strong><time>${esc(b[c].h||"—")} · ${esc(CriteriosCasa.origem(c,CASO))}</time>`+
+    `<label class="muted">Acesso <select data-fonte="${c}">${["Visto no aparelho","Relatado por outra pessoa","Exibido ao grupo"].map(o=>`<option ${ata[c]===o?"selected":""}>${o}</option>`).join("")}</select></label><p>${esc(b[c].d)}</p></div>`).join("")+
   `</div>`).join("");
 }
 function relacoesHtml(){
  const tem=emMesa(),completas=relacoes().filter(r=>relacaoCompleta(r,tem));
  if(!completas.length)return `<p class="lead">Nenhuma relação fecha ainda. Falta peça em mesa — e nenhuma pista isolada resolve.</p>`;
- return completas.map(r=>`<div class="rel"><b>${esc(r.t)}</b><br>${esc(r.efeito)}</div>`).join("");
+ return completas.map(r=>`<div class="rel"><b>${esc(r.t)}</b><br>${esc(estudo?r.efeito:r.pecas.map(g=>g.filter(id=>tem[id]).map(id=>banco()[id].t).join(" ou ")).join(" · "))}</div>`).join("");
 }
 function hipotesesHtml(){
- const tem=emMesa();
- return hipoteses().map(h=>{
-  const caiu=(h.enfraquece||[]).some(c=>tem[c]);
-  const forca=(h.apoia||[]).filter(c=>tem[c]).length;
-  return `<div class="rel hip${caiu?" caiu":""}"><b>${esc(h.t)}</b><br>`+
-   (caiu?"Contrariada por evidência já aberta.":forca?`Sustentada por ${forca} fragmento${forca===1?"":"s"} em mesa.`:"Ainda sem apoio material.")+
-   `</div>`;
- }).join("");
+ return ordem(hipoteses(),"possibilidades").map(h=>`<div class="rel hip"><b>${esc(h.t)}</b></div>`).join("");
+}
+
+const TESTES={
+ sete:"As xícaras podem ter sido usadas em ocasiões diferentes. Quem já estava dentro antes das chegadas?",
+ cinco:"Uma rotina de visitas explica o consumo em todos os dias? O que o hidrômetro não revela?",
+ apagao:"O que se podia observar às 21h30? A lista de chegadas localiza alguém durante o apagão?",
+ nome:"A voz pertence a uma conversa ao vivo ou a uma gravação? Como situar a pessoa?",
+ corpo:"Qual fenômeno pode ser reproduzido sem uma pessoa presente?",
+ perceber:"Que registro separaria uma omissão de uma decisão deliberada de esconder alguém?"
+};
+function formularioAta(){
+ if(aberto<2)return "";
+ if(ata.assinada){
+  return `<div class="quote"><b>Ata provisória</b><p>${esc(ata.hipotese)}</p><p>Alternativa · ${esc(ata.rival)}</p><p>Conferir · ${esc(ata.teste)}</p></div>`;
+ }
+ const campos=[["hipotese","Minha hipótese"],["rival","O que mais explicaria a cena?"],["teste","Que prova separaria as leituras?"]];
+ return `<section class="quote"><h3>Antes da última leva</h3><p>${esc(TESTES[partida])}</p>`+
+ campos.map(([id,t])=>`<label class="campo">${t}<input type="text" data-ata="${id}" maxlength="180" value="${esc(ata[id])}"></label>`).join("")+
+ `<div class="toolbar"><button class="btn btn-gold" id="assinar">Registrar ata provisória</button></div><p class="muted" role="status" id="retornoAta"></p></section>`;
+}
+function ligarAta(){
+ document.querySelectorAll("[data-ata]").forEach(el=>el.oninput=()=>{ata[el.dataset.ata]=el.value;salvar()});
+ document.querySelectorAll("[data-fonte]").forEach(el=>{el.disabled=estudo;el.onchange=()=>{ata[el.dataset.fonte]=el.value;salvar()}});
+ const assinar=$("#assinar");
+ if(assinar)assinar.onclick=()=>{
+  const itens=["hipotese","rival","teste"].map(k=>String(ata[k]||"").trim().toLowerCase());
+  if(itens.some(v=>!v)||new Set(itens).size!==3){$("#retornoAta").textContent="Registre a hipótese, uma interpretação diferente e a prova que falta.";return;}
+  ata.assinada=true;avancarTerco();salvar();renderDossie();
+ };
+}
+function citacao(){
+ const opcoes=listaEmMesa().map(id=>[id,banco()[id].t+" · "+(banco()[id].h||"sem hora")]);
+ return formularioAta()+`<p>${esc(CriteriosCasa.objetivo(partida,CASO))}</p>`+[["origemA","Primeira observação"],["origemB","Confronto independente"]].map(([id,t])=>
+  `<label class="campo">${t}<select data-c="${id}"><option value="">Escolha o registro</option>${opcoes.map(([k,n])=>`<option value="${k}" ${respostas[id]===k?"selected":""}>${esc(n)}</option>`).join("")}</select></label>`).join("")+
+ `<label class="campo">Minha conclusão<select data-c="revisao"><option value="">Escolha uma posição</option>${["Mantenho a leitura","Retifico a leitura","Resta uma dúvida"].map(v=>`<option ${respostas.revisao===v?"selected":""}>${v}</option>`).join("")}</select></label>`;
+}
+function fontesValidas(){
+ const {origemA:a,origemB:b}=respostas;
+ if(!respostas.revisao||![a,b].every(x=>listaEmMesa().includes(x))||CriteriosCasa.origem(a,CASO)===CriteriosCasa.origem(b,CASO))return false;
+ return CriteriosCasa.confronto(partida,CASO,[a,b]);
 }
 /* A MESA FAZ AS ATIVIDADES JUNTA, E NA ORDEM QUE A PERGUNTA DEFINE.
    Antes esta grade dava um "Abrir atividade" a cada uma das três ao mesmo
@@ -295,7 +353,7 @@ function hipotesesHtml(){
    liberar antes é o mesmo que deixar um clique valer pela mesa. */
 function esperaDaMesa(id){
  if(!ONLINE)return `<button class="btn btn-ember" data-mod="${id}">Abrir atividade</button>`;
- const total=naMesa.length||1,feitos=quemConcluiu(id).length,todos=feitos>=total;
+ const total=naMesa.length||1,feitos=naMesa.filter(uid=>quemConcluiu(id).includes(uid)).length,todos=feitos===total;
  if(!euConclui(id)){
   return `<button class="btn btn-ember" data-mod="${id}">Abrir atividade</button>`
    +`<p class="tool-estado">${feitos} de ${total} já concluíram.</p>`;
@@ -332,8 +390,8 @@ function renderInicio(){
   `<div class="quote">A mesma noite. Os mesmos fatos. <b>O MOSAICO escolheu a pergunta desta reunião.</b></div>`+
   `<div class="question"><b>${esc(p.natureza)} · pergunta-mãe</b><p>${esc(p.pergunta)}</p></div>`+
   `<p class="lead">${esc(p.titulo)}</p>`+
-  `<h2>Extensão do dossiê</h2><div class="toolbar">`+
-   Object.keys(ds).map(k=>`<button class="btn ${duracao===k?"btn-gold":"btn-ghost"}" data-dur="${k}">${esc(ds[k].rot||k)}</button>`).join("")+
+  `<h2>Extensão do dossiê</h2>${ONLINE?"<p class='muted'>Em sala, todos consultam os mesmos lotes e registram a própria leitura.</p>":""}<div class="toolbar">`+
+   Object.keys(ds).filter(k=>!ONLINE||k==="padrao").map(k=>`<button class="btn ${duracao===k?"btn-gold":"btn-ghost"}" data-dur="${k}">${esc(ds[k].rot||k)}</button>`).join("")+
   `</div><p class="muted">${esc(cfgDuracao().nota||"")}</p>`+
   `<h2>Ritmo da decisão</h2><div class="toolbar">`+
    `<button class="btn ${limite===60?"btn-gold":"btn-ghost"}" data-ritmo="60">Calma · 60 s</button>`+
@@ -344,20 +402,25 @@ function renderInicio(){
  document.querySelectorAll("[data-ritmo]").forEach(b=>b.onclick=()=>{limite=Number(b.dataset.ritmo);renderInicio()});
  document.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{duracao=b.dataset.dur;renderInicio()});
  $("#comecar").onclick=async()=>{
-  marcarUsada();modsFeitos=[];respostas={};montarDossie();fase="dossie";salvar();render();
-  /* a fila da sala começa vazia junto com o dossiê */
-  if(souMestre()){try{await salaRef().update({modsFeitos:[],atualizadoEmMs:Date.now()})}catch(e){console.error("zerar fila",e)}}
+  if(!ONLINE)modsFeitos=[];
+  if(ONLINE)duracao="padrao";
+  sequencia=ONLINE?[SALA.roomCode,partida,SALA.roomData?.criadaEmMs].join("|"):partida+"|"+Date.now()+"|"+Math.random();
+  consultas=1;ata={};estudo=false;inicioTurno=0;
+  marcarUsada();vincular();respostas={};montarDossie();fase="dossie";avancarTerco();salvar();render();
  };
 }
 
 function renderDossie(){
  const p=pergunta(),disp=tercoDisponivel(),total=(MODULOS[partida]||[]).length;
- const podeAbrir=aberto<disp;
+ const foco=document.activeElement?.dataset?.ata, cursor=foco?document.activeElement.selectionStart:0;
+ const podeAbrir=aberto<disp&&(aberto<2||ata.assinada);
  const proximoExige=aberto>=disp&&aberto<3
   ? (aberto===1?"Execute uma atividade para o segundo terço abrir.":"Execute as atividades restantes para o terço final abrir.")
   : "";
  app().innerHTML=`<main class="stage shell">`+
   `<div class="question"><b>Pergunta-mãe · ${esc(p.natureza)}</b><p>${esc(p.pergunta)}</p></div>`+
+  (estudo?"":CriteriosCasa.botao())+
+  (inicioTurno&&!estudo?`<div class="quote" id="tempo"></div>`:"")+
   `<div class="statusline"><span class="chip">Dossiê: ${listaEmMesa().length}/${dossie.length}</span>`+
    `<span class="chip">${esc(cfgDuracao().rot||"")}</span>`+
    `<span class="chip">Atividades: ${modsFeitos.length}/${total}</span>`+
@@ -367,15 +430,21 @@ function renderDossie(){
    `</div><div class="facts">${fatosHtml()}</div>`+
    (proximoExige?`<p class="muted">${proximoExige}</p>`:"")+
   `</section>`+
+  formularioAta()+
   `<h2>Ferramentas da reunião</h2><p class="muted">A mesa faz uma de cada vez, junta, na ordem desta pergunta.</p><div class="grid modules">${modulosHtml()}</div>`+
   `<h2>Mapa coletivo</h2><div class="mapwrap"><img src="../a-mesa/img/casa-da-costa-planta-1867.svg?v=20260902-selo" alt="Planta esquemática da Casa da Costa, construída em 1867">${markers()}</div>`+
-  `<h2>Relações que já fecham</h2><div class="relacoes">${relacoesHtml()}</div>`+
+  `<h2>Conjuntos para confrontar</h2><div class="relacoes">${relacoesHtml()}</div>`+
   `<h2>Hipóteses concorrentes</h2><div class="relacoes">${hipotesesHtml()}</div>`+
-  `<div class="toolbar"><button class="btn btn-gold" id="decidir" ${aberto<2?"disabled":""}>Fechar decisão</button></div>`+
-  (aberto<2?`<p class="muted">A decisão abre depois da primeira atividade: fechar com um terço do dossiê é fechar no escuro.</p>`:"")+
+  (estudo?`<button id="retornar" class="btn btn-ghost">Voltar ao resultado</button>`:
+   `<div class="toolbar"><button class="btn btn-gold" id="decidir" ${!ata.assinada||aberto<3?"disabled":""}>${inicioTurno?"Retomar decisão":"Fechar decisão"}</button></div>`+
+   (!ata.assinada?`<p class="muted">Após a primeira atividade, registre sua ata provisória.</p>`:aberto<3?`<p class="muted">Conclua as atividades para conferir os últimos registros e decidir.</p>`:""))+
   `</main>`;
- const bt=$("#abrirTerco");if(bt)bt.onclick=()=>{if(aberto<tercoDisponivel())aberto++;salvar();renderDossie()};
- $("#decidir").onclick=()=>{fase="decisao";inicioTurno=Date.now();salvar();render()};
+ ligarAta();
+ if(foco){const input=document.querySelector(`[data-ata="${foco}"]`);if(input){input.focus({preventScroll:true});input.setSelectionRange(cursor,cursor)}}
+ if(estudo){$("#retornar").onclick=()=>{estudo=false;finalizar()};return;}
+ const bt=$("#abrirTerco");if(bt)bt.onclick=()=>{avancarTerco();salvar();renderDossie()};
+ $("#decidir").onclick=()=>{if(!ata.assinada||aberto<3)return;fase="decisao";if(!inicioTurno)inicioTurno=Date.now();salvar();render()};
+ if(inicioTurno)relogioAta();
  document.querySelectorAll("[data-mod]").forEach(b=>b.onclick=()=>abrirModulo(b.dataset.mod));
  const lib=$("#liberarMod");if(lib)lib.onclick=()=>liberar(lib.dataset.liberar);
 }
@@ -397,26 +466,35 @@ function abrirModulo(id){
 function fecharModulo(){$("#modal").classList.add("hide");$("#modframe").src="about:blank"}
 
 function renderDecisao(){
+ if(inicioTurno && Date.now()-inicioTurno>=limite*1000)return finalizar();
  const p=pergunta();
  app().innerHTML=`<main class="stage shell"><div class="question"><b>Decisão final</b><p>${esc(p.pergunta)}</p></div>`+
   `<div id="tempo" class="quote">Tempo para sustentar sua conclusão: <b>${limite}s</b></div>`+
-  `<div class="fields">${p.campos.map(c=>`<div class="campo"><label>${esc(c.rotulo)}</label><select data-c="${esc(c.id)}"><option value="">Selecione…</option>${c.opcoes.map(o=>`<option ${respostas[c.id]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}</div>`+
+  citacao()+
+  `<div class="fields">${p.campos.map(c=>`<div class="campo"><label>${esc(c.rotulo)}</label><select data-c="${esc(c.id)}"><option value="">Selecione…</option>${ordem(c.opcoes,c.id).map(o=>`<option ${respostas[c.id]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`).join("")}</div>`+
   `<div class="toolbar"><button class="btn btn-gold" id="enviar">Registrar conclusão</button><button class="btn btn-ghost" id="voltar">Voltar ao dossiê</button></div></main>`;
  document.querySelectorAll("[data-c]").forEach(s=>s.onchange=()=>{respostas[s.dataset.c]=s.value;salvar()});
  $("#enviar").onclick=finalizar;
- $("#voltar").onclick=()=>{fase="dossie";clearInterval(timer);salvar();render()};
+ $("#voltar").disabled=!consultas;
+ $("#voltar").textContent=consultas?"Rever o dossiê · uma consulta, tempo correndo":"Consulta utilizada";
+ $("#voltar").onclick=()=>{if(!consultas)return;consultas--;fase="dossie";salvar();render()};
+ relogioAta();
+}
+function relogioAta(){
  clearInterval(timer);
+ if(!inicioTurno)inicioTurno=Date.now();
  timer=setInterval(()=>{
   const rest=Math.max(0,limite-Math.floor((Date.now()-inicioTurno)/1000)),t=$("#tempo");
   if(t)t.innerHTML=`Tempo para sustentar sua conclusão: <b>${rest}s</b>`;
-  if(!rest){clearInterval(timer);finalizar()}
+  if(!rest)finalizar()
  },250);
 }
 
 function finalizar(){
  clearInterval(timer);
+ if(fase!=="resultado")fecharModulo();
  const p=pergunta(),total=p.campos.length,tem=emMesa();
- let acertos=0;p.campos.forEach(c=>{if(respostas[c.id]===c.resposta)acertos++});
+ let acertos=0;p.campos.forEach(c=>{if(CriteriosCasa.corresponde(respostas[c.id],c.resposta))acertos++});
  const sel=selecao(),hSobrevive=hipoteses().find(h=>h.id===sel.hipotese);
  /* Pelo NOME, não pelo código: a tela de resultado era onde a mesa mais
     olhava, e listar "H1 · H4 · H7" ensinava o código antes de ensinar o fato. */
@@ -425,14 +503,17 @@ function finalizar(){
  fase="resultado";salvar();
  app().innerHTML=`<main class="stage shell"><section class="result"><span class="eyebrow">Fechamento do dossiê</span>`+
   `<h2>${esc(p.titulo)}</h2><div class="big">${acertos}/${total}</div>`+
+  formularioAta()+`<p>Decisão · ${esc(respostas.revisao||"Sem parecer final")}</p><p>${[respostas.origemA,respostas.origemB].filter(x=>banco()[x]).map(x=>esc(banco()[x].t+" · "+(ata[x]||"Visto no aparelho"))).join(" / ")}</p>`+
+  `<h3>${fontesValidas()&&acertos===total?"Conclusão com dois registros pertinentes":fontesValidas()?"Fontes pertinentes. Reveja os campos da conclusão.":"Ata em aberto. Faltam duas origens pertinentes ou a posição final."}</h3>`+
+  CriteriosCasa.fecho()+`<p class="muted">Reconstituição da casa</p>`+
   `<p class="lead">${esc(p.revelacao)}</p>`+
-  (hSobrevive?`<div class="rel"><b>Hipótese que sobrevive</b><br>${esc(hSobrevive.t)} — ${esc(hSobrevive.d)}</div>`:"")+
-  `<div class="rel"><b>Hipóteses derrubadas nesta mesa</b><br>${caidas.length?esc(caidas.join(" · ")):"Nenhuma. A mesa fechou sem contrariar nenhuma leitura concorrente."}</div>`+
+  (hSobrevive?`<div class="rel"><b>Hipótese da reconstituição</b><br>${esc(hSobrevive.t)} — ${esc(hSobrevive.d)}</div>`:"")+
+  `<div class="rel"><b>Leituras questionadas pelas pistas</b><br>${caidas.length?esc(caidas.join(" · ")):"Nenhuma. A mesa fechou sem contrariar nenhuma leitura concorrente."}</div>`+
   `<div class="rel"><b>Relações abertas</b><br>${abertasRel.length?esc(abertasRel.join(" · ")):"Nenhuma relação chegou a fechar."}</div>`+
   `<div class="quote">A verdade não mudou. Mudou a pergunta — e, com ela, o que precisava ser demonstrado.</div>`+
-  `<div class="toolbar"><button class="btn btn-gold" id="outra">Nova investigação</button><button class="btn btn-ghost" id="rever">Rever dossiê</button></div></section></main>`;
- $("#outra").onclick=()=>{partida=proxima();fase="inicio";dossie=[];tercos=[[],[],[]];aberto=1;modsFeitos=[];respostas={};salvar();render()};
- $("#rever").onclick=()=>{fase="dossie";salvar();render()};
+  `<div class="toolbar"><button class="btn btn-gold" id="outra">${ONLINE?"Voltar à entrada":"Outra pergunta sobre esta noite"}</button><button class="btn btn-ghost" id="rever">Rever dossiê</button></div></section></main>`;
+ $("#outra").onclick=()=>{if(ONLINE){location.reload();return;}ata={};consultas=1;inicioTurno=0;partida=ONLINE&&valida(SALA.roomData?.partidaId)?SALA.roomData.partidaId:proxima();fase="inicio";dossie=[];tercos=[[],[],[]];aberto=1;modsFeitos=[];respostas={};salvar();render()};
+ $("#rever").onclick=()=>{estudo=true;renderDossie()};
 }
 
 function render(){
@@ -448,6 +529,7 @@ function render(){
    derrubada recua pela cor assada e pelo risco, não por transparência. */
 const estilo=document.createElement("style");
 estilo.textContent=`
+ [data-ata],[data-fonte],[data-c]{display:block;width:100%;min-height:44px;margin:5px 0 12px;border:1px solid #88764f;background:#171d24;color:#f8f3e2;border-radius:8px;padding:8px;font-size:16px}
  .wave{display:grid;gap:9px;margin-bottom:14px}
  .wave>small{display:block;color:var(--gold);font:800 .7rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
  .fact.f-estrutural{border-left-color:var(--gold)}
@@ -460,9 +542,9 @@ estilo.textContent=`
 `;
 document.head.appendChild(estilo);
 
-fetch("../a-mesa/casos/casa-da-costa.json?v=20260902-tecnica")
+fetch("../a-mesa/casos/casa-da-costa.json?v=20261217")
  .then(r=>r.ok?r.json():Promise.reject())
- .then(c=>{CASO=c;carregar();ouvirSala();render()})
+ .then(c=>{CASO=CriteriosCasa.preparar(c);carregar();ouvirSala();render()})
  .catch(()=>{app().innerHTML='<main class="stage shell"><h2>Não foi possível abrir o caso.</h2><p class="lead">Recarregue quando a conexão estiver disponível.</p></main>'});
 
 window.MosaicoNoite={fecharModulo};

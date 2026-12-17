@@ -14,7 +14,7 @@
        fragmentos que ela entrega ao dossiê, e esse lote já alimenta `tempo` e
        `qualidade`. Pagar caro aqui seria cobrar duas vezes pela mesma coisa —
        e premiaria correr, quando o que se quer premiar é jogar bem. */
-    pesos: { tempo: 29, qualidade: 13, cooperacao: 28, economia: 20, sensorial: 5, performance: 5 },
+    pesos: { tempo: 2, qualidade: 40, cooperacao: 28, economia: 20, sensorial: 5, performance: 5 },
     /* Dois eixos, de propósito, e não são a mesma ordem:
          ORDEM DE CHEGADA  →  fragmentos (o pódio, no caso)
          DURAÇÃO           →  estes 5 pontos
@@ -56,34 +56,25 @@
     return !!(d && (d.respostaPrincipalCorreta != null ? d.respostaPrincipalCorreta : d.suspeitoCorreto));
   }
 
-  /* A escala desceu 3 degraus inteiros (era 32/29/26/23/20/17, piso 14) para
-     abrir espaço ao componente sensorial. O ESPAÇAMENTO não mudou: continuam
-     3 pontos entre colocações, e 15 entre o primeiro e o sexto. Comprimir a
-     escala em vez de deslocá-la teria achatado a disputa da acusação final,
-     que é outra coisa. */
-  V5.pontosTempo = function (deducoes) {
-    const escala = [29, 26, 23, 20, 17, 14];
-    const corretas = deducoes.filter(principalCorreta).sort((a, b) => a.submetidoMs - b.submetidoMs);
+  /* A conclusão mantém teto 42. A velocidade só desempata respostas com
+     a mesma qualidade e não compensa sequer um campo a menos. */
+  V5.pontosTempo = function(deducoes) {
     const pontos = {};
-    let inicio = 0;
-    while (inicio < corretas.length) {
-      let fim = inicio;
-      while (fim + 1 < corretas.length && corretas[fim + 1].submetidoMs - corretas[inicio].submetidoMs <= 3000) fim += 1;
-      let soma = 0;
-      for (let pos = inicio; pos <= fim; pos += 1) soma += escala[pos] == null ? 11 : escala[pos];
-      const dividido = Math.floor(soma / (fim - inicio + 1));
-      for (let k = inicio; k <= fim; k += 1) pontos[corretas[k].id] = dividido;
-      inicio = fim + 1;
-    }
-    deducoes.forEach(d => { if (pontos[d.id] == null) pontos[d.id] = 0; });
+    deducoes.forEach(d => {
+      pontos[d.id]=0;
+      if (!principalCorreta(d) || !d.submetidoMs || !d.sustentada) return;
+      const iguais=deducoes.filter(x=>x.sustentada && principalCorreta(x)
+        && x.camposCorretos===d.camposCorretos && x.totalSecundarios===d.totalSecundarios && x.submetidoMs);
+      const primeiro=Math.min(...iguais.map(x=>x.submetidoMs));
+      pontos[d.id] = d.submetidoMs-primeiro<=3000 ? 2 : 0;
+    });
     return pontos;
   };
 
-  V5.pontosQualidade = function (camposCorretos, principal, totalSecundarios) {
-    if (!principal) return 0;
+  V5.pontosQualidade = function(camposCorretos, principal, totalSecundarios, sustentada) {
     const total = Math.max(1, inteiro(totalSecundarios == null ? 4 : totalSecundarios));
     const acertos = clamp(inteiro(camposCorretos), 0, total);
-    return Math.round(13 * acertos / total);
+    return Math.round(24 * acertos / total) + (principal ? 10 : 0) + (sustentada ? 6 : 0);
   };
 
   V5.pontosMoedas = function (moedas) {
@@ -178,7 +169,7 @@
       const economia = V5.pontosEconomia(j, d, negociacoes);
       const componentes = {
         tempo: tempo[j.id] || 0,
-        qualidade: V5.pontosQualidade(d.camposCorretos, correta, d.totalSecundarios),
+        qualidade: V5.pontosQualidade(d.camposCorretos, correta, d.totalSecundarios, d.sustentada),
         cooperacao: clamp((coopColetiva[j.id] || 0) + (coopIndividual[j.id] || 0), 0, 28),
         economia: economia.total,
         sensorial: V5.pontosSensorial(sensorial[j.id], cfg),
@@ -202,12 +193,12 @@
     setTimeout(function () {
       if (document.querySelector('script[data-casa-costa-v2]')) return;
       var s = document.createElement("script");
-      s.src = "js/casa-da-costa-v2.js?v=20261011-t4";
+      s.src = "js/casa-da-costa-v2.js?v=20261217";
       s.dataset.casaCostaV2 = "1";
       s.onload=function(){
         if(document.querySelector('script[data-rotacao-casa]'))return;
         var r=document.createElement("script");
-        r.src="js/rotacao-partidas-casa.js?v=20261011-t4";
+        r.src="js/rotacao-partidas-casa.js?v=20261217";
         r.dataset.rotacaoCasa="1";
         /* O banco modular entra DEPOIS da rotação: ele lê a pergunta que a
            rotação escolheu para semear a distribuição. Invertida a ordem, a
@@ -216,14 +207,14 @@
         r.onload=function(){
           if(document.querySelector('script[data-banco-casa]'))return;
           var b=document.createElement("script");
-          b.src="js/banco-casa-da-costa.js?v=20261011-t4";
+          b.src="js/banco-casa-da-costa.js?v=20261217";
           b.dataset.bancoCasa="1";
           /* As atividades entram por último: elas envolvem criarMesa depois
              da rotação da pergunta, para lerem a partida já escolhida. */
           b.onload=function(){
             if(document.querySelector('script[data-atividades-casa]'))return;
             var a=document.createElement("script");
-            a.src="js/atividades-casa-da-costa.js?v=20261011-t4";
+            a.src="js/atividades-casa-da-costa.js?v=20261217";
             a.dataset.atividadesCasa="1";
             /* O rendimento entra por último: ele envolve concluirTarefaSensor
                e MosaicoV5.calcular, e precisa do banco e das atividades já
@@ -247,7 +238,7 @@
                 m.onload=function(){
                   if(document.querySelector("script[data-mercado-casa]"))return;
                   var k=document.createElement("script");
-                  k.src="js/mercado-casa-da-costa.js?v=20261011-t4";
+                  k.src="js/mercado-casa-da-costa.js?v=20261217";
                   k.dataset.mercadoCasa="1";
                   /* O telão entra por último: ele só publica o que a mesa já
                      sabe (pergunta, fase, resolução). Precisa do CASO e do

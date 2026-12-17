@@ -112,8 +112,10 @@
       var mesa = (await FB.obterMesa(codigo)) || {};
       var vid = mesa.variacaoId || mesa.variacaoReservada;
       if (!vid && souMestre) {
-        var esc = CV.escolherSemMarcar(codigo, []);
-        if (esc) { vid = esc.variacaoId; await FB.atualizarMesa(codigo, { variacaoReservada: vid }); }
+        let preferida=null;
+        try {preferida=sessionStorage.getItem('casa:proxima');} catch(e) {}
+        var esc = CV.escolherSemMarcar(codigo, [],preferida);
+        if (esc) { vid = esc.variacaoId; await FB.atualizarMesa(codigo, { variacaoReservada: vid }); try{sessionStorage.removeItem("casa:proxima");}catch(e){} }
       }
       return CV.respDe ? CV.respDe(vid) : null;
     } catch (e) { console.warn("variação reservada", e); return null; }
@@ -207,13 +209,14 @@
        e gravados na sala para todos os aparelhos (variacoes-casa.js) */
     if (!room.variacaoId && global.CasaVariacoes) {
       try {
-        await global.CasaVariacoes.pronto;
+        if(!await global.CasaVariacoes.pronto)throw Error("Não foi possível abrir as variações da Casa. Recarregue a página.");
         var js = (await FB.listarJogadores(codigo)) || [];
         var humanos = js.map(function (j) { return j && j.personagem; }).filter(Boolean);
         var reservada = room.variacaoReservada || ((await FB.obterMesa(codigo)) || {}).variacaoReservada;
         var esc = global.CasaVariacoes.escolher(codigo, humanos, reservada);
+        if (!esc || (reservada && reservada !== esc.variacaoId)) throw Error("A ocupação dos papéis mudou. Reabra a mesa para preservar o caso.");
         if (esc) canon = Object.assign({ variacaoId: esc.variacaoId, elencoCasa: esc.elencoCasa }, canon);
-      } catch (e) { console.error("variação da Casa", e); }
+      } catch (e) { console.error("variação da Casa", e); throw e; }
     }
     return Object.assign({
       fase: "encenacao",

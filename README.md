@@ -4,6 +4,20 @@
 
 **Studio Dragon Games · Universo MOSAICO** — identidade criativa da família MOSAICO. **Criação e Desenvolvimento:** Prof. Mário César Nascimento, PhD e Osana Melo Nascimento.
 
+## Investigação · 17/12/2026
+
+Em A Mesa, a decisão pede registros pertinentes. No Solo, o arquivo acompanha a retomada e a escolha de rever a ocorrência. A decisão continua valendo até 20 pontos, com 14 pelas respostas e 6 pelo confronto que sustenta a resposta principal. A Noite permite rever a ata. Em O Impostor, as pistas do relógio, os depoimentos e as oportunidades de acesso têm origens verificáveis.
+
+### Caderno de provas
+
+Durante o jogo, abra **Caderno de provas**. Escolha uma via de investigação e consulte a primeira pista. Registre a hipótese e confira outra origem. Uma cópia custa uma ação e continua ligada à fonte original. Ao redigir o parecer, marque os registros usados e o grau de confiança. É possível corrigir a leitura inicial. A assinatura com uma única origem fica registrada como hipótese.
+
+Cada modalidade permite explorar 15 perguntas no mesmo caso. O Caderno registra o percurso no navegador do participante e tem pontuação própria. Abra **Histórico** para reler os pareceres. A opção **Reabrir o caso com outra pergunta** preserva o histórico. A limpeza dos dados do navegador apaga as anotações locais.
+
+### Verificação técnica
+
+Com as dependências instaladas por `npm ci`, rode `npm test`. Para exercitar as 18 tramas, execute também `node tests/imp-casa.cjs`. As verificações automatizadas usam dados de teste. Antes de ampliar o acesso, confira uma sala real com Mestre, participantes e telão, a reconexão por outro aparelho e a câmera em dispositivos compatíveis.
+
 ## Disponibilidade e novidades — 24 de outubro de 2026
 
 **A Casa da Costa permanece em testes fechados.** A página de apresentação não constitui liberação geral da atividade. A condução e a participação seguem os controles e convites do projeto. A abertura pública do Eita! e dos recursos educacionais do portfólio não altera este estágio nem as condições de uso desta obra.

@@ -102,31 +102,49 @@ function header(){
   }catch(e){}
   return '<div class="shell"><div class="top"><div class="brand">MOSAICO · MODO SOLO</div><div class="badge">A Casa da Costa · 1867</div>'+chip+'</div>';
 }
-async function load(){try{const r=await fetch('../a-mesa/casos/casa-da-costa.json?v=20260902-banco');if(!r.ok)throw Error();state.caso=await r.json();
-/* 11/10/2026 (Tarefa 4): as 15 variações da solução. A partida retomada usa a mesma variação do snapshot. */
-if(window.CasaVariacoesSolo){let vg=null;try{const x=JSON.parse(localStorage.getItem('mosaico_solo_costa_cloud')||'null');vg=x&&x.phase&&x.phase!=='home'&&!state._partidaNova?x.variacaoId:null}catch(e){}
-try{const cv=await CasaVariacoesSolo.preparar(state.caso,vg);if(cv){state.caso=cv;state.variacaoId=cv.variacao.id;}}catch(e){console.error('variação do Solo',e)}}
-state.key=proxima();}catch(e){app.innerHTML=header()+'<div class="hero pf-card"><span class="k">Falha de carregamento</span><h2>O caso não pôde ser aberto.</h2><p class="muted">Recarregue a página quando a conexão estiver disponível.</p></div></div>';return;}
-  /* Pós-abertura vem a sequência da Mesa: as telas-marco da Encenação e da
-     Votação (só existem em grupo) e então a Janela — não o hub, o seletor
-     Guiada (“Coloque os fatos na ordem certa”), a Sala nem a escrivaninha.
-     _partidaNova impede o restore/Firebase de clobberar essa chegada. */
-  if(state.phase==='home'){
-    try{sessionStorage.removeItem('ac:solo-integral:v1')}catch(_){}
-    state._partidaNova=true;
-    state.percursoPronto=false;
-    state.percursoResultado=null;
-    state.percursoEtapa='janela';
-    state.atividades=[];
-    state.atividadeI=0;
-    state.sensorPronto=false;
-    state.sensorTempos=[];
-    state.papeisPronto=false;
-    state.pontosSolo={};state.relogios={};
-    state.phase='marco';
-    state.marco='encenacao';
+/* Entrada e retomada usam a mesma ocorrência identificada, inclusive após
+   recarga. Só iniciar outra investigação consome a rotação da pergunta. */
+const CHAVE_SOLO='mosaico_solo_costa_cloud';
+const GRAVAVEIS=['phase','key','marco','variacaoId','ordemSemente','answers','correct','rascunho','percursoPronto',
+ 'percursoResultado','percursoEtapa','atividades','atividadeI','sensorPronto','sensorTempos','papeisPronto','pontosSolo',
+ 'mosaico','mosaicoPick','mercadoEtapa','mercadoEscolhas','hipoteseInicial','leituraFinal','pontuacao','resultadoVista',
+ 'apuracaoEtapa','relogios','_papelOk','fontesDecisao'];
+let casoBase, aguardandoSolo=false;
+function instantaneoSolo(){
+  if(!state.caso||!state.key||!state.ordemSemente||state.phase==='home'||aguardandoSolo)return null;
+  const x={versao:2};
+  for(const key of GRAVAVEIS)if(state[key]!==undefined)x[key]=state[key];
+  return x;
+}
+function assumirCaso(c){
+  if (!c?.variacao?.id) throw new Error('A ocorrência solicitada não abriu.');
+  state.caso=c;window.CASO=c;state.variacaoId=c.variacao.id;
+}
+function fichaSolo(){return 'solo|'+state.variacaoId+'|'+state.ordemSemente;}
+function cadernoSolo(){
+  CriteriosCasa.iniciar('solo',state.variacaoId,'local',state.key+'|'+state.ordemSemente);
+}
+async function load(){
+  try{
+    const r=await fetch('../a-mesa/casos/casa-da-costa.json?v=20261217');
+    if(!r.ok)throw Error('Banco indisponível');
+    casoBase=await r.json();
+    let x=null;
+    try{x=JSON.parse(localStorage.getItem(CHAVE_SOLO)||'null');}catch(_){}
+    const salvo=x?.variacaoId&&x.phase!=='home'&&ORDEM.includes(x.key)?x:null;
+    assumirCaso(await window.CasaVariacoesSolo.preparar(casoBase,salvo?.variacaoId));
+    if(salvo?.versao===2 && salvo.ordemSemente && ['marco','percurso3d','sensor','papeis','mosaico','mercado','map','decision','result'].includes(salvo.phase)){
+      for(const k of GRAVAVEIS) if(salvo[k]!==undefined)state[k]=salvo[k];
+      cadernoSolo(); render(); return;
+    }
+    state.key=salvo?.key||proxima();
+    start();
+  }catch(e){
+    console.error('Casa · ocorrência indisponível',e);
+    app.innerHTML=header()+'<div class="hero pf-card"><h2>Não foi possível abrir esta ocorrência.</h2><p class="muted">Seu registro foi preservado. Confira a conexão e recarregue a página.</p><button class="btn" onclick="location.reload()">Tentar novamente</button></div></div>';
   }
-  render();}
+}
+
 /* A pilula de conta (#mosaico-account, de firebase-user.js) e position:fixed
    no canto superior direito, com z-index 99990. O cabecalho do Solo poe a
    badge do caso e os chips de papel/camada exatamente ali: medido a 375px,
@@ -157,11 +175,13 @@ function render(){if(!state.caso)return;let h=header();if(state.phase==='home')h
     var fasesComHipoteses=['map','decision'];
     if(window.MosaicoPapelCamada && fasesComHipoteses.indexOf(state.phase)>=0){
       var e=window.MosaicoPapelCamada.carregar('casa-da-costa');
-      if(e.camada!=='livre') h+=window.MosaicoPapelCamada.htmlAndaime('casa-da-costa',e,{partidaId:state.key,state:{selecionados:state.answers||{}}});
+      if(e.camada!=='livre') h+=window.MosaicoPapelCamada.htmlAndaime('casa-da-costa',e,{partidaId:state.key,playerId:fichaSolo(),state:{selecionados:state.answers||{}}});
     }
   }catch(err){}
+  if(!etapaComIframe() && state.phase!=='result')h+=CriteriosCasa.botao();
   app.innerHTML=h+'</div>';
-  try{ if(window.MosaicoPapelCamada) window.MosaicoPapelCamada.ligarAndaime(app,'casa-da-costa',null,{partidaId:state.key,state:{selecionados:state.answers||{}}}); }catch(err){}
+  window.gravarSolo?.(false);
+  try{ if(window.MosaicoPapelCamada) window.MosaicoPapelCamada.ligarAndaime(app,'casa-da-costa',null,{partidaId:state.key,playerId:fichaSolo(),state:{selecionados:state.answers||{}}}); }catch(err){}
   if(state.phase==='result'&&state.resultadoVista==='apuracao')agendarApuracao();
 }
 function home(){let p=state.caso.partidas[state.key];return '<section class="hero pf-card"><span class="k">Uma verdade · uma nova pergunta</span><h1>A verdade é um fragmento.</h1><p class="lead">Reconstrua sozinho as evidências da Casa da Costa. O MOSAICO escolheu automaticamente o problema desta execução.</p><div class="question pf-inset"><b>'+esc(p.natureza)+' · pergunta-mãe</b><p>'+esc(p.pergunta)+'</p></div><button class="btn pf-btn-gold" onclick="start()">Começar reconstrução</button><p class="muted small" style="margin-top:16px">Ao concluir, a próxima execução avançará automaticamente para outra pergunta da mesma realidade.</p></section>';}
@@ -227,12 +247,14 @@ window.addEventListener('message',function(ev){
 });
 function start(){
   if(state.apuracaoTimer){clearTimeout(state.apuracaoTimer);state.apuracaoTimer=null;}
-  marcarUsada();state.answers={};state.papeisPronto=false;state.pontosSolo={};state.relogios={};
+  state.ordemSemente=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
+  state.hipoteseInicial=null;state.leituraFinal=null;state.fontesDecisao=[];state._papelOk=false;state.rascunho={};state.correct=0;
+  try{sessionStorage.removeItem('ac:solo-integral:v1');}catch(_){}
+  marcarUsada();cadernoSolo();state.answers={};state.papeisPronto=false;state.pontosSolo={};state.relogios={};
   state._partidaNova=true;state.percursoPronto=false;state.percursoResultado=null;state.percursoEtapa='janela';state.atividades=[];state.atividadeI=0;state.sensorPronto=false;state.sensorTempos=[];state.mosaico=[];state.mosaicoPick=null;state.mercadoEtapa=0;state.mercadoEscolhas=[];state.pontuacao=null;state.resultadoVista='apuracao';state.apuracaoEtapa=0;
   abrirMarco('encenacao');
 }
-/* O seletor Guiada/Cronista (“Coloque os fatos na ordem certa”) só depois
-   do percurso 3D. Se nascer no Começar, vira a primeira tela após a abertura. */
+/* Na retomada de uma sessão antiga, oferecer o papel se ainda não houver escolha. */
 function abrirAnalise(){
   function go(){prepararMosaico();state.phase='mosaico';render();}
   if(window.MosaicoPapelCamada && !state._papelOk){
@@ -257,9 +279,15 @@ function marco(){
   return '<section class="hero pf-card marco-mesa"><span class="k">A MESA · EM GRUPO</span><h2>'+esc(m.nome)+'</h2>'+
     '<p class="lead">Neste momento seria '+esc(m.nome.replace(/^A /,'a ').replace(/^O /,'o '))+' na versão A Mesa, em grupo: '+esc(m.texto)+'</p>'+
     '<p class="muted">No Solo esta etapa não acontece — ela precisa de outras pessoas.</p>'+
-    '<button class="btn" onclick="seguirMarco()">Continuar</button></section>';
+    (state.marco==='encenacao'?'<div class="question pf-inset"><b>'+esc(state.caso.partidas[state.key].pergunta)+'</b></div>':'')+
+    '<button class="btn" onclick="seguirMarco()">'+(state.marco==='encenacao'&&window.MosaicoPapelCamada?'Escolher meu papel':'Continuar')+'</button></section>';
 }
-function seguirMarco(){(MARCOS[state.marco]||MARCOS.encenacao).depois();}
+async function seguirMarco(){
+  if(state.marco==='encenacao' && !state._papelOk && window.MosaicoPapelCamada){
+    await window.MosaicoPapelCamada.mostrarSeletor({caso:'casa-da-costa'});
+    state._papelOk=true;
+  }
+  (MARCOS[state.marco]||MARCOS.encenacao).depois();}
 /* 4 / 4 · Os papéis da passagem: a mesma página da Mesa (AC-papeis.html),
    que é individual nos dois modos. */
 function abrirPapeis(){if(!state.percursoPronto)return;state.papeisPronto=false;state.phase='papeis';render();window.scrollTo({top:0});}
@@ -314,43 +342,149 @@ function relogioSolo(qual){
  const txt=r.esgotado?'Tempo esgotado':r.fim?'Concluído em '+RITMO.relogio(segundosDe(r)):RITMO.relogio(total-segundosDe(r))+' restantes';
  return '<p class="solo-relogio" data-relogio="'+qual+'">⏳ <b>'+txt+'</b></p>';
 }
-function ofertaMercado(){return conjunto(state.key).slice(0,3).map(evid).filter(Boolean);}
-function mercado(){
- let etapa=state.mercadoEtapa,ofertas=ofertaMercado();
- if(!state.relogios.mercado)state.relogios.mercado={inicio:Date.now(),fim:null,esgotado:false};
- const rel=relogioSolo('mercado');
- if(state.relogios.mercado.esgotado&&etapa<3)etapa=3;
- if(etapa===0)return '<span class="k">MERCADO DE PISTAS · AÇÃO 1 DE 3</span><h2>Adquirir uma pista lacrada.</h2>'+rel+'<p class="lead">Três arquivos lacrados estão disponíveis. Escolha um para aprofundar sua investigação.</p><div class="mercado-grid">'+ofertas.map((e,i)=>'<button class="mkt-card" onclick="acaoMercado(\'adquirir\','+i+')"><b>Arquivo lacrado '+(i+1)+'</b><span>'+esc(e.hora)+'</span></button>').join('')+'</div>';
- if(etapa===1)return '<span class="k">MERCADO DE PISTAS · AÇÃO 2 DE 3</span><h2>Avaliar a confiança.</h2>'+rel+'<p class="lead">Avalie individualmente se a pista é central ou secundária para sua linha de investigação.</p><div class="opts pf-inset"><button class="opt" onclick="acaoMercado(\'manter\')">Manter: ela parece central</button><button class="opt" onclick="acaoMercado(\'consignar\')">Consignar: ela parece secundária</button></div>';
- if(etapa===2)return '<span class="k">MERCADO DE PISTAS · AÇÃO 3 DE 3</span><h2>Comprar informação ou preservar recursos?</h2>'+rel+'<p class="lead">Faça uma revisão crítica antes de decidir, sem acesso à resposta canônica.</p><div class="relation pf-inset"><b>Revisão crítica</b><p class="muted">“Os fatos explicam presença, mas ainda não necessariamente entrada ou culpa.”</p></div><div class="opts pf-inset"><button class="opt" onclick="acaoMercado(\'comprar contraponto\')">Comprar o contraponto</button><button class="opt" onclick="acaoMercado(\'preservar recursos\')">Preservar os recursos</button></div>';
- return '<span class="k">MERCADO ENCERRADO</span><h2>'+(state.relogios.mercado.esgotado?'O tempo do Mercado acabou.':'Suas decisões foram registradas.')+'</h2><div class="relation pf-inset">'+state.mercadoEscolhas.map(x=>'<p>• '+esc(x)+'</p>').join('')+'</div><button class="btn" onclick="abrirMapa()">Abrir a planta da casa</button>';
+/* Cada decisão tem uma observação, um confronto, uma cópia da primeira
+   fonte e uma pista vizinha. Só duas origens úteis sustentam a resposta. */
+const DILEMAS={
+ sete:['Uma xícara por pessoa?','F01','F21','F03',
+   'As canecas da equipe e as xícaras dos convidados permitem contar todos os presentes.',
+   'Há seis convocados. Quem trabalhava ali deve ser contado à parte.',
+   'A lista do portão já inclui quem trabalhava na casa. O excedente deve ser um convidado.'],
+ cinco:['O que explica o consumo?','F13','F33','F19',
+   'O consumo acompanha a frequência das visitas. A diferença entre os dias vem da leitura do medidor.',
+   'Duas visitas por semana deixam dias sem explicação. O consumo não identifica a pessoa.',
+   'Os intervalos de uso indicam que o visitante dormia na casa entre dois turnos seguidos.'],
+ apagao:['O corte foi provocado na casa?','F16','F15','F26',
+   'O relógio parado situa a primeira falha no circuito da casa.',
+   'A rede externa falhou enquanto a chave geral continuou ligada.',
+   'A chave geral foi religada manualmente antes da vistoria.'],
+ nome:['A voz das 21h31 veio de uma chamada ao vivo?','F08','F27','F09',
+   'A fala coincidiu com o retorno da luz. A pessoa estava junto ao aparelho naquele minuto.',
+   'O aparelho reproduziu um registro anterior. A voz não localiza a pessoa naquele instante.',
+   'A central completou uma chamada que estava em espera durante o corte de energia.'],
+ corpo:['O que parou o relógio?','F15','F26','F20',
+   'A queda de energia travou o mecanismo. A proximidade dos horários confirma a causa elétrica.',
+   'A queda de energia não explica a parada de um relógio de corda. O tranco não identifica quem o provocou.',
+   'O relógio parou durante a queda geral. Quem ficou perto do móvel também deve ter cortado a luz.'],
+ perceber:['O documento e o consumo situam alguém durante o apagão?','F13','F09','F01',
+   'O padrão de consumo coincide com o período do documento e situa a pessoa no cômodo durante o apagão.',
+   'Os registros documentam um vínculo e o uso da casa. A posição de alguém no apagão ainda precisa ser verificada.',
+   'A ausência de nome na lista de entradas exclui a permanência no interior da casa naquela noite.']
+};
+function fonteSolo(cod){return CriteriosCasa.origem(cod,state.caso);}
+function ofertasSolo(){
+ const [,a,b,d]=DILEMAS[state.key];
+ return ordemSolo('fontes',[a,b,d,'copia']);
 }
-function acaoMercado(tipo,i){const r=state.relogios.mercado;if(r&&(r.esgotado||r.fim))return;let txt=tipo;if(tipo==='adquirir'){let e=ofertaMercado()[i];txt='Adquiriu: '+(e?e.title:'arquivo')}state.mercadoEscolhas.push(txt);state.mercadoEtapa++;if(state.mercadoEtapa>=3&&r)r.fim=Date.now();render();}
+function leituraSolo(){
+ const dados=DILEMAS[state.key];
+ return '<div class="opts pf-inset">'+ordemSolo('parecer',[4,5,6]).map(i=>
+   '<button class="opt" onclick="lerMercado('+i+')">'+esc(dados[i])+'</button>').join('')+'</div>';
+}
+function lerMercado(i){
+ if(state.phase!=='mercado'||![4,5,6].includes(i)||state.relogios.mercado?.fim)return;
+ if(state.hipoteseInicial==null){state.hipoteseInicial=i;render();return;}
+ if(!state.mercadoEscolhas.length)return;
+ state.leituraFinal=i;
+ state.relogios.mercado.fim=Date.now();render();
+}
+function pontosMercado(){
+ const [,a,b]=DILEMAS[state.key], ids=state.mercadoEscolhas.map(k=>k==='copia'?a:k);
+ const usados=Number(ids.includes(a))+Number(ids.includes(b));
+ if(state.relogios.mercado?.esgotado)return 0;
+ return usados*5+(state.leituraFinal===5&&usados===2?10:0);
+}
+function acaoMercado(cod){
+ const r=state.relogios.mercado;
+ if(state.phase!=='mercado'||!r||r.fim||r.esgotado||state.mercadoEscolhas.length>=3||!ofertasSolo().includes(cod)||state.mercadoEscolhas.includes(cod))return;
+ state.mercadoEscolhas.push(cod);state.mercadoEtapa=state.mercadoEscolhas.length;render();
+}
+function notasMercado(){
+ return state.mercadoEscolhas.map(k=>{
+  let a=k==='copia'?DILEMAS[state.key][1]:k,e=evid(a);
+  return '<div class="factbox pf-inset"><b>'+esc(fonteSolo(a))+' · '+esc(e.hora)+(k==='copia'?' · segunda via':'')+'</b><p>'+esc(e.fact)+'</p></div>';
+ }).join('');
+}
+function resumoMercado(){
+ const d=DILEMAS[state.key];
+ return '<div class="relation pf-inset"><b>'+esc(d[0])+'</b><p>Primeira leitura · '+esc(d[state.hipoteseInicial]||'Sem aposta')+'</p><p>Conclusão · '+esc(d[state.leituraFinal]||'Sem resposta')+'</p><p>Confronte '+esc(fonteSolo(d[1]))+' e '+esc(fonteSolo(d[2]))+'. '+esc(d[5])+'</p><b>Mercado · '+pontosMercado()+'/20</b></div>';
+}
+function mercado(){
+ const [duvida,a]=DILEMAS[state.key];
+ const r=state.relogios.mercado||(state.relogios.mercado={inicio:Date.now(),fim:null,esgotado:false});
+ let h='<span class="k">MERCADO DE PISTAS · '+(3-state.mercadoEscolhas.length)+' consultas restantes</span><h2>'+esc(duvida)+'</h2>'+relogioSolo('mercado');
+ if(r.fim)return h+'<p class="lead">'+(r.esgotado?'O prazo terminou.':'Leitura registrada.')+' Confira os registros da casa antes de responder. Sua primeira hipótese será comparada à conclusão no diário.</p>'+notasMercado()+'<button class="btn" onclick="abrirMapa()">Abrir a planta da casa</button>';
+ if(state.hipoteseInicial==null)return h+'<p class="lead">Qual é a sua primeira hipótese? Você poderá revê-la sem perder pontos.</p>'+leituraSolo();
+ h+='<p class="muted">Abra até três documentos. Duas fontes úteis e independentes sustentam uma conclusão. A segunda via repete a origem.</p>';
+ if(state.mercadoEscolhas.length<3) h+='<div class="mercado-grid">'+ofertasSolo().filter(k=>!state.mercadoEscolhas.includes(k)).map(k=>{
+  const id=k==='copia'?a:k;
+  return '<button class="mkt-card" onclick="acaoMercado(\''+k+'\')"><b>'+esc(fonteSolo(id))+'</b><span>'+esc(evid(id).hora)+(k==='copia'?' · cópia':'')+'</span></button>';
+ }).join('')+'</div>';
+ h+=notasMercado();
+ if(state.mercadoEscolhas.length) h+='<h3>Registrar a conclusão e fechar o Mercado</h3>'+leituraSolo();
+ return h;
+}
 function abrirMapa(){state.phase='map';render();window.scrollTo({top:0});}
-function map(){let p=state.caso.partidas[state.key];return '<span class="k">MAPA DA CASA</span><h2>Onde os fatos se encontram?</h2><p class="lead">Use a planta como síntese espacial. Não procure um culpado: procure onde a pergunta começa a fechar.</p><div class="map pf-inset"><img src="../a-mesa/img/casa-da-costa-planta-1867.svg" alt="Planta esquemática da Casa da Costa, construção de 1867"><div class="mapnote"><b>'+esc(p.titulo)+'</b><br>'+esc(p.pergunta)+'</div></div><button class="btn" onclick="state.phase=\'decision\';render()">Responder à pergunta</button>';}
+function fontesSolo(){
+ const disponiveis=CriteriosCasa.registros(state.key,state.caso);
+ return [...new Set(state.fontesDecisao||[])].filter(id=>disponiveis.includes(id));
+}
+function provaSolo(){return CriteriosCasa.confronto(state.key,state.caso,fontesSolo());}
+function provaSelecionada(){
+ const citadas=fontesSolo();
+ return '<p class="muted" role="status" id="provas-selecionadas">'+(citadas.length?'Fontes citadas · '+esc(citadas.map(fonteSolo).join(' + ')):'Você ainda não citou fontes.')+'</p>';
+}
+function citarSolo(el){
+ const id=el.dataset.citar,citadas=fontesSolo().filter(x=>x!==id);
+ if(el.checked)citadas.push(id);
+ state.fontesDecisao=citadas.slice(-2);
+ for(const caixa of app.querySelectorAll('[data-citar]'))caixa.checked=state.fontesDecisao.includes(caixa.dataset.citar);
+ document.getElementById('provas-selecionadas').outerHTML=provaSelecionada();
+ window.gravarSolo?.(false);
+}
+function arquivoSolo(){
+ const citadas=fontesSolo();
+ const fichas=ordemSolo('arquivo',CriteriosCasa.registros(state.key,state.caso)).map(id=>{
+  const f=evid(id);
+  return '<details class="relation pf-inset"><summary style="cursor:pointer;padding:10px 0"><b>'+esc(fonteSolo(id))+'</b> · '+esc(f.hora)+'</summary>'+
+   '<p>'+esc(f.fact)+'</p><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" data-citar="'+id+'" onchange="citarSolo(this)" style="width:22px;height:22px" '+(citadas.includes(id)?'checked':'')+'>Citar na decisão</label></details>';
+ }).join('');
+ return '<h3>Arquivo de fechamento</h3><p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p><p class="muted">Abra as fichas e cite duas fontes. A terceira seleção substitui a primeira. O arquivo só vale para a decisão final.</p>'+fichas+provaSelecionada();
+}
+function map(){
+ const p=state.caso.partidas[state.key];
+ return (state.relogios.decision?relogioSolo('decision'):'')+
+  '<span class="k">MAPA DA CASA</span><h2>Onde os fatos se encontram?</h2>'+
+  '<div class="map pf-inset"><img src="../a-mesa/img/casa-da-costa-planta-1867.svg" alt="Planta esquemática da Casa da Costa, construção de 1867"><div class="mapnote"><b>'+esc(p.titulo)+'</b><br>'+esc(p.pergunta)+'</div></div>'+
+  (state.mercadoEscolhas.length?'<details class="relation pf-inset"><summary>Retomar as notas do Mercado</summary>'+notasMercado()+'</details>':'')+
+  arquivoSolo()+'<button class="btn" onclick="irParaDecisao()">Responder à pergunta</button>';
+}
+function irParaDecisao(){state.phase='decision';render();window.scrollTo({top:0});}
 /* 11/10/2026: as opções da decisão saíam com a certa quase sempre primeiro; agora a ordem é embaralhada por partida */
 function ordemSolo(id,ops){state.ordemSemente=state.ordemSemente||String(Date.now());let t=state.ordemSemente+'|'+state.key+'|'+id,h=2166136261;for(let i=0;i<t.length;i++)h=Math.imul(h^t.charCodeAt(i),16777619)>>>0;let a=(ops||[]).slice();for(let k=a.length-1;k>0;k--){h=Math.imul(h^(h>>>15),2246822519)>>>0;h=(h+0x6D2B79F5)>>>0;let j=h%(k+1),x=a[k];a[k]=a[j];a[j]=x}return a}
-function decision(){if(!state.relogios.decision)state.relogios.decision={inicio:Date.now(),fim:null,esgotado:false};let p=state.caso.partidas[state.key];state.rascunho=state.rascunho||{};let fields=p.campos.map(f=>'<div class="field pf-inset"><label>'+esc(f.rotulo)+'</label><select id="f-'+esc(f.id)+'" onchange="state.rascunho[\''+esc(f.id)+'\']=this.value"><option value="">Escolha…</option>'+ordemSolo(f.id,f.opcoes).map(o=>'<option'+(state.rascunho[f.id]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('');return '<span class="k">INFERÊNCIA → DECISÃO</span><h2>'+esc(p.pergunta)+'</h2><p class="lead">Preencha os campos derivados desta pergunta. Depois do envio, a resposta será comparada com o que aconteceu nesta partida.</p>'+relogioSolo('decision')+'<div class="fields">'+fields+'</div><button class="btn red" onclick="finish()">Fechar minha conclusão</button><button class="btn ghost" onclick="state.phase=\'map\';render()">Rever a planta</button>';}
+window.ordemOpcoesCasa=ordemSolo;
+function decision(){if(!state.relogios.decision)state.relogios.decision={inicio:Date.now(),fim:null,esgotado:false};let p=state.caso.partidas[state.key];state.rascunho=state.rascunho||{};let fields=p.campos.map(f=>'<div class="field pf-inset"><label for="f-'+esc(f.id)+'">'+esc(f.rotulo)+'</label><select id="f-'+esc(f.id)+'" onchange="state.rascunho[\''+esc(f.id)+'\']=this.value"><option value="">Escolha…</option>'+ordemSolo(f.id,f.opcoes).map(o=>'<option'+(state.rascunho[f.id]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>').join('');return '<span class="k">INFERÊNCIA → DECISÃO</span><h2>'+esc(p.pergunta)+'</h2><p class="lead">As respostas valem até 14 pontos. Acertar a principal e citar duas fontes que a sustentem vale mais 6.</p>'+provaSelecionada()+relogioSolo('decision')+'<div class="fields">'+fields+'</div><button class="btn red" onclick="finish()">Fechar minha conclusão</button><button class="btn ghost" onclick="state.phase=\'map\';render()">Rever a planta</button>';}
 function finish(forcado){
+  const prazo=state.relogios.decision;
+  if(prazo && segundosDe(prazo)>=RITMO.decisao.total){prazo.esgotado=true;forcado=true;}
   forcado=forcado===true;
   if(!forcado)try{
     if(window.MosaicoPapelCamada&&window.MosaicoHipotesesCamada){
       const e=window.MosaicoPapelCamada.carregar('casa-da-costa');
-      const sc=window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:'local'});
+      const sc=window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:fichaSolo()});
       /* Sync selects into scaffold selecionados before gate */
       const painel=document.querySelector('[data-hpc-painel]');
       if(painel&&window.MosaicoHipotesesCamada.lerEstadoDoPainel){
         const live=window.MosaicoHipotesesCamada.lerEstadoDoPainel(document);
-        window.MosaicoHipotesesCamada.salvarScaffold('casa-da-costa',live,{partidaId:state.key,playerId:'local'});
+        window.MosaicoHipotesesCamada.salvarScaffold('casa-da-costa',live,{partidaId:state.key,playerId:fichaSolo()});
       }
       const gate=window.MosaicoHipotesesCamada.canConfirmGuiada(
-        window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:'local'}),
+        window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:fichaSolo()}),
         {papel:e.papel,camada:e.camada}
       );
       if(!gate.ok){alert(gate.reason);return;}
     }
   }catch(err){}
-  let p=state.caso.partidas[state.key],all=true,correct=0;state.answers={};p.campos.forEach(f=>{let el=document.getElementById('f-'+f.id),v=el?el.value:'';if(!v)all=false;state.answers[f.id]=v;if(v===f.resposta)correct++});if(!all&&!forcado){alert('Preencha todos os campos antes de fechar a conclusão.');return;}state.correct=forcado?0:correct;if(state.relogios.decision)state.relogios.decision.fim=Date.now();prepararPontuacao();state.resultadoVista='apuracao';state.apuracaoEtapa=0;state.phase='result';render();
+  let p=state.caso.partidas[state.key],all=true,correct=0;state.answers={};p.campos.forEach(f=>{let el=document.getElementById('f-'+f.id),v=el?el.value:(state.rascunho?.[f.id]||'');if(!v)all=false;state.answers[f.id]=v;if(CriteriosCasa.corresponde(v,f.resposta))correct++});if(!all&&!forcado){alert('Preencha todos os campos antes de fechar a conclusão.');return;}state.correct=forcado?0:correct;if(state.relogios.decision)state.relogios.decision.fim=Date.now();prepararPontuacao();state.resultadoVista='apuracao';state.apuracaoEtapa=0;state.phase='result';CriteriosCasa.fecho();render();
 }
 /* O placar do Solo, na ordem da partida. Cada tarefa pontua se terminar no
    tempo; esgotado o tempo, aquela tarefa vale zero (Mario, 18/09/2026). */
@@ -358,8 +492,10 @@ const CATEGORIAS_SOLO=[['janela','A Janela do Norte'],['sala','A Sala às Escura
 function pontosJanela(ms){const s=ms/1000;return !(s>0)||s>=50?0:s<=25?5:s<=35?4:s<=45?3:2;}
 function prepararPontuacao(){
  let p=state.caso.partidas[state.key],P=state.pontosSolo||{};
- const merc=state.relogios.mercado,economia=merc&&merc.esgotado?Math.min(20,(state.mercadoEscolhas||[]).length*6):Math.min(20,(state.mercadoEscolhas||[]).length*7);
- const dec=state.relogios.decision,qualidade=dec&&dec.esgotado?0:Math.round(20*(state.correct||0)/Math.max(1,p.campos.length));
+ const economia=pontosMercado();
+ const principal=p.campos.find(c=>c.id===p.principal);
+ const sustenta=provaSolo()&&CriteriosCasa.corresponde(state.answers[p.principal],principal?.resposta);
+ const dec=state.relogios.decision,qualidade=dec&&dec.esgotado?0:Math.round(14*(state.correct||0)/Math.max(1,p.campos.length))+(sustenta?6:0);
  state.pontuacao={janela:P.janela||0,sala:P.sala||0,vela:P.vela||0,chaves:P.chaves||0,papeis:P.papeis||0,mosaico:P.mosaico||0,economia:economia,qualidade:qualidade};
 }
 function totalSolo(){return CATEGORIAS_SOLO.reduce((s,c)=>s+Number((state.pontuacao||{})[c[0]]||0),0);}
@@ -372,14 +508,22 @@ function podio(){let p=state.caso.partidas[state.key],rows=p.campos.map(f=>'<div
   let processo='';
   try{
     if(window.MosaicoHipotesesCamada){
-      const sc=window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:'local'});
+      const sc=window.MosaicoHipotesesCamada.carregarScaffold('casa-da-costa',{partidaId:state.key,playerId:fichaSolo()});
       processo=window.MosaicoHipotesesCamada.htmlRelatorioProcesso(sc,{caso:'casa-da-costa'})||'';
     }
   }catch(err){}
-  return '<span class="k">PÓDIO · RESULTADO FINAL</span><div class="podio-solo"><div class="podio-degrau"><span>1º</span><i class="podio-av" aria-hidden="true">'+esc(avatarSolo())+'</i><b>Investigador solo</b><strong>'+totalSolo()+' pts</strong></div></div><h2>'+esc(p.titulo)+'</h2><div class="result pf-inset"><div class="score">'+totalSolo()+'</div><p class="muted">Pontuação total da experiência completa</p><p class="lead">'+esc(p.revelacao)+'</p></div>'+processo+rows+'<div class="factbox pf-inset"><b>Realidade canônica</b><span>'+esc(state.caso.realidadeCanonica.sintese)+'</span></div><button class="btn" onclick="nextRun()">Nova partida</button>';
+  return '<span class="k">DIÁRIO DA INVESTIGAÇÃO</span><h2>'+esc(p.titulo)+'</h2><div class="result pf-inset"><div class="score">'+totalSolo()+'</div><p class="muted">Pontuação total</p><p class="lead">'+esc(p.revelacao)+'</p></div>'+CriteriosCasa.fecho()+resumoMercado()+
+    '<div class="relation pf-inset"><b>'+(provaSolo()?'Duas fontes pertinentes':'Faltou um par de fontes pertinentes')+'</b>'+provaSelecionada()+'<p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p></div>'+processo+rows+'<div class="factbox pf-inset"><b>O que aconteceu</b><span>'+esc(state.caso.realidadeCanonica.sintese)+'</span></div><button class="btn" onclick="nextRun(false)">Reabrir este caso com outra pergunta</button><button class="btn ghost" onclick="nextRun(true)">Investigar outro caso</button>';
 }
 function result(){if(!state.pontuacao)prepararPontuacao();return state.resultadoVista==='podio'?podio():apuracao();}
-function nextRun(){if(state.apuracaoTimer){clearTimeout(state.apuracaoTimer);state.apuracaoTimer=null;}state.pontosSolo={};state.rascunho={};state.relogios={};state.mercadoEtapa=0;state.mercadoEscolhas=[];state.mosaico=[];state.key=proxima();state.phase='home';state.answers={};state.papeisPronto=false;state.marco=null;state.percursoPronto=false;state.percursoResultado=null;state.percursoEtapa='janela';state.atividades=[];state.atividadeI=0;state.sensorPronto=false;state.sensorTempos=[];state.pontuacao=null;state.resultadoVista='apuracao';state.apuracaoEtapa=0;render();}
+async function nextRun(outro){
+ if(aguardandoSolo)return;
+ aguardandoSolo=true;
+ try {
+  if(outro)assumirCaso(await window.CasaVariacoesSolo.preparar(casoBase,null));
+  state.key=proxima();aguardandoSolo=false;start();
+ }catch(e){aguardandoSolo=false;alert('Não foi possível abrir o outro caso. A investigação anterior foi mantida.');}
+}
 /* O relógio das etapas. Nas etapas com iframe ele NÃO redesenha a página
    (recriar o HTML recarregaria a atividade): só mostra a saída de socorro se
    a etapa passar muito do tempo dela sem responder. */
@@ -401,7 +545,7 @@ setInterval(function(){
  }
  etapaVista=null;
  ['mosaico','mercado','decision'].forEach(function(q){
-  const r=state.relogios[q];if(!r||r.fim||r.esgotado||state.phase!==q)return;
+  const r=state.relogios[q];if(!r||r.fim||r.esgotado||(state.phase!==q && !(q==='decision' && state.phase==='map')))return;
   const total=RITMO[q==='decision'?'decisao':q].total,decorrido=segundosDe(r);
   const el=document.querySelector('[data-relogio="'+q+'"] b');if(el)el.textContent=RITMO.relogio(total-decorrido)+' restantes';
   if(decorrido>=total){r.esgotado=true;r.fim=Date.now();

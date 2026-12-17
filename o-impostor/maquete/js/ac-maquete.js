@@ -37,6 +37,7 @@
   var MEU_SRC = (document.currentScript && document.currentScript.src) || location.href;
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
+  if (!['localhost','127.0.0.1','[::1]'].includes(location.hostname)) params.delete('teste');
   var papel = params.get('papel') || 'luz';
   var solo = params.get('demo') === 'solo' && !params.has('sala');
   /* O IMPOSTOR: sem porão revelado no fim, sem parceiro, sem pontos na tela. */

@@ -48,6 +48,10 @@
     .partidas-casa{display:grid;gap:10px;margin:16px 0 22px}
     .partida-casa{width:100%;text-align:left;padding:15px 16px;border:1px solid rgba(143,163,184,.28);border-radius:10px;
       background:linear-gradient(165deg,rgba(17,27,39,.96),rgba(7,11,17,.98));color:var(--texto)}
+    .fontes-casa summary{cursor:pointer;padding:13px 0;color:var(--ambar);font-weight:700}
+    .fontes-casa label{display:flex;align-items:flex-start;gap:10px;padding:12px 4px;line-height:1.45;font-size:16px;border-bottom:1px solid #ffffff29}
+    .fontes-casa input[type=checkbox]{width:21px;height:21px;flex:none;margin:2px 0;accent-color:var(--ambar)}
+    .fontes-casa b{display:block;color:var(--ambar);font-size:14px}
     .partida-casa.on{border-color:rgba(232,164,76,.78);background:linear-gradient(165deg,rgba(69,47,21,.96),rgba(18,14,11,.98))}
     .partida-casa b{display:block;color:#fff;font:700 19px/1.15 var(--serif)}
     .partida-casa small{display:block;color:var(--ambar);font:800 10px/1.2 var(--sans);letter-spacing:.15em;text-transform:uppercase;margin:5px 0}
@@ -97,6 +101,29 @@
     }
   };
 
+  function citaveis(j){
+    if(!j)return [];
+    const distintas=new Map();
+    // A consulta coletiva só abre na decisão. O id de uma compra pessoal
+    // prevalece sobre a cópia de consulta, sem crédito em dobro.
+    for (const frag of CriteriosCasa.registros(partidaId(),CASO)){
+      const f=CASO.fragmentos[frag];
+      distintas.set(frag,{frag,id:'arquivo-'+frag,hora:f.h||'—',txt:f.d,coletiva:true});
+    }
+    for(const p of [...(j.recibosCasa||[]),...(j.pistas||[])]) {
+      if(!p.id||!p.frag||!CASO.fragmentos[p.frag])continue;
+      const atual=distintas.get(p.frag);
+      if(!atual||!atual.adquirida||p.adquirida)distintas.set(p.frag,{...p,txt:atual?.coletiva?atual.txt:p.txt});
+    }
+    return [...distintas.values()];
+  }
+  function sustenta(d){
+    const j=STATE.jogadores.find(j=>j.id===d.id);
+    const fontes=citaveis(j).filter(x=>Array.isArray(d.pistasUsadas) && d.pistasUsadas.includes(x.id));
+    const valida=lista=>CriteriosCasa.confronto(partidaId(),CASO,lista.map(p=>p.frag));
+    const sustentada=valida(fontes);
+    return {sustentada,comprada:sustentada&&fontes.some(a=>a.adquirida&&fontes.some(b=>b!==a&&valida([a,b])))};
+  }
   function perguntaHtml(){var p=partida();return p?'<div class="pergunta-mae"><b>'+escLocal(p.natureza)+' · pergunta da partida</b><p>'+escLocal(p.pergunta)+'</p></div>':'';}
 
   var painelCasoBase=global.painelCasoMovel;
@@ -114,7 +141,7 @@
       fase==="resultado"?"Os pontos que pareciam isolados agora pertencem à mesma presença.":
       sinais<3?"A casa ainda explica quase tudo. Continue observando.":
       "Há sinais em posições que a contagem declarada ainda não explica.";
-    return '<div class="painel-mapa"><img src="'+escLocal((CASO.arte&&CASO.arte.planta)||'img/casa-da-costa-planta-1867.webp')+'" alt="Planta histórica da Casa da Costa, construída em 1867"><div class="mapa-faixa"><div class="mapa-dado"><b>6</b><span>entradas pelo portão</span></div><div class="mapa-dado"><b>'+sinais+'</b><span>sinais posicionados</span></div><div class="mapa-dado"><b>'+((fase==="deducao"||fase==="resultado")?'?':'—')+'</b><span>presenças reais</span></div></div><div class="mapa-alerta">'+escLocal(texto)+'</div></div>';
+    return '<div class="card"><b>Lista do portão</b><p>Seis convocados.</p><b>Equipe da casa</b><p>Confira quem já estava no turno antes das chegadas.</p><b>Presença fora das listas</b><p>Que registro situa alguém a mais no mesmo intervalo?</p></div><div class="painel-mapa"><img src="'+escLocal((CASO.arte&&CASO.arte.planta)||'img/casa-da-costa-planta-1867.webp')+'" alt="Planta histórica da Casa da Costa, construída em 1867"><div class="mapa-faixa"><div class="mapa-dado"><b>6</b><span>entradas pelo portão</span></div><div class="mapa-dado"><b>'+sinais+'</b><span>sinais posicionados</span></div><div class="mapa-dado"><b>'+((fase==="deducao"||fase==="resultado")?'?':'—')+'</b><span>presenças reais</span></div></div><div class="mapa-alerta">'+escLocal(texto)+'</div></div>';
   }
 
   var telaPainelBase=global.telaPainel;
@@ -149,16 +176,17 @@
   global.telaDeducao=function(){
     var eu=meuJogador(); if(!eu)return '';
     if((STATE.v5.deducoes||[]).some(function(d){return d.id===eu.id;}))return '<span class="eyebrow">Decisão final</span><h2>Resposta registrada.</h2><p class="lead">Sua decisão e o horário de envio foram registrados. Aguarde a revelação.</p>';
-    var p=partida(), adquiridas=minhasPistas().filter(function(x){return x.adquirida;});
+    var p=partida(), adquiridas=ordemOpcoesCasa('registros',citaveis(eu));
     function campo(c){return '<label>'+escLocal(c.rotulo)+'<select class="selecao-toque" id="ded-'+escLocal(c.id)+'"><option value="">Toque para escolher…</option>'+ordemOpcoesCasa(c.id,c.opcoes).map(function(o){return opcao(o,o);}).join('')+'</select></label>';}
-    var checks=adquiridas.map(function(x){return '<label><input type="checkbox" name="pista-usada" value="'+escLocal(x.id)+'"> '+escLocal(x.hora+' — '+x.txt)+'</label>';}).join('')||'<p class="muted">Você não adquiriu pistas no mercado.</p>';
-    return '<span class="eyebrow">Decisão final · '+escLocal(p.natureza)+'</span><h2>O que os fatos permitem concluir?</h2>'+perguntaHtml()+'<div class="card deducao-card">'+p.campos.map(campo).join('')+'<p><b>Pistas adquiridas usadas na decisão</b></p>'+checks+'</div><p class="muted" style="text-align:center">Depois de enviar, você não poderá alterar a resposta.</p><button class="btn btn-ambar" onclick="enviarDeducao()">Enviar decisão final</button>';
+    const checks=adquiridas.map(x=>'<label><input type="checkbox" name="pista-usada" value="'+escLocal(x.id)+'"><span><b>'+escLocal(CriteriosCasa.origem(x.frag,CASO)+' · '+(x.hora||'—')+' · '+(x.coletiva?'Mesa':'Arquivo pessoal'))+'</b>'+escLocal(x.txt)+'</span></label>').join('');
+    return CriteriosCasa.botao()+'<span class="eyebrow">Decisão final · '+escLocal(p.natureza)+'</span><h2>O que os fatos permitem concluir?</h2>'+perguntaHtml()+'<div class="card deducao-card">'+p.campos.map(campo).join('')+'<p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+' Cite duas ou três observações. Uma resposta sem apoio fica registrada como hipótese.</p><details class="fontes-casa"'+(document.querySelector('.fontes-casa[open]')?' open':'')+'><summary>Citar registros · '+adquiridas.length+' disponíveis</summary>'+checks+'</details></div><p class="muted" style="text-align:center">Depois de enviar, você não poderá alterar a resposta.</p><button class="btn btn-ambar" onclick="enviarDeducao()">Enviar decisão final</button>';
   };
 
   global.enviarDeducao=async function(){
     var p=partida(),dados={id:STATE.eu.id,partidaId:partidaId()};
     for(var i=0;i<p.campos.length;i++){var c=p.campos[i],el=document.getElementById('ded-'+c.id);if(!el||!el.value){avisa('Preencha todos os campos da pergunta.');return;}dados[c.id]=el.value;}
     dados.pistasUsadas=Array.from(document.querySelectorAll('input[name="pista-usada"]:checked')).map(function(x){return x.value;});
+    if(dados.pistasUsadas.length>3){avisa('Escolha no máximo três registros.');return;}
     var FB=await esperarFB();await FB.gravarServidor(STATE.eu.codigo,'deducoes',STATE.eu.id,dados,'submetidoEm');
   };
 
@@ -168,10 +196,10 @@
   global.finalizarPartida=async function(){
     var p=partida(),respostas=respostasPartida(p);
     var deducoes=STATE.v5.deducoes.map(function(d){
-      var principal=d[p.principal]===respostas[p.principal], secundarios=p.campos.filter(function(c){return c.id!==p.principal;});
-      var acertos=secundarios.reduce(function(n,c){return n+(d[c.id]===c.resposta?1:0);},0);
+      var principal=CriteriosCasa.corresponde(d[p.principal],respostas[p.principal]), secundarios=p.campos.filter(function(c){return c.id!==p.principal;});
+      var acertos=secundarios.reduce(function(n,c){return n+(CriteriosCasa.corresponde(d[c.id],c.resposta)?1:0);},0);
       var submetidoMs=d.submetidoEm&&d.submetidoEm.toMillis?d.submetidoEm.toMillis():(d.submetidoMs||0);
-      return Object.assign({},d,{submetidoMs:submetidoMs,respostaPrincipalCorreta:principal,suspeitoCorreto:principal,camposCorretos:acertos,totalSecundarios:secundarios.length,usouPistaAdquirida:(d.pistasUsadas||[]).length>0});
+      var prova=sustenta(d);return Object.assign({},d,{sustentada:prova.sustentada,submetidoMs:submetidoMs,respostaPrincipalCorreta:principal,suspeitoCorreto:principal,camposCorretos:acertos,totalSecundarios:secundarios.length,usouPistaAdquirida:prova.comprada});
     });
     var perf=MosaicoV5.dividirVoto(STATE.votos,STATE.jogadores.map(function(j){return j.id;}),5),coopInd={};
     STATE.jogadores.forEach(function(j){coopInd[j.id]=0;});
@@ -206,16 +234,29 @@
     var agora=Date.now();await FB.atualizarMesa(codigoSala,{fase:'resultado',revelacaoEtapa:0,reveladaEmMs:agora,solucao:respostas,partidaId:partidaId(),encerramentoIniciadoMs:0,encerramentoConcluido:true,encerramentoConcluidoMs:0});
   };
 
+  global.proximaCasa=function(mesma){
+    try{
+      if(mesma)sessionStorage.setItem('casa:proxima',CASO.variacao.id);
+      else sessionStorage.removeItem('casa:proxima');
+      avisa(mesma?'Caso reservado para a próxima sala nesta aba.':'Outra ocorrência na próxima sala desta aba.');
+    }catch(e){avisa('Armazenamento indisponível.');}
+  };
+  function escolhaRetorno(){
+    return CASO.variacao&&global.souMestreDaMesa?.() ?
+      '<h3>Quando abrir outra sala nesta aba</h3><button class="btn btn-ambar" onclick="proximaCasa(true)">Reabrir este caso</button><button class="btn btn-frio" onclick="proximaCasa(false)">Investigar outro caso</button>':'';
+  }
   var telaResultadoBase=global.telaResultado;
   global.telaResultado=function(){
     var etapa=etapaRevelacao(),p=partida(),rev=CASO.revelacaoFinal||{};
     if(encerramentoPendente())return '<span class="eyebrow">Encerramento da noite</span><h2>A CASA ESTÁ OUVINDO...</h2><p class="lead">As decisões foram registradas. Escute a história antes de a verdade ser revelada.</p><div class="card" style="text-align:center"><span class="cronometro-dourado">A revelação começará ao final da narração.</span></div>';
     if(etapa===0){
       var campos=p.campos.map(function(c){return '<div class="card"><b>'+escLocal(c.rotulo)+'</b>'+escLocal(c.resposta)+'</div>';}).join('');
-      var contagem=partidaId()==='sete'?'<div class="contagem-revelacao"><div class="numero"><strong>6</strong><span>declaradas</span></div><div class="seta">→</div><div class="numero real"><strong>7</strong><span>reais</span></div></div>':'';
-      return '<span class="eyebrow">A verdade · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2><div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
+      var deducao=(STATE.v5?.deducoes||[]).find(x=>x.id===STATE.eu?.id);
+      var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Faltou ligar duas fontes à pergunta')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
+      var contagem=partidaId()==='sete'?'<div class="card"><b>6 convocados pelo portão</b><p>Equipe da casa já presente antes das chegadas.</p><b>1 presença fora dessas listas</b><p>As xícaras sugerem uso adicional. A reconstituição dos postos permite verificar o excedente.</p></div>':'';
+      return CriteriosCasa.fecho()+'<span class="eyebrow">Desfecho · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2><div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+fundamento+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
     }
-    return telaResultadoBase();
+    return telaResultadoBase()+CriteriosCasa.fecho()+escolhaRetorno();
   };
 
   /* A pergunta fica visível também no telão e no Caso durante toda a partida.
@@ -228,7 +269,8 @@
     if(STATE.tela==='inclinacao'||STATE.tela==='constelacao')return h;
     var p=partida();
     if(!p||!p.pergunta)return h;
-    return h+'<div class="partida-pergunta">'+escLocal(p.pergunta)+'</div>';
+    const interna=STATE.tela==='mercado'||STATE.tela==='deducao';
+    return h+'<div class="partida-pergunta">'+escLocal(p.pergunta)+'</div>'+(interna?'':CriteriosCasa.botao());
   };
 
   /* O carregador antigo já pode ter renderizado a capa antes desta camada. */

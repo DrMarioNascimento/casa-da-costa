@@ -783,7 +783,8 @@ button:active,.caixa:active,.redondo:active,.chip:active{
 /* o ícone das peças da RA fica no canto de cima: o título longo (três linhas) subia por baixo dele */
 .peca{padding-top:48px}
 </style>
-<script src="../assistencia-telas.js?v=assistencia-20261103"></script><meta name="author" content="Prof. Mário César Nascimento, PhD e Osana Melo Nascimento"><meta name="application-name" content="Studio Dragon Games · Universo MOSAICO"></head>
+<script src="../assistencia-telas.js?v=assistencia-20261103"></script><meta name="author" content="Prof. Mário César Nascimento, PhD e Osana Melo Nascimento"><meta name="application-name" content="Studio Dragon Games · Universo MOSAICO"><script src="../investigar.js?v=20261217"></script>
+</head>
 <body>
 <div class="scene" aria-hidden="true"></div>
 <div class="rain" aria-hidden="true"></div>
@@ -881,15 +882,15 @@ button:active,.caixa:active,.redondo:active,.chip:active{
     <li><strong>Entre na casa</strong><p>A aba RA põe a maquete na sua mesa. Procure a chave e abra a casa. A maquete fica disponível o jogo todo para você explorar.</p></li>
     <li><strong>Comunique-se</strong><p>No Grupo estão todos da casa, cada um só pelo final do número. Em Privadas estão todos do grupo: escreva só para quem você quiser questionar. Toque num número para salvá-lo com um nome: o nome é o seu palpite e só você vê. Os números e as cores mudam a cada partida.</p></li>
     <li><strong>Investigue</strong><p>As peças da casa se abrem conforme os capítulos. O que você achar vai para o inventário, no clipe da conversa. Anexar um item para alguém gasta 1 envio.</p></li>
-    <li><strong>Envie com cuidado</strong><p>Cada capítulo dá <b>3 envios</b> (✉ no alto). Cada mensagem ou anexo que você manda gasta 1. Mande pelo menos 1 por capítulo. Há envios extras escondidos em objetos da casa: cada um achado vale +1.</p></li>
-    <li><strong>Desconfie</strong><p>Na aba Nota, marque de 1 (pouca) a 3 (muita) a sua suspeita sobre cada número e anote o porquê. Só você vê. No fim do capítulo, o caderno vira a aposta.</p></li>
+    <li><strong>Envie com cuidado</strong><p>Cada capítulo dá <b>3 envios</b> (✉ no alto). Cada mensagem ou anexo que você manda gasta 1. Compartilhar é opcional. Há envios extras escondidos em objetos da casa: cada um achado vale +1.</p></li>
+    <li><strong>Desconfie</strong><p>Na aba Nota, marque de 1 (pouca) a 3 (muita) a sua suspeita sobre cada número e anote o porquê. O Caderno de provas abre uma investigação por caminhos diferentes. Suas notas são privadas. No fim do capítulo, a aposta é opcional.</p></li>
     <li><strong>Sua ficha</strong><p>O ícone no alto, à direita, é o seu personagem: o que só você sabe, o seu segredo e o que você não pode fazer sem se expor.</p></li>
   </ol>
   <section class="how-box"><h2>Primeiro, o prólogo.</h2><p>O prólogo é a apresentação do cenário, da história e da tela do jogo. Nele não há tempo, mandar mensagem é livre e nada conta pontos. Os envios extras que você achar na casa vão com você para o Capítulo 1.</p></section>
   <section class="how-box"><h2>O tempo é do capítulo.</h2><p>A barra ⏱ no alto é o tempo do capítulo. Quando ela acaba, o capítulo fecha, mesmo que você não tenha terminado.</p></section>
   <section class="how-box"><h2>O fim de cada capítulo.</h2><p>Vem uma pergunta principal e duas secundárias (cada secundária vale metade), sobre o que aconteceu no capítulo. Depois você diz o quanto tem certeza: <b>com certeza</b>, <b>sem certeza</b> ou <b>não sei</b>. Em seguida, se quiser, aposta em quem é o impostor.</p><p>Você só descobre se acertou no fim do jogo.</p><button type="button" class="ver-sim" data-simular>Ver uma simulação</button></section>
   <section class="how-box"><h2>Os pontos ficam escondidos.</h2><p>O ★ no alto não mostra nada durante a partida. Os pontos só aparecem no fim, capítulo por capítulo.</p><p><b>Com certeza:</b> +4 se acertar, −4 se errar. <b>Sem certeza:</b> +2 ou −1. <b>Não sei:</b> 0. No fim, "quem é o impostor?" vale três vezes e "quem ajudou o traidor?" vale duas.</p></section>
-  <section class="how-box destaque"><h2>A pergunta final.</h2><p>Quem é o impostor? Pode ser qualquer personagem da casa, menos o seu, e muda a cada partida. E quem o ajudou, mesmo sem querer? Acertar com certeza vale mais; errar com certeza custa mais; dizer “não sei” nunca tira ponto.</p></section>
+  <section class="how-box destaque"><h2>A pergunta final.</h2><p>Quem é o impostor? Seu personagem nunca é o impostor. Ao reabrir a ocorrência, os fatos permanecem. E quem o ajudou, mesmo sem querer? Na ata, sustente a autoria com dois registros e a ajuda com o gesto que facilitou o ato. Um palpite certo sem prova não rende pontos finais. Dizer “não sei” nunca tira ponto.</p></section>
   <button type="button" id="comoJogarOk">Entendi</button>
 </dialog>
 <dialog id="fecho" aria-labelledby="fechoTitulo"><div id="fechoCorpo"></div></dialog>
@@ -924,6 +925,10 @@ var SIL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4
    celular do proprietário. Mesa base: 7 contatos; com extras, até 13.
    (?contatos=N no endereço simula mesas maiores.) */
 var Q=new URLSearchParams(location.search);
+// Os controles de ensaio só existem no servidor local. A partida em grupo
+// recebe seu elenco abaixo, após o sorteio da sala.
+var ENSAIO_LOCAL=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+if(!ENSAIO_LOCAL)['teste','p','medico','humanos','contatos','voz','tipos','formas'].forEach(function(k){Q.delete(k)});
 /* ── Mesa em grupo (Firebase, 03/10/2026; decisões em casos/Proposta_Sala_Firebase_O_Impostor.md) ──
    ?grupo=1 abre a entrada da mesa (Abrir / Entrar); ?sala=CÓDIGO entra ou volta a uma sala.
    Depois do sorteio, a página reabre com ?sala=CÓDIGO&mp=1 e lê do sessionStorage o que a
@@ -1006,14 +1011,81 @@ var CASA_F=(function(){var c=+Q.get('casa')||(Q.get('contatos')?(+Q.get('contato
 function cabe(k){return nucleoDe(k).length<=CASA_F}
 function lugaresDe(k){return CASA_F-(IMPOSTOR_R2[k]==='acompanhante'?0:1)-(k===5?1:0)}
 function naCasa(k,id){return nucleoDe(k).indexOf(id)>=0||(EXTRAS_IDS.indexOf(id)>=0&&CASA_F>nucleoDe(k).length)}
+/* Uma ocorrência fica estável ao recarregar. O histórico só serve para
+   distribuir ocorrências novas. Não se compartilham notas com a sala. */
+function lerCasa(chave,sessao){
+  try{return JSON.parse((sessao?sessionStorage:localStorage).getItem('oi:casa4:'+chave))}catch(e){return null}
+}
+function gravarCasa(chave,obj,sessao){
+  try{(sessao?sessionStorage:localStorage).setItem('oi:casa4:'+chave,JSON.stringify(obj));return true}catch(e){return false}
+}
+function textoCasa(valor){
+  var d=document.createElement('span');d.textContent=String(valor||'');return d.innerHTML;
+}
+function sortearCaso(bolsa,semente,grupo){
+  var chave=grupo?'historicoSala':'historicoSolo';
+  var cache=lerCasa('semente:'+semente,true);
+  if(cache&&bolsa.indexOf(cache)>=0)return cache;
+  var hist=lerCasa(chave);
+  if(!Array.isArray(hist))hist=[];
+  var livres=bolsa.filter(function(p){return hist.indexOf(p)<0});
+  if(!livres.length){
+    hist=hist.slice(-1);
+    livres=bolsa.filter(function(p){return hist.indexOf(p)<0});
+    if(!livres.length)livres=bolsa;
+  }
+  var escolhido=livres[Math.floor(gerador(semente+'|matriz')()*livres.length)];
+  gravarCasa('semente:'+semente,escolhido,true);
+  gravarCasa(chave,hist.concat(escolhido).slice(-18));
+  return escolhido;
+}
+function voltarCasa(nova){
+  var u=new URL(location.href);
+  if(MP){
+    u.search='?grupo=1';
+    if(!nova)u.searchParams.set('reabrir','1');
+  }else{
+    if(nova){
+      var filtro=$('#tamanhoNovaCasa');
+      if(filtro&&filtro.value)u.searchParams.set('casa',filtro.value);
+      u.searchParams.set('perspectiva','variar');u.searchParams.delete('papel');
+      u.searchParams.delete('p');u.searchParams.delete('partida');u.searchParams.delete('voz');
+      var s='P-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7);
+      try{sessionStorage.setItem('oi:partida',s)}catch(e){u.searchParams.set('partida',s)}
+    }else{
+      // Se a entrada de teste for explícita, não mude a variante pedida.
+      gravarCasa('semente:'+PARTIDA,P_R2,true);
+    }
+    u.searchParams.set('rodada',Date.now().toString(36));
+  }
+  location.assign(u.href);
+}
+function reabrirOpcoes(){
+  var mestre=!MP||MPCFG.mestre;
+  $('#fechoCorpo').innerHTML='<p class="kicker">A Casa da Costa</p><h1 id="fechoTitulo">O inventário ficou registrado.</h1>'+
+    '<p class="lede">Ao reabrir, a noite, as pessoas e os registros permanecem. O próximo desafio muda a pergunta que você precisa sustentar.</p>'+
+    (MP?'<p class="lede">'+(mestre?'Abra outra sala com o mesmo número de participantes para rever a ocorrência.':'O Mestre abre a nova sala. Entre com o novo código.')+'</p>':'')+
+    '<div class="acoes">'+(mestre?'<button id="reverCasa">Reabrir este caso</button>':'')+
+    '<button class="sec" id="outraCasa">'+(!mestre?'Entrar em outra sala':'Investigar outro caso')+'</button></div>';
+  if(!MP){
+    var box=document.createElement('label');box.className='lede';box.style.display='block';
+    box.innerHTML='Na próxima investigação seu papel será sorteado. Escolha o tamanho do elenco <select id="tamanhoNovaCasa" style="display:block;width:100%;font:inherit;color:#f4f1ea;background:#152a38;padding:12px;border:1px solid #477084;border-radius:10px">'+
+      [8,10,12,15].map(function(n){return '<option '+(n===CASA?'selected':'')+' value="'+n+'">'+n+' personagens</option>'}).join('')+'</select>';
+    $('#fechoCorpo').insertBefore(box,$('#fechoCorpo').querySelector('.acoes'));
+  }
+  if(mestre)$('#reverCasa').onclick=function(){voltarCasa(false)};
+  $('#outraCasa').onclick=function(){voltarCasa(true)};$('#fecho').scrollTop=0;
+}
 var P_PRE=(function(){if(PARTIDAS_R2[+Q.get('p')])return null;
   var q=Q.get('papel')||'investigador',bolsa=[];
   Object.keys(PARTIDAS_R2).map(Number).forEach(function(k){
-    if(!cabe(k)||lugaresDe(k)<HUMANOS||!naCasa(k,q)||papelProibido(k,q))return;
+    if(!cabe(k)||lugaresDe(k)<HUMANOS||!naCasa(k,q)||((Q.has('papel')||Q.get('perspectiva')!=='variar')&&papelProibido(k,q)))return;
     var w=(AJUDANTE_R2[k]===q||FALSO_R2[k].indexOf(q)>=0)?2:1;for(var i=0;i<w;i++)bolsa.push(k)});
   /* rede de segurança: se nada couber, qualquer uma que caiba na faixa */
   if(!bolsa.length)Object.keys(PARTIDAS_R2).map(Number).forEach(function(k){if(cabe(k)&&!papelProibido(k,q))bolsa.push(k)});
-  return bolsa.length?bolsa[Math.floor(gerador(PARTIDA+'|matriz')()*bolsa.length)]:null})();
+  if(!bolsa.length)return null;
+  if(GRUPO||Q.has('partida'))return bolsa[Math.floor(gerador(PARTIDA+'|matriz')()*bolsa.length)];
+  return sortearCaso(bolsa,PARTIDA,false)})();
 var P_ESC=PARTIDAS_R2[+Q.get('p')]?+Q.get('p'):P_PRE;
 var NUCLEO=nucleoDe(P_ESC||1);
 var CASA=Math.max(CASA_F,NUCLEO.length);
@@ -1066,6 +1138,11 @@ var EXTRAS_NA_MESA=EXTRAS.filter(function(e){return NUCLEO.indexOf(e.id)>=0||FUN
 var EU_PAPEL=(function(){var ids=['investigador','herdeira','residente','jornalista','policial','observadora'].concat(EXTRAS_NA_MESA.map(function(e){return e.id})),q=Q.get('papel'),p=+Q.get('p');
   var eu=ids.indexOf(q)>=0?q:'investigador';
   /* com a partida forçada (?p=N), o papel pedido não pode ser o impostor dela */
+  p=P_ESC||p;
+  if(!GRUPO&&!q&&Q.get('perspectiva')==='variar'){
+    var opcoes=ids.filter(function(id){return !papelProibido(p,id)});
+    eu=opcoes[Math.floor(gerador(PARTIDA+'|papelSolo')()*opcoes.length)];
+  }
   if(PARTIDAS_R2[p]&&papelProibido(p,eu))eu=ids.filter(function(id){return !papelProibido(p,id)})[0];
   return eu})();
 /* Funcionário humano (Mario, 30/09): mesma abertura, maquete e telefone; muda o
@@ -1173,20 +1250,20 @@ function idMsg(m){if(!m._id){m._id=++seqMsg;MSGS[m._id]=m}return m._id}
 function limpo(h){var d=document.createElement('div');d.innerHTML=h||'';return (d.textContent||'').trim()}
 function marcasDoCap(c){return marcas.filter(function(x){return x.cap===c})}
 function alternarMarca(id){
-  var m=MSGS[id];if(!m)return;
+  var m=MSGS[id];if(!m){if(id<0){marcas=marcas.filter(function(x){return x.id!==id});salvarLivro();pintarSusp()}return}
   if(m.marca){m.marca=false;marcas=marcas.filter(function(x){return x.id!==id});toast('Fala desmarcada.')}
   else{
     if(marcasDoCap(capitulo).length>=MAX_MARCAS){toast('Você já marcou '+MAX_MARCAS+' falas neste capítulo. Desmarque uma na aba Nota.');return}
-    m.marca=true;marcas.push({id:id,cap:capitulo,quem:m.sis?'Narrador':(m.de===EU?'Você':'···'+m.de),txt:limpo(m.sis||m.txt)});
+    m.marca=true;marcas.push({id:id,cap:capitulo,quem:m.sis?'Cena':((m.escolhida?'Mensagem · ':'Fala · ')+(m.de===EU?'Você':'···'+m.de)),txt:limpo(m.sis||m.txt)});
     if(navigator.vibrate)try{navigator.vibrate(30)}catch(e){}
     if(treinoMarca){treinoMarca=false;document.querySelector('[data-aba="suspeitos"]').classList.add('glow');
       janela('FALA MARCADA','Pronto: a fala ficou com um alfinete 📌 e foi para a aba Nota, em "Falas marcadas". Toque e segure de novo para desmarcar. No prólogo é só treino: a marcação some quando o Capítulo 1 começar. Nos capítulos, você pode marcar até '+MAX_MARCAS+' por capítulo; escolha as que podem pesar no fim.')}
     else toast('Fala marcada 📌 ('+marcasDoCap(capitulo).length+' de '+MAX_MARCAS+')');
   }
-  pintarGrupo();if(abertaPriv)pintarConv();if(aba==='suspeitos')pintarSusp();
+  salvarLivro();pintarGrupo();if(abertaPriv)pintarConv();if(aba==='suspeitos')pintarSusp();
 }
 function listaMarcas(c,comBotao){var l=marcasDoCap(c);if(!l.length)return '';
-  return l.map(function(x){return '<div class="marcada-item"><span>📌 <b>'+x.quem+'</b> '+x.txt+'</span>'+(comBotao?'<button type="button" data-desmarcar="'+x.id+'" aria-label="Desmarcar">✕</button>':'')+'</div>'}).join('')}
+  return l.map(function(x){return '<div class="marcada-item"><span>📌 <b>'+textoCasa(x.quem)+'</b> '+textoCasa(x.txt)+'</span>'+(comBotao?'<button type="button" data-desmarcar="'+x.id+'" aria-label="Desmarcar">✕</button>':'')+'</div>'}).join('')}
 (function(){
   document.head.insertAdjacentHTML('beforeend','<style>'+
     '[data-mid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}'+
@@ -1220,7 +1297,8 @@ function bolha(m){
   var eu=m.de===EU;
   var quem=eu?'':'<button class="quem" data-contato="'+m.de+'" style="color:'+CORES[m.de]+'">'+nomeDe(m.de)+'</button>';
   var anexo=m.anexo?'<div class="anexo"'+(m.img?' data-ver="'+m.img+'" data-nome="'+m.anexo+'" style="cursor:pointer"':'')+'>📎 '+m.anexo+(m.img?' · ver':'')+'</div>':'';
-  var op='';
+  var op='<small style="display:block;margin-bottom:4px;color:inherit;opacity:.82;font-size:11px">'+
+    (m.escolhida?'Mensagem escolhida':m.op?'Operadora':m.anexo?'Documento compartilhado':'Fala da personagem')+'</small>';
   return '<div class="msg'+(eu?' eu':'')+(m.op?' op':'')+'"><div class="bolha'+(m.marca?' marcada':'')+'" data-mid="'+idMsg(m)+'">'+quem+op+(m.txt||'')+anexo+'<span class="hora">'+(m.h||hora())+'</span></div></div>';
 }
 
@@ -1288,7 +1366,7 @@ document.querySelectorAll('.orelha').forEach(function(o){o.onclick=function(){ir
 /* ── Envios: a moeda da conversa ─────────────────────────────────────────
    3 por capítulo; cada mensagem ou anexo gasta 1; mínimo de 1 por capítulo;
    envios extras ficam escondidos em objetos da casa (separados das plantas). */
-var TXT_ENVIOS='Cada capítulo você tem 3 envios (o ✉ no alto). Cada mensagem ou anexo que você manda gasta 1. Mande pelo menos 1 por capítulo. Há envios extras escondidos em objetos da casa: procure, cada um achado vale +1.';
+var TXT_ENVIOS='Cada capítulo você tem 3 envios (o ✉ no alto). Cada mensagem ou anexo que você manda gasta 1. Compartilhar é opcional. Há envios extras escondidos em objetos da casa: procure, cada um achado vale +1.';
 function pintarEnvios(){$('#envios').textContent=envios}
 var capitulo=0;            // 0 = prólogo (apresentação: nada conta)
 var avisouPrologoLivre=false;
@@ -1309,7 +1387,7 @@ function montarRespostas(id,lista,destino){
   el.innerHTML=lista.map(function(t){return '<button class="chip">'+t+'</button>'}).join('');
   el.querySelectorAll('.chip').forEach(function(c){c.onclick=function(){
     if(!gastarEnvio())return;
-    var m={de:EU,txt:c.textContent,h:hora()};
+    var m={de:EU,txt:c.textContent,h:hora(),escolhida:true};
     /* SUBSTITUIDO 03/10: if(destino==='grupo'){grupo.push(m);pintarGrupo()} — o funcionário que escrevia no grupo do serviço
        via a mensagem sumir (ela ia para o grupo da casa, que ele ainda não vê). */
     var noServ=destino==='grupo'&&SOU_FUNC&&(!encontroFeito||verServ);
@@ -1384,6 +1462,7 @@ function pintarSusp(){
      (capitulo&&!capituloFechado[capitulo]?'<button class="voto" id="concluirCap" style="margin:0 0 10px">Concluí este capítulo</button>':'');
   var nCap=marcasDoCap(capitulo).length,todas=[];for(var c=capitulo;c>=0;c--)if(marcasDoCap(c).length)todas.push('<small style="color:var(--muted)">'+(c?'CAPÍTULO '+c:'PRÓLOGO (treino)')+'</small>'+listaMarcas(c,c===capitulo&&!capituloFechado[c]));
   topo='<div class="marcadas"><h3>📌 FALAS MARCADAS · '+nCap+' de '+MAX_MARCAS+(capitulo?' neste capítulo':' (treino)')+'</h3>'+(todas.length?todas.join(''):'<p>Toque e segure uma fala no Grupo ou nas Privadas para marcá-la.</p>')+'</div>'+topo;
+  if(capitulo&&window.MosaicoCaso)topo='<button type="button" class="voto" id="cadernoProvas" style="min-height:44px;margin-bottom:8px">Caderno de provas</button>'+memoriaCasa()+resumoArquivo()+topo;
   if(fimDeCapitulo&&apostaModo==='personagem'){
     var ps=NA_CASA.filter(function(id){return id!==EU_PAPEL&&(encontroFeito||SOU_FUNC||FUNCIONARIOS.indexOf(id)<0)});
     var itens=ps.map(function(id){return {id:id,nome:NOMES[id][1],ico:'<img src="icones/mini/'+icoDe(id)+'.webp" alt="" style="width:34px;height:34px;border-radius:50%">'}});
@@ -1396,23 +1475,25 @@ function pintarSusp(){
     var niveis=['baixa','média','alta'].map(function(n,i){return '<button data-susp="'+f+'" data-v="'+(i+1)+'" class="'+(v===i+1?'on':'')+'" '+(fimDeCapitulo?'disabled':'')+' aria-label="'+n+'">'+(i+1)+'</button>'}).join('');
     return '<div class="suspeito"><div class="l1"><span class="avatar" style="width:34px;height:34px;flex-basis:34px">'+SIL+'</span><b style="color:'+CORES[f]+'">···'+f+'</b>'+(rotulo[f]?'<em>'+rotulo[f]+'?</em>':'')+'<span class="nivel">'+niveis+'</span></div>'+
       (fimDeCapitulo?'<button class="voto'+(votoEm===f?' on':'')+'" data-votar="'+f+'">'+(votoEm===f?'Sua aposta ✓':'Apostar neste número')+'</button>'
-                    :'<textarea data-nota="'+f+'" placeholder="Nota rápida…">'+(notas[f]||'')+'</textarea>')+'</div>';
+                    :'<textarea data-nota="'+f+'" placeholder="Nota rápida…">'+textoCasa(notas[f])+'</textarea>')+'</div>';
   }).join('')+(capituloFechado[capitulo]
     ?'<button class="voto" id="seguirCap" style="margin-top:4px">Seguir para o Capítulo '+(capitulo+1)+'</button>'
     :capitulo?'':'<button class="voto" id="simFim" style="margin-top:4px;border-style:dashed">'+(fimDeCapitulo?'Voltar ao caderno (protótipo)':'Simular fim do capítulo (protótipo)')+'</button>');
   document.querySelectorAll('[data-susp]').forEach(function(b){b.onclick=function(){var f=b.dataset.susp,v=+b.dataset.v;suspeita[f]=suspeita[f]===v?0:v;pintarSusp()}});
-  document.querySelectorAll('[data-nota]').forEach(function(t){t.oninput=function(){notas[t.dataset.nota]=t.value}});
+  document.querySelectorAll('[data-nota]').forEach(function(t){t.oninput=function(){notas[t.dataset.nota]=t.value;salvarLivro()}});
   document.querySelectorAll('[data-votar]').forEach(function(b){b.onclick=function(){votoEm=b.dataset.votar;votoPers=null;if(apostaConf==='naosei')apostaConf=null;pintarSusp()}});
   document.querySelectorAll('[data-votar-pers]').forEach(function(b){b.onclick=function(){votoPers=b.dataset.votarPers;votoEm=null;if(apostaConf==='naosei')apostaConf=null;pintarSusp()}});
   document.querySelectorAll('[data-aposta-modo]').forEach(function(b){b.onclick=function(){apostaModo=b.dataset.apostaModo;pintarSusp()}});
   document.querySelectorAll('[data-aposta-conf]').forEach(function(b){b.onclick=function(){apostaConf=b.dataset.apostaConf;if(apostaConf==='naosei'){votoEm=null;votoPers=null}pintarSusp()}});
+  if($('#cadernoProvas'))$('#cadernoProvas').onclick=abrirCadernoCasa;
   if($('#concluirCap'))$('#concluirCap').onclick=function(){
-    folha('<h2>Concluir o capítulo?</h2><p class="sub">Você vai para a pergunta do capítulo agora, sem esperar o tempo acabar. Não dá para voltar.'+(enviosNoCap?'':' Atenção: você ainda não mandou nenhuma mensagem neste capítulo.')+'</p>'+
+    folha('<h2>Concluir o capítulo?</h2><p class="sub">Você vai para a pergunta agora. Cenas posteriores não chegam ao telefone. Para recuperar documentos, há três consultas ao arquivo por partida. Uma quarta consulta fica disponível se o parecer exigir também o Farol.'+(enviosNoCap?'':' As mensagens são opcionais. Consultas ao arquivo são limitadas.')+'</p>'+
       '<button class="item" id="simConcluir"><span style="font-size:22px">✓</span><span><b>Sim, concluir agora</b><span>O tempo que sobrou não conta a mais</span></span></button>');
     $('#simConcluir').onclick=function(){fecharFolha();fimDoCapitulo()};
   };
   if($('#seguirCap'))$('#seguirCap').onclick=function(){
     apostas[capitulo]={modo:votoPers?'personagem':(votoEm?'numero':null),numero:votoEm,personagem:votoPers,confianca:apostaConf};
+    salvarLivro();
     /* 03/10 (grupo, decisão 1): o próximo capítulo abre para todos juntos */
     if(MP&&(ROTEIROS[capitulo+1]||capitulo===6)){mpPronto(capitulo);return}
     if(ROTEIROS[capitulo+1]){irPara('grupo');comecarCapitulo(capitulo+1)}
@@ -1482,13 +1563,13 @@ function pintarSimPergunta(){
   /* 01/10: a pergunta de marcar todos (conjunto exato) */
   if(SIM.tipo==='todos'){if(!Array.isArray(simEsc))simEsc=[];
     $('#fechoCorpo').innerHTML='<p class="kicker">Capítulo '+capitulo+' · pergunta secundária (vale menos) · marque todos</p><h1 id="fechoTitulo">'+SIM.pergunta+'</h1>'+
-      '<p class="lede">Só vale como acerto o conjunto exato. A planta dos postos está no seu inventário.</p>'+
+      '<p class="lede">Só vale como acerto o conjunto exato. Considere os tempos da planta e a condição da portinhola. O apagão inteiro durou 122 s.</p>'+arquivoCasa(4)+resumoArquivo()+
       '<div class="opcoes">'+SIM.candidatos.map(function(c,i){return '<button type="button" class="op'+(simEsc.indexOf(i)>=0?' on':'')+'" data-todo="'+i+'"'+(simConf==='naosei'?' disabled':'')+'><i>'+(simEsc.indexOf(i)>=0?'✓':'·')+'</i><span>'+c+'</span></button>'}).join('')+'</div>'+
       '<h2>O quanto você tem certeza?</h2><div class="conf">'+CONF.map(function(c){return '<button type="button" data-conf="'+c.id+'" class="'+(simConf===c.id?'on':'')+'">'+c.nome+'<small>'+c.dica+'</small></button>'}).join('')+'</div>'+
       '<div class="acoes"><button type="button" id="simResp"'+((simConf&&(simEsc.length||simConf==='naosei'))?'':' disabled')+'>Responder</button></div>';
     document.querySelectorAll('#fecho [data-todo]').forEach(function(b){b.onclick=function(){var i=+b.dataset.todo,k=simEsc.indexOf(i);if(k>=0)simEsc.splice(k,1);else simEsc.push(i);pintarSimPergunta()}});
     document.querySelectorAll('#fecho [data-conf]').forEach(function(b){b.onclick=function(){simConf=b.dataset.conf;if(simConf==='naosei')simEsc=[];pintarSimPergunta()}});
-    $('#simResp').onclick=pintarRealResultado;return}
+    $('#simResp').onclick=pintarRealResultado;ligarArquivo(pintarSimPergunta);return}
   var kick=perguntaReal?(capitulo===7?'Resposta final · '+(SIM.rotulo==='impostor'?'vale três vezes':'vale duas vezes'):'Capítulo '+capitulo+' · pergunta '+(SIM.rotulo||'')+(SIM.rotulo==='secundária'?' (vale menos)':'')):'Simulação · pergunta do capítulo';
   $('#fechoCorpo').innerHTML='<p class="kicker">'+kick+'</p><h1 id="fechoTitulo">'+SIM.pergunta+'</h1>'+
     '<div class="opcoes">'+simOrdem.map(function(k,i){return '<button type="button" class="op'+(simEsc===k?' on':'')+'" data-op="'+k+'"'+(simConf==='naosei'?' disabled':'')+'><i>'+L[i]+'</i><span>'+SIM.opcoes[k]+'</span></button>'}).join('')+'</div>'+
@@ -1542,7 +1623,7 @@ else $('#fichaBtn').onclick=function(){folha('<div class="topo-ficha"><img src="
 var TOTAL=8*60,resta=TOTAL;
 var relogioAtivo=false;
 var relogioParado=false;   /* no fim do capítulo o relógio para (vem o debate e as perguntas) */
-function iniciarRelogio(){if(relogioAtivo)return;relogioAtivo=true;setInterval(function(){if(resta>0&&!relogioParado){resta--;if(resta===0)fimDoCapitulo();if(resta===Math.min(60,Math.floor(TOTAL/4))&&capitulo&&!enviosNoCap&&!avisouMinimo){avisouMinimo=true;janela('FALTA 1 MINUTO','Você ainda não mandou nada neste capítulo. Mande pelo menos 1 mensagem ou anexo antes de o tempo acabar.')}}$('#relogio').textContent=('0'+Math.floor(resta/60)).slice(-2)+':'+('0'+resta%60).slice(-2);$('#barra').style.width=(resta/TOTAL*100)+'%';$('#tempo').classList.toggle('pouco',resta<60)},1000);}
+function iniciarRelogio(){if(relogioAtivo)return;relogioAtivo=true;setInterval(function(){if(resta>0&&!relogioParado){resta--;if(resta===0)fimDoCapitulo();if(resta===Math.min(60,Math.floor(TOTAL/4))&&capitulo&&!enviosNoCap&&!avisouMinimo){avisouMinimo=true;janela('FALTA 1 MINUTO','Antes que o tempo acabe, confira a origem de uma pista. Você ainda pode mandar uma mensagem se quiser.')}}$('#relogio').textContent=('0'+Math.floor(resta/60)).slice(-2)+':'+('0'+resta%60).slice(-2);$('#barra').style.width=(resta/TOTAL*100)+'%';$('#tempo').classList.toggle('pouco',resta<60)},1000);}
 
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);/* o aviso nasce logo abaixo das abas (não cobre a aba que ele aponta) e empilha se já houver outro */try{var oo=document.querySelector('.orelhas'),ro=oo&&oo.getBoundingClientRect(),y=(ro&&ro.height&&ro.bottom>0&&ro.bottom<innerHeight*.5)?ro.bottom+8:110;Array.prototype.forEach.call(document.querySelectorAll('.toast'),function(o){if(o!==d){var r=o.getBoundingClientRect();if(r.height&&r.bottom+6>y)y=r.bottom+6}});d.style.top=Math.round(y)+'px'}catch(e){}setTimeout(function(){d.remove()},2600)}
 
@@ -1770,7 +1851,10 @@ function tocarRoteiro(r,escala){
     /* SUBSTITUIDO 03/10: else{grupo.push({de:ev[1],txt:ev[2],h:hora()});pintarGrupo()} */
     /* SUBSTITUIDO 09/10 (Mario): personagem humano e do sistema aparecem iguais na tela; o jogador não distingue. Antes: grupo.push(mpVoz(ev[1])?{sis:mpNarra(...)}:{de:...}) */
     else{grupo.push({de:ev[1],txt:ev[2],h:hora()});pintarGrupo()}
-    if(ev.id)aoMarco(ev.id);
+    if(ev.id){
+      aoMarco(ev.id);
+      if(['postos','farol','caderno','acareacao','depoimentos'].includes(ev.id))registrarFonte(ev.id,'Cena');
+    }
   },ev[0]*1000*escala))});
 }
 function responder(txt,priv,quem){   /* 03/10: quem = número de quem perguntou (no grupo) */
@@ -1791,6 +1875,8 @@ function responder(txt,priv,quem){   /* 03/10: quem = número de quem perguntou 
 var capituloFechado={},bandejaEnvio=false,escrivEnvio=false,avisouFoto=false,enviosNoCap=0,avisouMinimo=false;
 function fimDoCapitulo(){
   if(!capitulo||capituloFechado[capitulo])return;capituloFechado[capitulo]=true;
+  if(escuroAtivo)escuroAcaba();
+  portaoAtivo=null;
   roteiroTimers.forEach(clearTimeout);roteiroTimers=[];
   $('#telaRA').hidden=true;
   relogioParado=true;$('#tempo').classList.add('parado');
@@ -1860,8 +1946,9 @@ function pintarRealResultado(){
   var certa=SIM.tipo==='todos'?(Array.isArray(simEsc)&&simEsc.length===SIM.certosIdx.length&&SIM.certosIdx.every(function(i){return simEsc.indexOf(i)>=0})):((SIM.certas||[0]).indexOf(simEsc)>=0);
   var onde=capitulo===7?'final':(SIM.cap||capitulo);if(!respostas[onde])respostas[onde]=[];
   respostas[onde].push({pergunta:SIM.pergunta,tipo:SIM.rotulo,opcao:simEsc,certa:certa,confianca:simConf});
+  salvarLivro();
   if(filaPerguntas.length){proximaPergunta();return}
-  if(capitulo===7){pintarRevelacao();return}
+  if(capitulo===7){telaAtaCasa();$('#fecho').scrollTop=0;return}
   /* 02/10: do Cap. 4 ao 6, antes da aposta, o argumento de exclusão (opcional) */
   if(capitulo>=4&&capitulo<=6&&!argumentos[capitulo]&&!telaArgVista[capitulo]){telaArgVista[capitulo]=true;telaArgumento(capitulo,pintarRealResultadoFim);return}
   pintarRealResultadoFim();
@@ -2922,8 +3009,8 @@ if(FUNDO_M.length&&C5_R2[P_R2]){var um_=FUNDO_M.length===1;
   C5_R2[P_R2].ev.push([102,'Lá em cima, na galeria, '+listaTags(FUNDO_M).replace(/^\{(.)/,function(m,c){return '{'+c.toLowerCase()})+(um_?' não viu':' não viram')+' nada além dos clarões na janela. Só o mar, e a casa calada embaixo.']);
   if(C5_R2[P_R2].farol)C5_R2[P_R2].farol=C5_R2[P_R2].farol.replace(/\.?$/,'.')+' E, no andar de cima, a janela da galeria ocupada em todos os clarões.';
   var fala_=FUNDO_M.filter(function(id){return id!==EU_PAPEL})[0];
-  if(C6_ONDE[P_R2])C6_ONDE[P_R2].push(fala_?'<i>"'+(um_?'Fiquei':'Ficamos')+' lá em cima, na galeria, o tempo todo"</i>, disse '+tagDe(fala_)+'. O farol confirmou pelo rádio: a janela da galeria esteve ocupada em todos os clarões.'
-    :'Você ficou lá em cima, na galeria, o tempo todo, e o farol confirmou pelo rádio: a janela da galeria esteve ocupada em todos os clarões.')}
+  if(C6_ONDE[P_R2])C6_ONDE[P_R2].push(fala_?'<i>"'+(um_?'Fiquei':'Ficamos')+' lá em cima, na galeria, o tempo todo"</i>, disse '+tagDe(fala_)+'. O Farol relatou a janela ocupada nos clarões. Não distinguiu rostos.'
+    :'Você ficou lá em cima, na galeria, o tempo todo, e o Farol viu a janela ocupada, sem distinguir pessoas.')}
 var C6_NOTA={12:'{Jor} foi {g:jor:a primeira|o primeiro} a notar que {obs} estava {g:obs:de blusa. Uma blusa clara|de camisa. Uma camisa clara}, de seda fina, mangas até o pulso. No punho direito, uma mancha escura, pequena, que {g:obs:ela|ele} cobriu com a outra mão. O blazer de veludo estava pendurado no espaldar da cadeira {g:obs:dela|dele}, na biblioteca. <i>"Tirou o blazer no frio?"</i> <i>"Calor de nervoso. Você nunca sentiu?"</i>'};   /* 11/10 (formas): era "estava de blusa", "ela", "dela" e "O senhor nunca sentiu?" */
 
 /* ── O caderno de cuidados, por partida ── */
@@ -3093,7 +3180,7 @@ FIM_R2[16]={diz:'Atendi ele até o último dia. Fui eu que estive com ele no fim
      ausencia:'{Jor} ouviu o degrau dentro da parede perto dos sessenta e de novo perto dos cem. No quarto clarão, {pol} viu uma manga branca junto ao pêndulo. E havia cal fresca no ombro da camisa {g:med:dela|dele}.',
      caderno:'{g:med:Ela|Ele} disse que atendeu o proprietário até o último dia, toda semana, subindo a escada com a maleta. O caderno registra uma visita só, em março, quando {g:med:ela|ele} mandou descer a cama: depois disso, "Ele não sobe mais escada", e "{g:med:A médica|O médico} não atende mais o telefone".',
      ajudou:'{Inv}, sem querer: deixou a porta do quarto de serviço para ver a despensa, como {med} pediu, e depois garantiu que {g:med:a encontrou onde a|o encontrou onde o} tinha deixado.',
-     outros:'{Enf} tinha {g:enf:a blusa branca|a camisa branca} e a caderneta antiga na bolsa, com "pêndulo" escrito na margem, mas estava no filtro da cozinha, a dezesseis segundos do relógio: {gov} e {che} {g:enf:a|o} ouviram. A caderneta era do turno {g:enf:dela|dele}, de antes de tudo.'};
+     outros:'{Enf} tinha {g:enf:a blusa branca|a camisa branca} e a caderneta antiga na bolsa, com "pêndulo" escrito na margem, e estava com o copo quando a luz voltou. A voz no filtro aos 66 s e a manga branca aos 72 s não a identificavam. Os dezesseis segundos a passo indicavam uma dificuldade, sem provar impossibilidade. A caderneta era do turno {g:enf:dela|dele}, de antes de tudo.'};
 FIM_R2[17]={diz:'Subi aquela escada com o pão dele por vinte anos. Fiquei com ele até o fim.',
      fala:'No Cap. 3, {bar} disse que atrás de pêndulo sempre há um vão, "como porão de barco, onde se guarda o que não pode molhar". Ninguém tinha falado em vão nenhum.',
      rota:'Da varanda até o relógio são dez segundos, pelo jardim, até a porta-janela da sala.',
@@ -3174,8 +3261,9 @@ var C5_R2X=(function(){
   fx(T0+122,'luz');
   sis(T0+122,'E aos cento e vinte e dois, a luz voltou. Foi pior do que o escuro. Todos se olhando, piscando, cada um no seu posto ou quase. O relógio batia, tranquilo, e marcava <b>nove e trinta e quatro</b>.');
   sis(T0+130,Na('policial')+' olhou o próprio pulso. <i>"Nove e trinta e um."</i>');
-  sis(T0+140,'O rádio chiou no vestíbulo. <i>"Casa da Costa, aqui é o farol. Apagou a costa inteira, da vila ao cabo. Voltou tudo junto agora. Contei seis clarões."</i> E depois: <i>"'+D.farol+'"</i>');marco('farol');
+  sis(T0+140,'O rádio chiou no vestíbulo. O vigia leu do livro de serviço. <i>"Casa da Costa, aqui é o farol. Apagou a costa inteira, da vila ao cabo. Voltou tudo junto agora. Contei seis clarões."</i> E depois: <i>"'+D.farol+'"</i>');marco('farol');
   if(D.depois)sis(T0+152,D.depois);
+  sis(T0+160,'Os relatos do apagão foram recolhidos. Na ata, cada depoimento fica separado do que a pessoa concluiu.');marco('depoimentos');
   chat(T0+170,voz(['jornalista','herdeira','advogado'],D.calou),'Alguém ouviu aquele barulho de madeira, aos oitenta?');
   chat(T0+186,voz(['policial','tabeliao','residente']),'Ninguém sai do lugar. Cada um diz onde estava.');
   priv(T0+210,vozPriv(['herdeira','observadora','jornalista','residente'],D.tela),'Você viu a tela que atravessou o corredor no escuro?');
@@ -3200,13 +3288,13 @@ var C5_R2X=(function(){
     debate:{pergunta:'O que cada som do escuro permite descartar?',falas:[
       fala(['policial','residente','jornalista'],'Quem gritou de um lugar estava naquele lugar. Grito não mente o endereço.'),
       fala(['observadora','advogado','tabeliao'],'O degrau, a louça, a lata, a panela: cada som tem um lugar. Junte com os postos.'),
-      fala(['herdeira','investigador','governanta'],'E o farol nunca mente. Vulto parado duas vezes não estava no relógio.')]},
+      fala(['herdeira','investigador','governanta'],'Confio no Farol para contar os clarões. Uma janela ocupada duas vezes é a mesma pessoa nas duas passagens?')]},
     perguntas:function(){return [
       {rotulo:'principal',pergunta:'No escuro, uma tela acesa atravessou a casa. De quem era?',opcoes:opcoesPessoa(D.tela,'c5tela')},
       {rotulo:'secundária',pergunta:'Quem ouviu o raspado do móvel e não disse nada na hora?',opcoes:opcoesPessoa(D.calou,'c5calou')},
       {rotulo:'secundária',pergunta:'Quem fez a louça tilintar?',opcoes:opcoesPessoa(D.louca,'c5louca')},
       /* Mario, 30/09: a pergunta de marcar todos (do Cap. 4) vem no fim do Cap. 5 */
-      {rotulo:'secundária',cap:4,tipo:'todos',pergunta:'Pelos postos das 21h29, quem, além da guarda, alcançava o relógio antes da luz voltar? (marque todos)',
+      {rotulo:'secundária',cap:4,tipo:'todos',pergunta:'Pelos postos das 21h29, quem, além da guarda, tinha uma rota aberta de até 12 segundos a passo até o relógio? Marque todos.',
         candidatos:cand.map(rotuloDe),certosIdx:cand.map(function(id,i){return A.alcancam.indexOf(id)>=0?i:-1}).filter(function(i){return i>=0})}]}
   };
 })();
@@ -3262,6 +3350,7 @@ var C6_R2X=(function(){
   /* quem estava onde */
   sis(262,Na(cond)+' pediu que cada um dissesse onde estava no escuro, e quem tinha visto quem. <i>"Para a ata."</i>');
   (C6_ONDE[P]||[]).forEach(function(l,i){sis(276+i*16,l)});
+  sis(405,'Ficaram no arquivo as declarações sobre quem esteve com o proprietário, as posições e a abertura da passagem.');marco('acareacao');
   chat(360,voz(['herdeira','jornalista','residente'],imp),'O caderno diz uma coisa e alguém aqui disse outra. Alguém marcou o que foi dito?');
   priv(380,vozPriv(['observadora','investigador','herdeira','policial'],imp),'Confira o caderno com o que cada um disse antes. Uma das lembranças não fecha.');
   sis(440,'O relógio seguia batendo. Faltam poucos minutos. Depois do capítulo, vem a acusação.');
@@ -3345,17 +3434,19 @@ CAPITULOS[6]={n:6,nome:'O QUARTO DE SERVIÇO'};
 /* ── Acusação, Revelação, placar e Epílogo ──────────────────────────────── */
 var PESO={principal:1,'secundária':0.5,impostor:3,ajudante:2};
 var PONTO={certeza:[4,-4],sem:[2,-1],naosei:[0,0]};
-function pontosDe(r){var p=PONTO[r.confianca]||[0,0],w=PESO[r.tipo]||1;return (r.confianca==='naosei'?0:(r.certa?p[0]:p[1]))*w}
+function pontosDe(r){if(r.certa&&(r.tipo==='impostor'||r.tipo==='ajudante')&&!r.sustentada)return 0;var p=PONTO[r.confianca]||[0,0],w=PESO[r.tipo]||1;return (r.confianca==='naosei'?0:(r.certa?p[0]:p[1]))*w}
 function iniciarFinal(){
   capitulo=7;var d=$('#fecho');try{d.showModal()}catch(e){d.setAttribute('open','')}
   var f=FICHAS[EU_PAPEL]||[null,'Trabalha para a seguradora do espólio, não para a família.'];
   $('#fechoCorpo').innerHTML='<p class="kicker">A acusação</p><h1 id="fechoTitulo">Antes das respostas finais.</h1>'+
     '<p class="lede">'+variaNarracao(T(presente('tabeliao')?'{Tab}':'{Pol}')+' pediu que cada um dissesse, uma vez e sem interrupção, de quem desconfiava. <i>"Para a ata."</i>')+'</p>'+
-    '<h2>A palavra do seu personagem</h2><p class="lede">Na mesa, cada um lê em voz alta o próprio segredo inocente, em primeira pessoa. Este é o seu:</p>'+
+    '<h2>A palavra do seu personagem</h2><p class="lede">Você decide se compartilha a lembrança toda ou apenas o fato útil para a mesa.</p>'+
     '<div class="aviso ouro" style="margin:8px 0 14px">'+f[1]+'</div>'+
     '<p class="lede">Os segredos dos personagens do sistema, inclusive o do impostor, também são lidos. Como todo mundo tem um, a leitura não entrega ninguém: só explica o que confundia a mesa.</p>'+
+    (window.MosaicoCaso?'<div class="acoes"><button type="button" class="sec" id="cadernoFinal">Caderno de provas</button></div>':'')+memoriaCasa()+
     (marcas.length?'<details class="marcadas" open><summary style="color:var(--gold);cursor:pointer">📌 Suas falas marcadas ('+marcas.length+')</summary>'+[1,2,3,4,5,6].map(function(c){return listaMarcas(c,false)}).join('')+'</details>':'')+
     '<div class="acoes"><button type="button" id="irFinais">Ir para as respostas finais</button></div>';
+  if($('#cadernoFinal'))$('#cadernoFinal').onclick=abrirCadernoCasa;
   $('#irFinais').onclick=function(){
     var P=P_R2,imp=IMPOSTOR_R2[P],aj=AJUDANTE_R2[P];
     var candI=NA_CASA.filter(function(id){return id!==EU_PAPEL}),optI=candI.map(rotuloDe).concat(['A pessoa escondida, dona da voz']);
@@ -3364,7 +3455,7 @@ function iniciarFinal(){
     var certoA=aj==='voz'?optA.length-1:candA.indexOf(aj);
     filaPerguntas=[
       {rotulo:'impostor',pergunta:'Quem é o impostor?',opcoes:optI,certas:[certoI],livre:true},
-      {rotulo:'ajudante',pergunta:'Quem ajudou o traidor? (pode ter sido sem querer, e pode ter sido você)',opcoes:optA,certas:[certoA],livre:true}];
+      {rotulo:'ajudante',pergunta:'Quem facilitou o ato? A ajuda pode ter sido involuntária, inclusive sua.',opcoes:optA,certas:[certoA],livre:true}];
     respostas.final=[];proximaPergunta();
   };
 }
@@ -3400,12 +3491,12 @@ function pintarPlacar(){
   if(R.args.length)linhas+='<div class="linha"><span><b>Argumentos de exclusão</b></span><span>'+R.argVal+' de '+R.args.length+' válidos</span><span class="'+(R.argPts>=0?'ganha':'perde')+'">'+(R.argPts>0?'+':'')+R.argPts+'</span></div>';
   if(R.sob)linhas+='<div class="linha"><span><b>Sob suspeita</b></span><span>defesa válida</span><span class="ganha">+2</span></div>';
   var meio=Math.round(R.max/2);
-  var argTxt=R.args.map(function(x){return '<p class="lede">Cap. '+x.cap+': '+T(rotuloDe(x.a.quem))+' não esteve no relógio porque '+T(x.a.pista.txt).replace(/^./,function(c){return c.toLowerCase()}).replace(/\.$/,'')+'. <b>'+(x.p>0?'+1, válido':(x.p<0?'−1: era o impostor':'0: a pista não o exclui'))+'</b></p>'}).join('');
+  var argTxt=R.args.map(function(x){return '<p class="lede">Cap. '+x.cap+': '+T(rotuloDe(x.a.quem))+(x.a.posto?' fora da rota de 12 s · ':' · ')+T(x.a.pista.txt).replace(/^./,function(c){return c.toLowerCase()}).replace(/\.$/,'')+'. <b>'+(x.p>0?'+1, válido':(x.p<0?'−1: era o impostor':'0 · argumento repetido ou insuficiente'))+'</b></p>'}).join('');
   var evo=frasesEvolucao(R);
   $('#fechoCorpo').innerHTML='<p class="kicker">O placar'+(!MP&&window.mosaicoNomeSolo&&mosaicoNomeSolo()?' de '+mosaicoNomeSolo():'')+'</p><h1 id="fechoTitulo">'+(R.final>0?'+':'')+R.final+' pontos</h1>'+
-    '<p class="lede"><b>Referência:</b> de '+R.max+' possíveis nas perguntas; uma boa noite fica a partir de '+meio+'.'+(R.final>=meio?' Foi uma boa noite.':'')+'</p>'+
+    mostrarAtaCasa()+'<p class="lede">Perguntas · '+R.tot+' de '+R.max+' pontos. Os bônus aparecem à parte.</p>'+
     '<div class="tabela"><div class="linha cab"><span></span><span>Acertos</span><span>Pontos</span></div>'+linhas+'</div>'+
-    '<p class="lede">Com certeza: +4 ou −4. Sem certeza: +2 ou −1. Não sei: 0. As secundárias valem metade; "quem é o impostor?" vale três vezes; "quem ajudou?", duas.</p>'+
+    '<p class="lede">Com certeza: +4 ou −4. Sem certeza: +2 ou −1. Não sei: 0. As secundárias valem metade. A autoria vale três vezes e a ajuda vale duas. Só a conclusão apoiada recebe pontos positivos no fim.</p>'+
     '<p class="lede"><b>Faro:</b> '+(R.faro>0?'+':'')+R.faro+' (apostas de fim de capítulo feitas com certeza). <b>Certezas:</b> '+R.certezasCertas+' de '+R.certezas+'.</p>'+
     (argTxt?'<h2>Seus argumentos de exclusão</h2>'+argTxt:'')+
     '<h2>Estilo declarado</h2><p class="lede">'+(ESTILO?ESTILOS[ESTILO][0]+' ('+ESTILOS[ESTILO][1]+'): '+(R.confirmado?'o seu jogo confirmou.':'desta vez, o seu jogo foi por outro caminho.'):'Você não declarou um estilo nesta partida.')+'</p>'+
@@ -3429,17 +3520,17 @@ function pintarPlacar_SUBSTITUIDO(){
   /* faro: apostas certas com certeza, capítulo a capítulo */
   var imp=IMPOSTOR_R2[P_R2],faro=0,primeiro=null;
   Object.keys(apostas).forEach(function(c){var a=apostas[c];if(!a||a.confianca!=='certeza')return;
-    var quem=a.personagem||(a.numero?Object.keys(SLOT_DE).filter(function(id){return SLOT_DE[id]===a.numero})[0]:null);
+    var quem=a.personagem||(a.numero?idDoSlot(a.numero):null);
     if(a.personagem==='voz')quem='acompanhante';
     if(quem===imp){faro++;if(primeiro===null||+c<primeiro)primeiro=+c}else if(quem)faro--});
   var titulos=[],rf=respostas.final||[],r5=respostas[5]||[];
   if(primeiro!==null)titulos.push(['Faro','Você apostou certo, com certeza, já no Capítulo '+primeiro+'.']);
   if(r5.length&&r5.filter(function(r){return r.certa}).length>=3)titulos.push(['Escuta','Você acertou o que se ouviu no escuro.']);
-  var r6=respostas[6]||[];if(rf[1]&&rf[1].certa&&r6[1]&&r6[1].certa)titulos.push(['Coração','Você acertou quem parecia culpado e quem ajudou.']);
+  var r6=respostas[6]||[];if(rf[1]&&rf[1].certa&&rf[1].sustentada&&r6[1]&&r6[1].certa)titulos.push(['Coração','Você acertou quem parecia culpado e quem ajudou.']);
   if(FALSO_R2[P_R2].indexOf(EU_PAPEL)>=0)titulos.push(['Sob suspeita','O seu personagem era o falso culpado da noite.']);
   $('#fechoCorpo').innerHTML='<p class="kicker">O placar</p><h1 id="fechoTitulo">'+(tot>0?'+':'')+tot+' pontos</h1>'+
     '<div class="tabela"><div class="linha cab"><span></span><span>Acertos</span><span>Pontos</span></div>'+linhas+'</div>'+
-    '<p class="lede">Com certeza: +4 ou −4. Sem certeza: +2 ou −1. Não sei: 0. As secundárias valem metade; "quem é o impostor?" vale três vezes; "quem ajudou?", duas.</p>'+
+    '<p class="lede">Com certeza: +4 ou −4. Sem certeza: +2 ou −1. Não sei: 0. As secundárias valem metade. A autoria vale três vezes e a ajuda vale duas. Só a conclusão apoiada recebe pontos positivos no fim.</p>'+
     '<p class="lede"><b>Faro:</b> '+(faro>0?'+':'')+faro+' (apostas de fim de capítulo feitas com certeza). <b>Certezas:</b> '+certezasCertas+' de '+certezas+'.</p>'+
     (titulos.length?'<h2>Títulos</h2>'+titulos.map(function(t){return '<p class="lede"><b>'+t[0]+'.</b> '+t[1]+'</p>'}).join(''):'')+
     '<div class="acoes"><button type="button" id="irEpilogo">Epílogo</button></div>';
@@ -3458,8 +3549,8 @@ function pintarEpilogo(){
     '<h2>Sem pontos</h2><p class="lede">Se a decisão fosse sua, o quarto do jasmim ficaria com quem esteve no começo, com quem herdou ou com quem cuidou no fim?</p>'+
     '<div class="opcoes">'+['Com quem esteve no começo','Com quem herdou','Com quem cuidou no fim'].map(function(o,i){return '<button type="button" class="op" data-valor="'+i+'"><i>'+'ABC'[i]+'</i><span>'+o+'</span></button>'}).join('')+'</div>'+
     '<div class="acoes"><button type="button" id="fimJogo">Fim</button></div>';
-  document.querySelectorAll('[data-valor]').forEach(function(b){b.onclick=function(){document.querySelectorAll('[data-valor]').forEach(function(x){x.classList.toggle('on',x===b)})}});
-  $('#fimJogo').onclick=function(){var d=$('#fecho');try{d.close()}catch(e){d.removeAttribute('open')}janela('FIM','Obrigado por jogar. A partida '+PARTIDA+' terminou. Recarregue a página para uma partida nova.')};
+  document.querySelectorAll('[data-valor]').forEach(function(b){b.onclick=function(){livroCasa.decisao=b.dataset.valor;salvarLivro();document.querySelectorAll('[data-valor]').forEach(function(x){x.classList.toggle('on',x===b)})}});
+  $('#fimJogo').onclick=reabrirOpcoes;
   $('#fecho').scrollTop=0;
 }
 
@@ -3497,24 +3588,268 @@ EXCLUSOES_R2[17]=[[['observadora'],'{Jor} viu {obs} à mesa da ata, pela porta d
 EXCLUSOES_R2[18]=[[['tabeliao','advogado'],'{Pol}, do vestíbulo, ouviu {adv} ler em voz alta, da biblioteca, o tempo todo, à luz da vela {de:tab}.'],[['jardineiro'],'O farol viu um vulto parado na varanda no terceiro e no quarto clarão.'],[['herdeira'],'{Obs} achou a vela com {her}, na sala de jantar, quando a louça tilintou.'],
   [['governanta','residente'],'{Res} e {gov} falaram um com o outro, da porta do quarto e da despensa, dos sessenta e oito até a luz voltar.']];
 var EXCL_MED={4:[['medico','jornalista'],'{Med} e {jor} falaram baixo na sala de jantar o tempo todo.'],8:[['medico','observadora'],'{Med} e {obs} falaram baixo na sala de jantar o tempo todo.'],12:[['medico','investigador'],'{Med} ficou ao lado {de:inv}, no vestíbulo, desde o primeiro segundo.'],15:[['medico','eletricista'],'{Med} e {ele} conversaram no patamar o tempo todo.']};
-/* as pistas que o jogador já viu: as distâncias desde os postos (Cap. 4); as do escuro, do Cap. 5 em diante */
-function pistasVistas(cap){var P=P_R2,M=MATRIZ_C4[P],L=[];
-  if(cap>=4&&M)Object.keys(M.postos).forEach(function(id){if(!presente(id))return;var p=POSTOS_R2[M.postos[id]];if(p&&p.s>12)L.push({ids:[id],txt:'{'+Object.keys(ALIAS_R2).filter(function(k){return ALIAS_R2[k]===id})[0].replace(/^./,function(c){return c.toUpperCase()})+'} estava '+p.curto+', a '+p.s+' segundos do relógio.'})});
-  if(cap>=5){(EXCLUSOES_R2[P]||[]).forEach(function(e){if(e[0].some(presente))L.push({ids:e[0],txt:e[1]})});if(COM_MEDICO&&EXCL_MED[P]&&MATRIZ_C4[P]&&MATRIZ_C4[P].postos.medico!=='M')L.push({ids:EXCL_MED[P][0],txt:EXCL_MED[P][1]});
-    if(FUNDO_M.length)L.push({ids:FUNDO_M.slice(),txt:'O farol viu a janela da galeria, no andar de cima, ocupada em todos os clarões.'})}
-  return L}
-function pontosArgumento(a){if(!a||!a.quem)return 0;if(a.quem===IMPOSTOR_R2[P_R2])return -1;return a.pista&&a.pista.ids.indexOf(a.quem)>=0?1:0}
+/* Caderno da Casa · a evidência é um registro efetivamente entregue a este papel.
+   Os pares mostram vestígios e depoimentos. A reconstituição completa só chega
+   depois da ata. O apoio e a contradição têm origens distintas. */
+var REG_CASA = {
+  1:['Um degrau dentro da parede range perto dos 60 s. No quarto clarão, a manga junto ao pêndulo é escura e sem brilho.',
+     '{Res} situou a cama lá em cima no fim. O caderno registra a mudança para o quarto do jasmim em março.',
+     '{Her} sentiu couro no braço. No quinto clarão, {jor} viu a porta sem guarda.',
+     'Grafite nos dedos também pode vir de religar o pêndulo diante de todos.'],
+  2:['Aos 58 e 111 s o degrau da biblioteca rangeu. No quarto clarão, houve um brilho dourado junto ao pêndulo.',
+     '{Tab} afirmou ter colhido a assinatura no leito. O caderno anota o terceiro adiamento. Não há nova visita do cartório nas páginas disponíveis.',
+     'Aos 80 s, a lata na despensa e o arrastar do móvel se confundiram.',
+     'A visita em que levaram pão aconteceu duas semanas antes do fim.'],
+  3:['A capa clara estava junto ao pêndulo. Na mesma passagem de luz, a biblioteca estava vazia.',
+     '{Her} falou em visitas noturnas no fim e também em dois anos sem ver o pai. As visitas não constam do caderno.',
+     'A conversa alegada na varanda coincide com a faixa refletiva junto à calha, no jardim.',
+     'Durante o escuro o dono da capa respondia ao rádio. Tinha emprestado a peça antes.'],
+  4:['O som de passos veio de dentro da parede pelo lado da despensa. Um tecido claro apareceu perto do pêndulo.',
+     '{Che} afirmou ter preparado peixe até o fim. O caderno suspende o peixe em abril e registra o fim dos turnos.',
+     'A queda da louça encobriu o raspado. {Adv} ouviu os dois sons juntos.',
+     'O grito vindo do porão foi ouvido ao pé da escada.'],
+  5:['A luz verde passou da janela para a biblioteca aos 55 s. Pelo vidro da porta, uma pessoa permaneceu à mesa.',
+     '{Adv} descreveu o proprietário dando corda no domingo. O caderno diz que já não se levantava e pedia que alguém desse corda.',
+     'A ata situa duas pessoas na biblioteca antes de alguém pedir a lista. Uma delas escreveu o registro.',
+     'No quarto clarão o punho perto do pêndulo não tinha o brilho da abotoadura de quem escrevia.'],
+  6:['A luz aos 60 s apareceu dentro da sala. A gravação permite confrontar o instante da mensagem com a posição das outras pessoas.',
+     'Na última frase do adendo, o traço firme e azul difere da letra sépia. A tinta azul também aparece no caderno do quarto.',
+     'Quem mostrou a portinhola deixou a passagem encostada. A moldura tinha pó de cal.',
+     'A descrição da reforma explica quem conhecia a passagem, mas outra pessoa podia entrar por ela.'],
+  7:['O degrau na parede rangeu aos 58 s. Um antebraço descoberto apareceu ao lado do pêndulo.',
+     '{Gov} lembrou o último café. Desde abril o proprietário só tomava cidreira. A xícara servia a quem cuidava dele.',
+     'A guarda seguiu a luz até a despensa. No quarto clarão a porta ficou vazia.',
+     'Uma testemunha à mesa reconheceu a xícara de outro serviço.'],
+  8:['A lanterna se deslocou para dentro da parede. A teia na alavanca do quadro permaneceu inteira.',
+     '{Ele} situou a instalação de uma tomada lá em cima na última semana. O caderno registra o serviço em março, no quarto de serviço.',
+     'A panela caiu aos 78 s. Do outro lado da porta ouviu-se também o arrastar.',
+     'Uma ida ao porão sem tocar a alavanca ainda seria possível.'],
+  9:['O microfone registrou a janela aos 50 e 114 s. O Farol viu o vão vazio no quarto clarão.',
+     '{Jor} descreveu uma entrevista falada na última semana. O caderno registra que o proprietário já não falava.',
+     'Na sala ao lado, as marteladas continuaram. Entre duas delas ouviu-se o móvel.',
+     'O microfone ficou junto à janela. Sua sensibilidade à respiração de alguém mais distante não foi medida.'],
+  10:['A varanda ficou vazia no quarto clarão. No sexto um vulto voltou para lá. Havia barro vermelho junto ao relógio.',
+      '{Jar} situou o proprietário na janela de cima para ver o jasmim. O caderno localiza a cama no térreo.',
+      'Na porta, quem devia vigiar ficou de costas para o vão durante o quarto clarão.',
+      'O barro identifica um tipo de solo. Outro calçado poderia ter passado no jardim.'],
+  11:['A soleira rangeu aos 55 e 112 s. Quando a luz voltou, alguém recolheu o celular deixado no chão.',
+      '{Pol} descreveu a última noite com luz no andar de cima. O caderno registra o quarto de cima fora de uso.',
+      'Uma testemunha garantiu que a guarda permaneceu ali porque a luz do celular ficou parada.',
+      'A fita intacta impede a passagem pela portinhola. Não bloqueia a saída pela porta da frente.'],
+  12:['Pelo vidro, uma pessoa à mesa e um blazer sobre a outra cadeira. Perto do pêndulo, uma manga clara e fina.',
+      '{Obs} afirmou ter lido na biblioteca no fim. O caderno situa o proprietário no quarto do jasmim desde março.',
+      'Quem registrava a ata atestou a presença da outra pessoa pelo perfume e pela tela do celular.',
+      'A luz emitida por um telefone independe de alguém na cadeira.'],
+  13:['A janela dos retratos ficou vazia no quarto clarão. Uma pessoa clara apareceu perto do relógio no quinto.',
+      '{Inv} afirmou ter voltado no último dia para uma conversa. O caderno confirma a primeira visita e diz que ele já não falava no último dia.',
+      'A queda no patamar aos 58 s e o pedido de socorro afastaram quem estava à porta.',
+      'A ligação do cartório foi atendida por quem cuidava do proprietário.'],
+  14:['A varanda ficou vazia no quarto clarão. No sexto um vulto voltou. O casaco de lã estava encharcado mesmo sob a cobertura.',
+      '{Her} falou em manter tudo fechado à noite. O caderno registra os pedidos pela janela aberta mesmo no frio.',
+      'Às nove, a porta-janela foi destrancada para o gato. As patas deixaram marcas no piso.',
+      'Com chuva inclinada, a borda da cobertura também recebe água.'],
+  15:['Passos vindos da despensa aos 58 s, brilho de um zíper perto do pêndulo no quarto clarão e cal na roupa.',
+      '{Pol} lembrou uma leitura de óculos na biblioteca na última noite. O caderno registra que já liam o jornal para ele.',
+      'A mensagem chegou aos 60 s. A pessoa que vigiava baixou os olhos para a tela.',
+      'O caderno confirma o caldo preparado até o fim.'],
+  16:['O degrau atrás da parede rangeu na ida e na volta. No quarto clarão apareceu uma manga branca. Há cal fresca no ombro da camisa {de:med}.',
+      '{Med} relatou visitas semanais pela escada até o fim. O caderno registra só uma em março, quando a cama foi levada para baixo.',
+      'Uma tela foi da porta do quarto à despensa. Aos 64 s ouviram a pergunta na despensa. A pessoa só voltou aos 104 s.',
+      'Aos 66 s, uma voz calma junto ao filtro. Aos 72 s, uma manga branca junto ao relógio. Duas pessoas usavam branco.'],
+  17:['O Farol viu um vulto só no galpão e a varanda vazia no quarto clarão. No vidro do relógio havia cheiro de óleo de motor.',
+      '{Bar} lembrou cafés com o proprietário na cozinha até o último dia. O caderno registra refeições na cama.',
+      'A guarda ouviu o aviso sobre a lona e deixou a porta para amarrá-la no galpão.',
+      'O óleo pode ser transferido por outra superfície. O cheiro não identifica o barco.'],
+  18:['No terceiro e no quinto clarão a janela estava ocupada. No quarto, vazia. Naquele instante houve um brilho em um bolso junto ao pêndulo.',
+      '{Enf} disse conhecer todos os remédios do fim. O caderno, de outra letra, registra troca da medicação noturna.',
+      'A carta foi mostrada por inteiro antes do apagão. Quem vigiava saiu depois para buscar a vela pedida.',
+      'Um reflexo de bolso no escuro não permite reconhecer a caneta.']
+};
+var livroCasa={fontes:{},resgates:0,ata:[],ajuda:null,decisao:null},relatoAnterior=null,parecerCasa=null;
+function idLivroCasa(){
+  return PARTIDA+'|'+P_R2+'|'+EU_PAPEL+'|'+(MP?SALA:(Q.get('rodada')||'inicio'));
+}
+function salvarLivro(){
+  if(!capitulo)return;
+  var minhas=marcas.filter(function(m){return m.cap>0}).map(function(m){return {cap:m.cap,quem:m.quem,txt:m.txt}});
+  gravarCasa('sessao:'+idLivroCasa(),{livro:livroCasa,apostas:apostas,argumentos:argumentos,respostas:respostas,estilo:ESTILO,notas:notas,marcas:minhas,cap:capitulo},true);
+}
+function lerLivro(){
+  var z=lerCasa('sessao:'+idLivroCasa(),true);
+  if(!z||!z.livro||!z.livro.fontes)return;
+  livroCasa=z.livro;apostas=z.apostas||{};argumentos=z.argumentos||{};respostas=z.respostas||{};ESTILO=z.estilo;
+  notas=z.notas||{};
+  marcas=(z.marcas||[]).map(function(x,i){return {cap:x.cap,quem:x.quem,txt:x.txt,id:-(i+1)}});
+}
+function registrarFonte(k,modo){
+  if(!livroCasa.fontes[k]){
+    livroCasa.fontes[k]={cap:capitulo,meio:modo,papel:EU_PAPEL};
+    salvarLivro();
+  }
+}
+function limiteConsultas(){return [9,10,13,14,17,18].includes(P_R2)?4:3}
+function recuperaRegistro(k){
+  if(livroCasa.fontes[k]||livroCasa.resgates>=limiteConsultas())return;
+  livroCasa.resgates++;
+  registrarFonte(k,'Cópia solicitada');
+  if(k==='postos'&&!fotografou('Planta dos postos'))INVENTARIO.push({ico:'🗺️',nome:'Planta dos postos',desc:'Arquivo da distribuição, tempos a passo',img:plantaPostosSVG()});
+}
+function arquivoCasa(cap){
+  var itens=[['postos',4,'Planta dos postos'],['farol',5,'Rádio e livro do Farol'],['depoimentos',5,'Testemunhos do apagão'],['caderno',6,'Caderno de cuidados'],['acareacao',6,'Depoimentos da leitura']];
+  var faltam=itens.filter(function(x){return x[1]<=cap&&!livroCasa.fontes[x[0]]});
+  if(!faltam.length)return '';
+  return '<div class="marcadas"><h2>Arquivo da Casa</h2><p>Registros que não chegaram ao seu aparelho. Cada cópia custa uma consulta. Restam '+(limiteConsultas()-livroCasa.resgates)+' para toda a noite.</p><div class="acoes">'+faltam.map(function(x){
+    return '<button class="sec" type="button" data-resgatar="'+x[0]+'" '+(livroCasa.resgates>=limiteConsultas()?'disabled':'')+'>'+x[2]+'</button>';
+  }).join('')+'</div></div>';
+}
+function ligarArquivo(apos){
+  document.querySelectorAll('#fecho [data-resgatar]').forEach(function(b){b.onclick=function(){recuperaRegistro(b.dataset.resgatar);apos()}});
+}
+function resumoArquivo(){
+  var f=livroCasa.fontes;
+  return (f.postos?'<details class="marcadas"><summary>Planta · tempos a passo</summary>'+NA_CASA.map(function(id){var l=MATRIZ_C4[P_R2].postos[id],p=POSTOS_R2[l];
+      return p?'<p>'+T(rotuloDe(id))+' · '+p.nome+' · '+p.s+' s'+(P_R2===11&&['E','F'].includes(l)?' · passagem lacrada':'')+'</p>':''
+    }).join('')+'</details>':'')+
+    (f.farol?'<details class="marcadas"><summary>Farol · uma observação em dois suportes</summary><p>'+T(C5_R2[P_R2].farol)+'</p></details>':'')+
+    (f.caderno?'<details class="marcadas"><summary>Caderno de cuidados</summary><p>'+cadernoDe(P_R2).map(T).join('<br>')+'</p></details>':'');
+}
+function memoriaCasa(){
+  if(!relatoAnterior)return '';
+  var ult=relatoAnterior.marcas||[],nt=relatoAnterior.notas||{};
+  return '<details class="marcadas"><summary>Caderno da visita anterior</summary>'+
+    ult.map(function(x){return '<p>Cap. '+Number(x.cap)+' · '+textoCasa(x.quem)+' · '+textoCasa(x.txt)+'</p>'}).join('')+
+    Object.keys(nt).filter(function(k){return nt[k]}).map(function(k){return '<p>···'+textoCasa(k)+' · '+textoCasa(nt[k])+'</p>'}).join('')+
+    '<p>Suas lembranças orientam a busca. Confira a origem antes de usá-las na ata desta rodada.</p></details>';
+}
+function abrirCadernoCasa(){
+  if(window.MosaicoCaso)window.MosaicoCaso.abrir();
+}
+function iniciarLivroCasa(){
+  if(GRUPO&&!MP)return;
+  relatoAnterior=lerCasa('ultima:'+PARTIDA+'|'+EU_PAPEL,true);
+  if(MP)lerLivro();
+  window.MosaicoCaso?.iniciar({modo:'impostor',id:PARTIDA,variante:String(P_R2),pessoa:EU_PAPEL,rodada:idLivroCasa(),personalidade:VOZ_R2[P_R2],maquete:function(){abrirMaquete()},capitulo:function(){return capitulo||0}});
+}
+function pistasVistas(cap){
+  var P=P_R2,M=MATRIZ_C4[P],L=[],f=livroCasa.fontes;
+  if(cap>=4&&M&&f.postos)Object.keys(M.postos).forEach(function(id){
+    if(!presente(id))return;
+    var l=M.postos[id],p=POSTOS_R2[l];if(!p)return;
+    if(cap>4)return;
+    L.push({origem:'planta-'+id,ids:(p.s>12||P===11&&(l==='E'||l==='F'))?[id]:[],txt:'Planta · '+tagDe(id,true)+' recebeu o posto '+p.curto+', a '+p.s+' s a passo.'+(P===11&&(l==='E'||l==='F')?' A portinhola estava lacrada.':'')});
+  });
+  if(cap>=5&&f.depoimentos){
+    (EXCLUSOES_R2[P]||[]).forEach(function(e,i){
+      if(!e[0].some(presente))return;
+      var farol=/[Ff]arol/.test(e[1]);
+      if(farol&&!f.farol)return;
+      // Nem um objeto, nem uma silhueta anônima identificam alguém.
+      var fraca=(farol&&!/falou com|respondeu|, e \{jor\}/.test(e[1]))||/a tela |a lupa |luz verde|dólmã|marteladas|oleado|couro no braço/.test(e[1]);
+      var t=e[1];
+      if(P===16&&e[0][0]==='enfermeira'){
+        t='Aos 66 s, {gov} e {che} ouviram uma voz junto ao filtro. Aos 72 s, {pol} viu uma manga branca. O percurso a passo leva 16 s.';
+        fraca=true;
+      }
+      L.push({origem:farol?'farol':'escuro-'+i,ids:fraca?[]:e[0],txt:(farol?'Farol · ':'Relato · ')+t});
+    });
+    if(COM_MEDICO&&EXCL_MED[P]&&M.postos.medico!=='M')L.push({origem:'relato-med',ids:EXCL_MED[P][0],txt:'Relato · '+EXCL_MED[P][1]});
+  }
+  if(cap>=5&&f.farol&&FUNDO_M.length)L.push({origem:'farol',ids:[],txt:'Farol · A janela da galeria estava ocupada em todos os clarões. Não se viram rostos.'});
+  return L;
+}
+function pontosArgumento(a){
+  if(!a||!a.quem||!a.pista)return 0;
+  if(a.quem===IMPOSTOR_R2[P_R2]&&!a.posto)return -1;
+  if(/^planta-/.test(a.pista.origem||'')&&!a.posto)return 0;
+  return a.pista.ids.indexOf(a.quem)>=0?1:0;
+}
+function provasAta(){
+  var f=livroCasa.fontes,reg=REG_CASA[P_R2],id=P_R2,lista=[];
+  function incluir(i,txt){lista.push({i:i,t:T(txt)})}
+  if(f.depoimentos){
+    if((limiteConsultas()===3||f.farol)&&f.acareacao)incluir('r',reg[0]);
+    incluir('d',reg[3]);
+    incluir('t','A luz voltou aos 122 s. O relógio marcava 21h34 e o pulso marcava 21h31.');
+  }
+  if(f.caderno&&f.acareacao)incluir('c',reg[1]);
+  if(f.postos&&f.acareacao)incluir('h',id===6?
+    'Atrás do relógio, o gravador registrou atrito de lã e um miado. Havia um fio de lã no trinco e um gato no quarto de serviço.':
+    FIM_R2[id].fala);
+  if(f.postos)incluir('m','Quando os postos foram distribuídos, o secretário da ata anotou a duração de cada trajeto feito a passo.');
+
+  if(f.caderno)incluir('l','O caderno estava no quarto de serviço. Na primeira página havia uma folha presa por grampo.');
+  if(f.acareacao){
+    incluir('a',reg[2]);
+    incluir('g','A gaveta estava vazia às 20h14. Na segunda inspeção havia uma folha dobrada.');
+  }
+  if(f.farol)incluir('f','O vigia do Farol relatou o apagão de toda a costa e registrou seis clarões.');
+  // Sorteio local estável, sem tokens da resposta no botão.
+  var rand=gerador(PARTIDA+'|ata|'+idLivreRodada());
+  for(var k=lista.length-1;k>0;k--){var j=Math.floor(rand()*(k+1)),a=lista[k];lista[k]=lista[j];lista[j]=a}
+  return lista;
+}
+function idLivreRodada(){return MP?SALA:(Q.get('rodada')||'1')}
+function sustentaAta(qual){
+  var disponiveis=provasAta().map(function(x){return x.i});
+  if(qual==='impostor'){
+    var vale=function(k){return livroCasa.ata.includes(k)&&disponiveis.includes(k)};
+    return livroCasa.ata.length===2&&vale('r')&&(vale('c')||vale('h'));
+  }
+  return livroCasa.ajuda==='a'&&disponiveis.includes('a');
+}
+function telaAtaCasa(){
+  var lista=provasAta(),par=livroCasa.ata;
+  function opcoes(aj){
+    return '<div class="opcoes">'+lista.map(function(x,i){
+      var marcou=aj?livroCasa.ajuda===x.i:par.includes(x.i);
+      return '<button class="op'+(marcou?' on':'')+'" aria-pressed="'+marcou+'" type="button" data-elo="'+i+'" data-uso="'+(aj?'ajuda':'ato')+'"><i>'+(marcou?'✓':String.fromCharCode(65+i))+'</i><span>'+x.t+'</span></button>';
+    }).join('')+'</div>';
+  }
+  $('#fechoCorpo').innerHTML='<p class="kicker">A ata · antes da revelação</p><h1 id="fechoTitulo">O que sustenta a sua escolha?</h1>'+
+    '<p class="lede">Seu palpite ficou guardado. Para sustentar a autoria, combine um vestígio da passagem com uma contradição ou um sinal independente de acesso prévio ao mecanismo. Para a ajuda, localize o gesto que deu oportunidade ou cobertura.</p>'+
+    arquivoCasa(6)+resumoArquivo()+
+    '<h2>Autoria · escolha dois registros</h2><p class="lede" id="ataCasaAviso" role="status">Selecionados · '+par.length+' de 2</p>'+opcoes(false)+
+    '<h2>Ajuda · escolha um registro</h2>'+opcoes(true)+
+    '<p class="lede">Pode manter uma hipótese em aberto. O nome certo sem apoio fica no registro de palpites. Uma acusação errada continua afetando os pontos conforme a confiança.</p>'+
+    '<div class="acoes"><button type="button" id="assinarCasa">Registrar e ver o desfecho</button></div>';
+  ligarArquivo(telaAtaCasa);
+  document.querySelectorAll('[data-elo]').forEach(function(b){b.onclick=function(){
+    var k=lista[+b.dataset.elo].i;
+    if(b.dataset.uso==='ajuda')livroCasa.ajuda=livroCasa.ajuda===k?null:k;
+    else if(par.includes(k))par.splice(par.indexOf(k),1);
+    else if(par.length<2)par.push(k);
+    else{var status=$('#ataCasaAviso');if(status){status.textContent='Retire uma das duas marcações para trocar.';if(status.scrollIntoView)status.scrollIntoView({block:'center'})}return}
+    salvarLivro();var y=$('#fecho').scrollTop;telaAtaCasa();$('#fecho').scrollTop=y;
+  }});
+  $('#assinarCasa').onclick=function(){
+    (respostas.final||[]).forEach(function(r){r.sustentada=sustentaAta(r.tipo)});
+    salvarLivro();
+    gravarCasa('ultima:'+PARTIDA+'|'+EU_PAPEL,{notas:notas,marcas:marcas},true);
+    if(window.MosaicoCaso)parecerCasa=window.MosaicoCaso.fecharPartida();
+    pintarRevelacao();
+  };
+}
+function mostrarAtaCasa(){
+  var rf=respostas.final||[];
+  function linha(r){
+    if(!r||r.confianca==='naosei')return 'Sem atribuição.';
+    return !r.certa?'Rever a atribuição.':r.sustentada?'Identificação apoiada nos registros.':'Nome certo, ainda sem sustentação.';
+  }
+  return '<h2>Ata da mesa</h2><p class="lede"><b>Autoria</b> · '+linha(rf[0])+' <b>Ajuda</b> · '+linha(rf[1])+'</p>'+
+    (parecerCasa&&parecerCasa.parecer?'<p class="lede"><b>Caderno de provas</b> · '+textoCasa(parecerCasa.parecer)+'</p>':'');
+}
 function telaArgumento(cap,depois){
   var L=pistasVistas(cap),quem=null,pi=null,ps=NA_CASA.filter(function(id){return encontroFeito||SOU_FUNC||FUNCIONARIOS.indexOf(id)<0});
   function pinta(){
-    $('#fechoCorpo').innerHTML='<p class="kicker">Capítulo '+cap+' · argumento de exclusão (opcional)</p><h1 id="fechoTitulo">Quem não esteve no relógio?</h1>'+
-      '<p class="lede">Uma vez por capítulo, você pode registrar, só para você: <b>[personagem] não esteve no relógio porque [pista]</b>. Vale +1 se o personagem é inocente e a pista de fato o exclui, e −1 se ele é o impostor. Pista errada para um inocente vale 0. Pode ser o seu personagem.</p>'+
+    $('#fechoCorpo').innerHTML='<p class="kicker">Capítulo '+cap+' · argumento de exclusão (opcional)</p><h1 id="fechoTitulo">'+(cap===4?'Quem ficava fora da rota de 12 s?':'Que álibi resiste ao confronto?')+'</h1>'+
+      '<p class="lede">'+(cap===4?'Teste os postos e a rota aberta em até 12 segundos a passo. Isso não exclui a pessoa pelo apagão inteiro.':'Escolha quem você excluiria no momento do ato e o registro que o permite. Uma silhueta sem rosto ou um objeto parado podem induzir ao erro.')+' Vale um ponto por vínculo inédito. Excluir o autor da cena custa um ponto.</p>'+arquivoCasa(cap)+resumoArquivo()+
       '<h2>Personagem</h2><div class="opcoes">'+ps.map(function(id){return '<button type="button" class="op'+(quem===id?' on':'')+'" data-arg-quem="'+id+'"><i>'+(quem===id?'✓':'')+'</i><span>'+rotuloDe(id)+'</span></button>'}).join('')+'</div>'+
       '<h2>Porque…</h2><div class="opcoes">'+L.map(function(p,i){return '<button type="button" class="op'+(pi===i?' on':'')+'" data-arg-pista="'+i+'"><i>'+(pi===i?'✓':'')+'</i><span>'+T(p.txt)+'</span></button>'}).join('')+'</div>'+
       '<div class="acoes"><button type="button" id="argRegistrar"'+(quem&&pi!==null?'':' disabled')+'>Registrar e seguir</button> <button type="button" id="irAposta">Pular</button></div>';
     document.querySelectorAll('[data-arg-quem]').forEach(function(b){b.onclick=function(){quem=b.dataset.argQuem;pinta()}});
     document.querySelectorAll('[data-arg-pista]').forEach(function(b){b.onclick=function(){pi=+b.dataset.argPista;pinta()}});
-    $('#argRegistrar').onclick=function(){argumentos[cap]={quem:quem,pista:L[pi]};depois()};
+    ligarArquivo(function(){telaArgumento(cap,depois)});
+    $('#argRegistrar').onclick=function(){argumentos[cap]={quem:quem,pista:L[pi],posto:cap===4};salvarLivro();depois()};
     $('#irAposta').onclick=function(){depois()};
     $('#fecho').scrollTop=0}
   pinta()}
@@ -3541,23 +3876,29 @@ function resumoPartida(){
   [1,2,3,4,5,6,'final'].forEach(function(c){(respostas[c]||[]).forEach(function(r){tot+=pontosDe(r);max+=4*(PESO[r.tipo]||1);if(r.confianca==='certeza'){certezas++;if(r.certa)certezasCertas++}})});
   var imp=IMPOSTOR_R2[P_R2],faro=0,primeiro=null;
   Object.keys(apostas).forEach(function(c){var a=apostas[c];if(!a||a.confianca!=='certeza')return;
-    var quem=a.personagem||(a.numero?Object.keys(SLOT_DE).filter(function(id){return SLOT_DE[id]===a.numero})[0]:null);
+    var quem=a.personagem||(a.numero?idDoSlot(a.numero):null);
     if(a.personagem==='voz')quem='acompanhante';
     if(quem===imp){faro++;if(primeiro===null||+c<primeiro)primeiro=+c}else if(quem)faro--});
-  var args=Object.keys(argumentos).map(function(c){return {cap:+c,a:argumentos[c],p:pontosArgumento(argumentos[c])}}),
+  var ja={};
+  var args=Object.keys(argumentos).map(function(c){
+    var a=argumentos[c],ch=a.quem+'|'+(a.pista&&a.pista.origem),p=pontosArgumento(a);
+    if(p>0&&ja[ch])p=0;
+    ja[ch]=true;
+    return {cap:+c,a:a,p:p}
+  }),
       argVal=args.filter(function(x){return x.p>0}).length,argPts=args.reduce(function(s,x){return s+x.p},0),argImp=args.some(function(x){return x.p<0});
   var falso=FALSO_R2[P_R2].indexOf(EU_PAPEL)>=0,defendeu=args.some(function(x){return x.a.quem===EU_PAPEL&&x.p>0}),sob=falso&&defendeu;
   var rf=respostas.final||[],r5=respostas[5]||[],r6=respostas[6]||[];
-  var ac5=r5.filter(function(r){return r.certa}).length,c6cad=r6[2]&&r6[2].certa,impCerto=rf[0]&&rf[0].certa;
+  var ac5=r5.filter(function(r){return r.certa}).length,c6cad=r6[2]&&r6[2].certa,impCerto=rf[0]&&rf[0].certa&&rf[0].sustentada;
   var titulos=[];
   if(primeiro!==null)titulos.push(['Faro','Você apostou certo, com certeza, já no Capítulo '+primeiro+'.']);
   if(argVal>=2)titulos.push(['Método','Você fez '+argVal+' argumentos de exclusão válidos.']);
   if(ac5>=2)titulos.push(['Escuta','Você acertou o que se ouviu no escuro.']);
-  if(rf[1]&&rf[1].certa&&r6[1]&&r6[1].certa)titulos.push(['Coração','Você acertou quem parecia culpado e quem ajudou.']);
+  if(rf[1]&&rf[1].certa&&rf[1].sustentada&&r6[1]&&r6[1].certa)titulos.push(['Coração','Você acertou quem parecia culpado e quem ajudou.']);
   if(sob)titulos.push(['Sob suspeita','O seu personagem era o falso culpado, e você defendeu a inocência dele com um argumento válido. +2.']);
   var conf={faro:primeiro!==null&&primeiro<=5,metodo:argVal>=2&&!argImp,escuta:ac5>=2,caderno:!!(c6cad&&impCerto)};
   var treino=(certezas>=3&&certezasCertas/certezas>=0.6)?'calibração: as suas certezas foram certeiras':(argVal>=2?'exclusão: você tirou inocentes do relógio com razões':'atenção: guardar o que foi dito e o que se ouviu');
-  if(!max)max=68;   /* referência do cânone: 68 nas 20 perguntas */
+  max=68;   /* referência do cânone: 68 nas 20 perguntas */
   var final=tot+argPts+(sob?2:0);
   return {tot:tot,max:max,final:final,certezas:certezas,certezasCertas:certezasCertas,faro:faro,primeiro:primeiro,args:args,argVal:argVal,argPts:argPts,sob:sob,titulos:titulos,confirmado:ESTILO?conf[ESTILO]:null,treino:treino}}
 /* código de faro: só números, lidos e escritos no aparelho. Formato FARO-XXXXX-XXXXX (base 32 sem letras ambíguas). */
@@ -3640,6 +3981,11 @@ function comecarCapitulo(n){
   if(n===1&&!estiloVisto){var qe=Q.get('estilo');
     if(Q.get('teste')!=='1'||qe==='tela'){telaEstilo(function(){comecarCapitulo(1)});return}
     estiloVisto=true;if(ESTILOS[qe])ESTILO=qe;if(Q.get('faro'))FARO_ANT=lerCodigoFaro(Q.get('faro'))}
+  if(n>=2&&!encontroFeito&&FUNCIONARIOS.length){
+    // Se o capítulo foi encerrado antes da junção, preservar o limite da conversa.
+    if(SOU_FUNC)grupoVisivelDesde=grupo.length;
+    encontroFeito=true;foraDoGrupo={};verServ=false;pintarGrupo();pintarListaPriv();
+  }
   capitulo=n;var c=CAPITULOS[n];relogioParado=false;$('#tempo').classList.remove('parado');
   $('#capNum').textContent=c.n;$('#capNome').textContent=c.nome;
   var teste=Q.get('teste')==='1',escala=teste?0.12:1;
@@ -3759,7 +4105,7 @@ function paginasDoFarol(){
   if(FUNCIONARIOS.length)noite.push('Chamei a Casa da Costa. O pessoal do serviço passou a noite lá. Perguntei se os convocados chegaram bem.');
   else noite.push('Luz na ala de serviço da Casa da Costa desde a tarde. Chamei a casa pelo rádio.');
   noite.push('19h40 — A ponte caiu com a cheia. Avisei a casa: ninguém sobe nem desce até de manhã.');
-  var apagao=['21h29 — Apagou a costa inteira, da vila ao cabo.','Seis clarões até a luz voltar.'];
+  var apagao=['O relato do rádio foi lido desta página.','21h29 — Apagou a costa inteira, da vila ao cabo.','Seis clarões até a luz voltar.'];
   /* 02/10: no livro, a ficha vira o nome do personagem, nunca "você" */
   var D=C5_R2[P_R2];if(D&&D.farol)apagao.push(D.farol.replace(/\{([A-Za-z]+)\}/g,function(m,k){var id=ALIAS_R2[k.toLowerCase()];if(!id)return m;var a=NOMES[id][0];if(k.charAt(0)!==k.charAt(0).toLowerCase())a=a.toUpperCase();return a+' '+NOMES[id][1]}));
   apagao.push('21h31 — Voltou tudo junto. Avisei a casa.');
@@ -3786,7 +4132,7 @@ function abrirBandeja(){
 function abrirMaquete(){
   var t=$('#telaRA');
   if(!t.querySelector('iframe[data-peca="maquete"]')){var f=document.createElement('iframe');f.dataset.peca='maquete';f.title='A maquete da casa';f.allow='xr-spatial-tracking; camera; gyroscope; accelerometer; fullscreen';
-    f.src='maquete/?demo=solo&embed=1&partida='+encodeURIComponent(PARTIDA)+'&jogador='+encodeURIComponent(EU)+((new URLSearchParams(location.search)).get('teste')==='1'?'&teste=1':'');t.appendChild(f)}
+    f.src='maquete/?v=20261217&demo=solo&embed=1&partida='+encodeURIComponent(PARTIDA)+'&jogador='+encodeURIComponent(EU)+(Q.get('teste')==='1'?'&teste=1':'');t.appendChild(f)}
   mostrarPeca('maquete');
 }
 $('#sairRA').onclick=function(){$('#telaRA').hidden=true};
@@ -4028,7 +4374,7 @@ function mpRecebeMsgs(lista){lista.sort(function(a,b){return (a.ms||0)-(b.ms||0)
   /* o que chegou antes desta página abrir ficou para trás (recarga) */
   if(m.de===mpUid||(m.ms||0)<mpInicio-3000)return;
   var de=m.slot;if(!de||!HUM_SLOT[de]||de===EU)return;
-  var b={de:de,h:hora()};if(m.txt)b.txt=m.txt;if(m.anexo){b.anexo=m.anexo;if(m.img)b.img=m.img}
+  var b={de:de,h:hora(),escolhida:true};if(m.txt)b.txt=textoCasa(m.txt);if(m.anexo){b.anexo=textoCasa(m.anexo);if(m.img)b.img=m.img}
   if(m.para==='grupo'){grupo.push(b);pintarGrupo();if(aba!=='grupo')document.querySelector('[data-aba="grupo"]').classList.add('glow');
     /* a resposta do sistema a uma frase pronta sai igual em todos os celulares */
     if(m.txt&&ROTEIROS[capitulo]&&m.cap===capitulo)responder(m.txt,null,de)}
@@ -4064,15 +4410,17 @@ function mpChecar(room,players){if(!MP||!room||!room.oi)return;
 /* Quem ainda estava no capítulo quando o Mestre avançou: fecha o que ficou aberto. */
 function mpEncerrarLocal(){
   if(timerDebate){clearInterval(timerDebate);timerDebate=null}
+  if(escuroAtivo)escuroAcaba();
   if(capitulo>=1&&capitulo<=6&&!capituloFechado[capitulo]){capituloFechado[capitulo]=true;roteiroTimers.forEach(clearTimeout);roteiroTimers=[];portaoAtivo=null;relogioParado=true}
   if(capitulo>=1&&capitulo<=6&&!apostas[capitulo])apostas[capitulo]={modo:votoPers?'personagem':(votoEm?'numero':null),numero:votoEm,personagem:votoPers,confianca:apostaConf};
   /* janelas que ficaram na fila do capítulo anterior (a do fim do capítulo abriria o debate por cima) */
   $('#janela').hidden=true;filaJanelas=[];
-  $('#telaRA').hidden=true;var d=$('#fecho');try{d.close()}catch(e){d.removeAttribute('open')}}
+  salvarLivro();$('#telaRA').hidden=true;var d=$('#fecho');try{d.close()}catch(e){d.removeAttribute('open')}}
 function mpAplicarCap(cap){var n=cap.n;mpCapAplicado=n;mpEsperando=null;mpFaixa(null);
   setTimeout(function(){
     if(capitulo===0&&!mpPassouPrologo){mpRetomar(n);return}
     mpEncerrarLocal();
+
     if(n===7){iniciarFinal();return}
     irPara('grupo');comecarCapitulo(n)},Math.max(0,(cap.t0Ms||0)-Date.now()))}
 /* Ainda no prólogo quando a mesa seguiu (o Mestre avançou), ou de volta depois de
@@ -4080,11 +4428,16 @@ function mpAplicarCap(cap){var n=cap.n;mpCapAplicado=n;mpEsperando=null;mpFaixa(
 function mpRetomar(n){var ab=$('#abertura');if(ab){ab.remove();try{video.pause()}catch(e){}}
   $('#janela').hidden=true;filaJanelas=[];
   ['grupo','privadas','suspeitos'].forEach(liberarAba);comunicacaoAberta=true;estiloVisto=true;mpPassouPrologo=true;
+  if(n>=2&&SOU_FUNC)grupoVisivelDesde=grupo.length;
+  if(livroCasa.fontes.postos&&!fotografou('Planta dos postos'))INVENTARIO.push({ico:'🗺️',nome:'Planta dos postos',desc:'Tempos a passo',img:plantaPostosSVG()});
+  if(livroCasa.fontes.farol)peca('farol').tranca=false;
+  if(livroCasa.fontes.caderno)peca('quarto').tranca=false;
+  pintarPecas();
   if(n===7){capitulo=6;iniciarFinal()}else{irPara('grupo');comecarCapitulo(n)}
-  janela('A MESA SEGUIU',n===1&&mpCapAplicado===1?'O Mestre abriu o Capítulo 1. O prólogo fica para outra vez; a maquete continua na aba RA.':'Você voltou à mesa no meio da partida. O jogo retoma no '+(n===7?'fim':'Capítulo '+n)+'. O que foi feito antes desta volta não ficou neste aparelho.')}
+  janela('A MESA SEGUIU',n===1&&mpCapAplicado===1?'O Mestre abriu o Capítulo 1. O prólogo fica para outra vez; a maquete continua na aba RA.':'Você voltou à mesa no meio da partida. O jogo retoma no '+(n===7?'fim':'Capítulo '+n)+'. Notas e marcos salvos nesta aba foram recuperados. Registros que não chegaram podem ser consultados no arquivo da Casa.')}
 function mpFimDaPartida(R){if(mpFinalizado)return;mpFinalizado=true;
   var rf=respostas.final||[],r5=respostas[5]||[],r6=respostas[6]||[];
-  mpMeuResumo={papel:EU_PAPEL,final:R.final,primeiro:R.primeiro,argVal:R.argVal,ac5:r5.filter(function(r){return r.certa}).length,coracao:!!(rf[1]&&rf[1].certa&&r6[1]&&r6[1].certa),sob:!!R.sob};
+  mpMeuResumo={papel:EU_PAPEL,final:R.final,primeiro:R.primeiro,argVal:R.argVal,ac5:r5.filter(function(r){return r.certa}).length,coracao:!!(rf[1]&&rf[1].certa&&rf[1].sustentada&&r6[1]&&r6[1].certa),sob:!!R.sob};
   mpSala().atualizarEu({resumo:mpMeuResumo,etapa:7});mpPintarPlacar()}
 /* Decisão 6: ranking por pontos; cada título vai para quem foi melhor naquilo; empate divide. */
 function mpPintarPlacar(){var el=$('#mpPlacar');if(!el)return;var S=mpSala(),room=S.sala,hum=mpHumanos(room,S.jogadores);
@@ -4165,9 +4518,14 @@ if(GRUPO&&!MP)window.DragonSalaAntesDeIniciar=function(ctx){var ps=(ctx.players|
      if(N===12&&MED_P.indexOf(p)>=0)ordem.push('medico');
      var esc=mist(ordem.slice(0,N));if(esc.length<N)throw new Error('Sem lugar para todos nesta partida.');
      var papeis={};mist(ps).forEach(function(pl,i){papeis[pl.id]=esc[i]}); */
+  var rever=Q.get('reabrir')==='1'&&lerCasa('mesaAnterior',true);
+  if(rever){
+    if(rever.n!==N)throw new Error('Esta ocorrência precisa dos mesmos '+rever.n+' lugares. Abra uma nova investigação para mudar o tamanho da mesa.');
+    semente=rever.semente;r=gerador(semente+'|sala');
+  }
   var CF=faixaDe(N);
   var bolsa=Object.keys(PARTIDAS_R2).map(Number).filter(function(k){return nucleoDe(k).length<=CF&&CF-(IMPOSTOR_R2[k]==='acompanhante'?0:1)-(k===5?1:0)>=N});
-  var p=bolsa[Math.floor(r()*bolsa.length)];
+  var p=rever?rever.p:sortearCaso(bolsa,semente,true);
   function ok(id){return !papelProibido(p,id)}
   var nuc=nucleoDe(p),cabeF=CF-nuc.length,pool=mist(EXTRAS_IDS.filter(function(id){return nuc.indexOf(id)<0})).slice(0,Math.max(0,cabeF));
   var chave=[AJUDANTE_R2[p]].concat(FALSO_R2[p]).filter(function(id,i,a){return nuc.indexOf(id)>=0&&ok(id)&&a.indexOf(id)===i});
@@ -4175,6 +4533,8 @@ if(GRUPO&&!MP)window.DragonSalaAntesDeIniciar=function(ctx){var ps=(ctx.players|
   var esc=chave.concat(resto).slice(0,N);if(esc.length<N)throw new Error('Sem lugar para todos nesta partida.');
   var papeis={},formas={};mist(ps).forEach(function(pl,i){papeis[pl.id]=esc[i];if(pl.forma==='f'||pl.forma==='m')formas[esc[i]]=pl.forma});
   /* 11/10: a forma de cada humano (Bem-vindo/Bem-vinda) vai com o sorteio; "tanto faz" fica de fora e sai da semente */
+  if(rever)formas=rever.formas||{};
+  gravarCasa('mesaAnterior',{p:p,semente:semente,n:N,formas:formas},true);
   return {oi:{p:p,partida:semente,humanos:N,papeis:papeis,formas:formas,teste:Q.get('teste')==='1'}}};
 /* A entrada da mesa (firebase-room.js) só entra depois da abertura (03/10, Mario): som → vídeo
    → Abrir / Entrar. Na página da partida (depois do sorteio), entra direto e o prólogo começa. */
@@ -4192,6 +4552,7 @@ if(MP&&MPCFG.mestre){var bS=document.createElement('button');bS.type='button';bS
   document.head.insertAdjacentHTML('beforeend','<style>.btn-menu-mestre{height:36px;min-height:36px;padding:0 14px;margin-right:4px;border-radius:100px;border:1px solid rgba(127,212,255,.5);background:rgba(5,7,12,.82);color:#7fd4ff;font:700 clamp(12px,3vw,15px) var(--sans);letter-spacing:.04em;text-transform:none;cursor:pointer}</style>');
   bS.onclick=function(){var f=document.getElementById('dragonSalaBtn');if(f)f.click()};
   var hud=document.querySelector('.topbar .hud');if(hud)hud.insertBefore(bS,hud.firstChild)}
+iniciarLivroCasa();
 if(MP){oiCarregarSala();inicioDoJogo()}
 /* teste (?teste=1): ganchos para o teste automático da mesa em grupo */
 if(MP&&Q.get('teste')==='1')window.__oiMP={estado:function(){return {papel:EU_PAPEL,eu:EU,P:P_R2,slots:JSON.stringify(SLOT_DE),hum:Object.keys(MP_HUM).join(','),ligado:mpLigado,capitulo:capitulo,fechado:!!capituloFechado[capitulo],faixa:($('#mpFaixa')||{}).textContent||''}},
@@ -4208,7 +4569,7 @@ window.addEventListener('mosaico-room-ready',function(e){var d=e.detail||{};if(!
   var hum=Object.keys(oi.papeis).map(function(k){return oi.papeis[k]});
   try{sessionStorage.setItem('oi:mp:'+d.code,JSON.stringify({p:oi.p,partida:oi.partida,humanos:oi.humanos,papel:papel,hum:hum,formas:oi.formas||{},mestre:d.role==='master'}))}
   catch(er){janela('NAVEGADOR','Este navegador não deixa o jogo guardar a partida (modo privado?). Abra em uma aba comum.');return}
-  location.replace(location.pathname+'?sala='+d.code+'&mp=1'+(oi.teste?'&teste=1':''))});
+  location.replace(location.pathname+'?sala='+d.code+'&mp=1'+(ENSAIO_LOCAL&&oi.teste?'&teste=1':''))});
 
 if(Q.get('teste')==='1')window.__oiMesa={P:function(){return P_R2},papel:function(){return EU_PAPEL},casa:function(){return CASA},
   comecar:function(n){comecarCapitulo(n)},fim:function(){fimDoCapitulo()},final:function(){iniciarFinal()},
@@ -4225,7 +4586,7 @@ if(Q.get('teste')==='1')window.__oiMesa={P:function(){return P_R2},papel:functio
   dumpVaria:function(){var o=[];[1,2,3,4,5,6].forEach(function(c){var R=ROTEIROS[c];if(!R)return;(R.roteiro||[]).forEach(function(ev){if(typeof ev[2]!=='string')return;var v=variaEvento(ev);if(v!==ev[2])o.push(c+'@'+ev[0]+' ['+ev[1]+']\n  - '+ev[2].replace(/<[^>]+>/g,'')+'\n  + '+v.replace(/<[^>]+>/g,''))})});return o},
   telaArg:function(c){var d=$('#fecho');try{d.showModal()}catch(e){d.setAttribute('open','')}telaArgumento(c,function(){})},placar:function(){var d=$('#fecho');try{d.showModal()}catch(e){d.setAttribute('open','')}pintarPlacar()},
   resumo:function(){return resumoPartida()},codigo:function(){return escreverCodigoFaro(resumoPartida())},lerCodigo:function(c){return lerCodigoFaro(c)},
-  argumentar:function(cap,quem,i){var L=pistasVistas(cap);argumentos[cap]={quem:quem,pista:L[i]};return {pista:L[i]&&T(L[i].txt),pontos:pontosArgumento(argumentos[cap])}},pistas:function(cap){return pistasVistas(cap).map(function(p){return [p.ids.join('+'),T(p.txt)]})},
+  argumentar:function(cap,quem,i){var L=pistasVistas(cap);argumentos[cap]={quem:quem,pista:L[i],posto:cap===4};return {pista:L[i]&&T(L[i].txt),pontos:pontosArgumento(argumentos[cap])}},pistas:function(cap){return pistasVistas(cap).map(function(p){return [p.ids.join('+'),T(p.txt)]})},
   tipo:function(id){return tipoDe(id)},varia:function(ev){return variaEvento(ev)},falas:function(){return (window.OI_FALAS||[]).length},
   roteiro:function(n){return ROTEIROS[n]?ROTEIROS[n].roteiro.map(function(e){return [e[0],e[1],typeof e[2]==='string'?limpo(e[2]):e[2]]}):null},
   perguntas:function(n){return ROTEIROS[n]?ROTEIROS[n].perguntas():null},inventario:function(){return INVENTARIO.map(function(i){return i.nome})},

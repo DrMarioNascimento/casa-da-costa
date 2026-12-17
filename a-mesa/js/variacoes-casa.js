@@ -44,7 +44,7 @@
   /* ── carregar o arquivo das variações e pôr o elenco de 15 no jogo ── */
   var NA_MESA = !/\/solo\//.test(location.pathname); /* a Mesa carrega este arquivo antes do script principal: STATE ainda não existe */
   function carregarArquivo(prefixo) {
-    return fetch((prefixo || "") + "casos/casa-da-costa-variacoes.json?v=" + (global.MOSAICO_VERSAO || "20261011-t4"))
+    return fetch((prefixo || "") + "casos/casa-da-costa-variacoes.json?v=" + (global.MOSAICO_VERSAO || "20261217"))
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (v) { VAR = v; return v; });
   }
@@ -67,7 +67,7 @@
 
   /* ── a escolha da variação e do elenco (no aparelho do Mestre, ao Iniciar) ── */
   function lerUso() { try { return JSON.parse(localStorage.getItem(CHAVE_USO) || "{}") || {}; } catch (e) { return {}; } }
-  function marcarUso(id) { var u = lerUso(); u[id] = (u[id] || 0) + 1; try { localStorage.setItem(CHAVE_USO, JSON.stringify(u)); } catch (e) {} }
+  function marcarUso(id) { var u = lerUso(); u[id] = (u[id] || 0) + 1; try { localStorage.setItem(CHAVE_USO, JSON.stringify(u)); localStorage.setItem("casa:ultimo:"+(NA_MESA?"mesa":"solo"),id); } catch (e) {} }
   /* preferida: a variação reservada quando o Mestre abriu a sala (o sorteio dos personagens já a evitou);
      vale se quem acobertou continuar fora das mãos humanas — senão, a menos jogada entre as válidas */
   function escolher(codigo, humanos, preferida) {
@@ -79,6 +79,9 @@
     var vid;
     if (preferida && validas.indexOf(preferida) >= 0) vid = preferida;
     else {
+      let anterior;
+      try { anterior=localStorage.getItem('casa:ultimo:'+ (NA_MESA?'mesa':'solo')); } catch(e) {}
+      if(validas.length>1)validas=validas.filter(x=>x!==anterior);
       var menor = Math.min.apply(null, validas.map(function (id) { return uso[id] || 0; }));
       vid = mist(validas.filter(function (id) { return (uso[id] || 0) === menor; }), r)[0];
     }
@@ -189,13 +192,15 @@
     c.roteiros = {};
     Object.keys(v.roteiros).forEach(function (id) { if (casa.indexOf(id) >= 0) c.roteiros[id] = roteiro(id, resolverTudo(v.roteiros[id]), codigo); });
     c.variacao = { id: vid, resp: v.resp, casa: casa.slice() };
-    return c;
+    return global.CriteriosCasa.preparar(c);
   }
   function aplicar(vid, casa, formas, codigo) {
     var jogados = (global.STATE && STATE.jogadores || []).map(function (j) { return j && j.personagem; }).filter(Boolean);
     var c = montar(BASE, vid, casa, formas, codigo, jogados); if (!c) return false;
     APLICADA = vid + "|" + casa.join(",");
     global.aplicarCaso(c);
+    const eu=global.STATE?.eu?.id;
+    if(eu) global.CriteriosCasa.iniciar('mesa',vid,eu,codigo+'|'+(STATE.doc?.partidaId||STATE.partidaId));
     return true;
   }
   function formasDaMesa(casa, codigo) {
@@ -227,8 +232,9 @@
   global.CasaVariacoesSolo = {
     _caso: null,
     preparar: function (base, vidGuardada) {
-      return carregarArquivo("./").then(function () {
+      return carregarArquivo("../a-mesa/").then(function () {
         var cod = "solo-" + (vidGuardada || Date.now().toString(36));
+        if (vidGuardada && !VAR.variacoes[vidGuardada]) throw new Error('O caso salvo não está disponível.');
         var esc = vidGuardada && VAR.variacoes[vidGuardada] ? { variacaoId: vidGuardada } : escolher(cod, []);
         if (!esc) return null;
         if (!vidGuardada) marcarUso(esc.variacaoId);
@@ -266,7 +272,7 @@
       if (VAR && d && d.variacaoId && Array.isArray(d.elencoCasa)) {
         var chave = d.variacaoId + "|" + d.elencoCasa.join(",");
         var formas = formasDaMesa(d.elencoCasa, codigoSala());
-        var chaveF = chave + "|" + JSON.stringify(formas);
+        var chaveF = [chave,JSON.stringify(formas),codigoSala(),STATE.eu?.id,d.partidaId].join("|");
         if (APLICADA_F !== chaveF) { aplicar(d.variacaoId, d.elencoCasa, formas, codigoSala()); APLICADA_F = chaveF; }
       }
     } catch (e) { console.error("variação da Casa", e); }

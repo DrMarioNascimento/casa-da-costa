@@ -91,10 +91,10 @@
       txt: "Em segredo, diga quem mais ajudou o seu Fragmento. Ninguém vê o seu voto.",
       quando: function () { return fase() === "cooperacao" && tela() === "cooperacao"; } },
     { id: "mercado", rot: "O Mercado",
-      txt: "Até 3 ações. Pista nova custa 4; repassada custa 2 e vem às cegas. Consignar é deixar uma pista sua no balaio: só recebe se alguém levar. Arriscar (3) fecha um campo da decisão antes da hora.",
+      txt: "Três ações. Uma pista nova custa 4 moedas e a repassada, 2. Confira fonte e horário. Se errar uma aposta, use uma ação e um registro para revê-la.",
       quando: function () { return fase() === "mercado" && tela() === "mercado"; } },
     { id: "deducao", rot: "A decisão",
-      txt: "Responda aos campos com o que os fatos permitem concluir e marque as pistas que usou. Depois de enviar, não dá para mudar.",
+      txt: "Abra os registros da mesa e os do seu arquivo. Cite duas ou três observações que sustentem sua conclusão antes de enviar.",
       quando: function () { return fase() === "deducao" && tela() === "deducao"; } }
   ];
 
@@ -121,10 +121,10 @@
       txt: "Toque em dois acontecimentos para trocá-los de lugar. A etapa avança quando todos estiverem na ordem em que aconteceram.",
       quando: function () { return fs() === "mosaico"; } },
     { id: "s-mercado", rot: "O Mercado",
-      txt: "Três ações. Cada arquivo lacrado é uma pista que você ainda não tem. Escolha a que mais ajuda a responder a sua pergunta.",
+      txt: "Registre sua primeira leitura. Há três consultas para verificar duas fontes independentes. A cópia de uma pista repete a origem.",
       quando: function () { return fs() === "mercado"; } },
     { id: "s-mapa", rot: "A planta",
-      txt: "A planta junta o que você achou. Quando os fatos fecharem, toque em Responder à pergunta.",
+      txt: "Abra o arquivo junto à planta, cite duas fontes e toque em Responder à pergunta.",
       quando: function () { return fs() === "map"; }, alvo: function () { return botaoSolo("Responder"); } },
     { id: "s-decisao", rot: "A decisão",
       txt: "Preencha os campos com o que os fatos permitem concluir. Depois de enviar, a resposta é comparada com o que de fato aconteceu.",
