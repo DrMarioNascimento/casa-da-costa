@@ -703,7 +703,7 @@
       "hora": "21h52",
       "momento": "depois da volta da luz",
       "outro": "21h30",
-      "marco": "21 minutos depois da volta da luz"
+      "marco": "21 minutos após o restabelecimento"
     }
   },
   "bio": {
@@ -827,7 +827,7 @@
       "3": [
         [
           "Examinar a cera do selo",
-          "No acesso, um fio azul ficou preso sobre a segunda camada de cera. A vistoria registrou essa camada intacta ao encerrar a visita.",
+          "Uma foto do encerramento da vistoria mostra a fita inteira sobre a camada final de cera no acesso. A ampliação permite ver o mesmo fio azul que ficou preso na metade rasgada.",
           "Procurar barro",
           "{pista} As marcas chamam a atenção, mas nenhuma traz a data da ruptura da fita."
         ],
@@ -839,7 +839,7 @@
         ],
         [
           "Ler o inventário das peças",
-          "O conjunto azul permaneceu íntegro até a baixa da vistoria. Uma hora depois, o leitor do acesso registrou a separação das metades.",
+          "A etiqueta azul A7 estava vinculada ao acesso, a verde B4 à caixa. Uma hora após a vistoria, o leitor do acesso registrou a separação das metades de A7.",
           "Consultar a nota da oficina",
           "A nota menciona uma troca no mesmo dia. O número pertence ao fecho da caixa de ferramentas."
         ],
@@ -931,7 +931,7 @@
       "7": [
         [
           "Inspecionar o verso",
-          "Uma seta a lápis sai da cruz e termina no desenho de uma orelha. A ponta coincide com a posição declarada.",
+          "A folha de acetato do desenhista traz uma pequena orelha. Alinhando as bordas, o centro da orelha coincide com a cruz e com as pegadas do ouvinte.",
           "Medir a distância à parede",
           "Uma parede próxima intensifica o som mesmo quando a fonte está mais longe."
         ],
@@ -969,13 +969,13 @@
         ],
         [
           "Cruzar a fita do sensor",
-          "O sensor da janela registrou um único corte de luz às {hora}. A ronda só chegou depois.",
+          "O sensor registrou uma interrupção do feixe às {hora}. O marcador acionado pela ronda ao avistar a passagem tem o mesmo horário.",
           "Contar o turno inteiro",
           "O horário de serviço abrange o apagão. As tarefas incluíam também outros cômodos."
         ],
         [
           "Sincronizar o clarão com o áudio",
-          "No trecho bruto aparece uma travessia, {marco}. A câmera é desligada em seguida.",
+          "No trecho bruto aparece uma travessia, {marco} do fornecimento de energia. A câmera é desligada em seguida.",
           "Manter uma pessoa no quadro",
           "Uma pessoa parada projeta sombra parecida. Na sequência original a sombra atravessa o vidro."
         ]
@@ -1041,7 +1041,7 @@
         ],
         [
           "Ouvir quem voltou pela chave",
-          "“Saí por último. Voltei uma hora depois e ainda estava tudo liso. Só vi o anel na manhã seguinte.”",
+          "“Saí por último. Uma hora depois voltei e conferi a cera. Já estava dura e lisa, sem marca. Só vi o anel na manhã seguinte.”",
           "Ouvir o fornecedor",
           "“Essa cera endurece depressa.” Ele descreve a fórmula nova. A lata usada era da anterior."
         ],
@@ -1277,7 +1277,7 @@
         ],
         [
           "Ouvir quem ficou na divisória",
-          "“Reconheci as vozes do corredor e da escada. Quando falaram no pátio, só ouvi vento.”",
+          "“Atrás da divisória, repeti palavra por palavra o que ouvi aos 5 e aos 15 segundos. Aos 10 só ouvi vento.”",
           "Perguntar a quem falava fora",
           "“Ouvi minha própria voz voltando.” A parede do pátio também produz eco."
         ],
