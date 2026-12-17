@@ -745,6 +745,26 @@ function relogioAta(){
  },250);
 }
 
+// Esta leitura é individual. A ata de terceiros e as mensagens da mesa ficam de fora.
+function passosDaNoite(acertos,total){
+ const passos=[];
+ if(ata.assinada){
+  passos.push({titulo:"Primeira leitura",texto:ata.hipotese});
+  passos.push({titulo:"Interpretação alternativa",texto:ata.rival+" · Prova que você pediu para conferir — "+ata.teste});
+ }
+ if(ata.margem){
+  const [,id,esperada]=PONTOS[partida][ata.ponto||0];
+  passos.push({titulo:"Segunda leitura · "+banco()[id].t,texto:ata.margem+". "+
+   (ata.margem===MARGEM[esperada]?"Sua leitura respeitou o alcance do trecho.":"Releia o trecho e compare com a frase da ata. O que ele permite afirmar?")});
+ }
+ if(!consultas)passos.push({titulo:"Retorno ao dossiê",texto:"Você usou a consulta de revisão enquanto o tempo da decisão continuava correndo."});
+ const citadas=[respostas.origemA,respostas.origemB].filter(x=>banco()[x]).map(x=>banco()[x].t);
+ passos.push({titulo:respostas.revisao||"Posição final em aberto",texto:(citadas.length?"Registros citados — "+citadas.join(" e ")+". ":"Você não citou registros. ")+
+   (fontesValidas()?"Duas origens pertinentes sustentam o confronto.":"Confira a posição final e se os registros têm origens diferentes e pertinentes à pergunta.")});
+ passos.push({titulo:"Fechamento do dossiê",reflexao:true,texto:"Você acertou "+acertos+" de "+total+" campos. "+
+  (acertos===total&&fontesValidas()?"Que pista faria você reconsiderar a conclusão?":"Volte à hipótese inicial. Que detalhe distinguiria as duas leituras?")});
+ return passos;
+}
 function finalizar(){
  clearInterval(timer);
  if(fase!=="resultado")fecharModulo();
@@ -758,6 +778,8 @@ function finalizar(){
  fase="resultado";salvar();
  app().innerHTML=`<main class="stage shell"><section class="result"><span class="eyebrow">Fechamento do dossiê</span>`+
   `<h2>${esc(p.titulo)}</h2><div class="big">${acertos}/${total}</div>`+
+  (typeof window.MosaicoCaso?.abrirBalanco==="function"&&(!SALA?.role||["master","guest","player"].includes(SALA.role))?
+    '<button type="button" class="btn btn-ghost" id="balancoNoite">Minha investigação</button>':"")+
   formularioAta()+`<p>Decisão · ${esc(respostas.revisao||"Sem parecer final")}</p><p>${[respostas.origemA,respostas.origemB].filter(x=>banco()[x]).map(x=>esc(banco()[x].t+" · "+(ata[x]||"Visto no aparelho"))).join(" / ")}</p>`+
   `<h3>${fontesValidas()&&acertos===total?"Conclusão com dois registros pertinentes":fontesValidas()?"Fontes pertinentes. Reveja os campos da conclusão.":"Ata em aberto. Faltam duas origens pertinentes ou a posição final."}</h3>`+
   CriteriosCasa.fecho()+`<p class="muted">Reconstituição da casa</p>`+
@@ -768,6 +790,8 @@ function finalizar(){
   `<div class="quote">A verdade não mudou. Mudou a pergunta — e, com ela, o que precisava ser demonstrado.</div>`+
   `<div class="toolbar"><button class="btn btn-gold" id="outra">${ONLINE?"Voltar à entrada":"Outra pergunta sobre esta noite"}</button><button class="btn btn-ghost" id="rever">Rever dossiê</button></div></section></main>`;
  $("#outra").onclick=()=>{if(ONLINE){location.reload();return;}ata={};consultas=1;inicioTurno=0;partida=ONLINE&&valida(SALA.roomData?.partidaId)?SALA.roomData.partidaId:proxima();fase="inicio";dossie=[];tercos=[[],[],[]];aberto=1;modsFeitos=[];respostas={};salvar();render()};
+ const balanco=$("#balancoNoite");
+ if(balanco)balanco.onclick=()=>window.MosaicoCaso.abrirBalanco(passosDaNoite(acertos,total));
  $("#rever").onclick=()=>{estudo=true;renderDossie()};
 }
 

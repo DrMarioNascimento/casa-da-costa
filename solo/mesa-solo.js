@@ -504,6 +504,29 @@ function apuracao(){let vis=state.apuracaoEtapa;let cols=CATEGORIAS_SOLO.map((c,
 /* A figura do pódio sai do elenco do caso, como na Mesa: quem joga o Solo é
    o Investigador. Antes o degrau só tinha o número (Mario, 18/09/2026). */
 function avatarSolo(){const e=((state.caso&&state.caso.elenco)||[]).find(x=>x.id==='investigador');return (e&&e.av)||'🔎';}
+function balancoSolo(){
+ if(state.phase!=='result'||state.resultadoVista!=='podio')return;
+ const p=state.caso.partidas[state.key],d=DILEMAS[state.key],eventos=[];
+ const abriu=state.mercadoEscolhas||[],citadas=fontesSolo();
+ if(state.hipoteseInicial!=null)eventos.push({titulo:'Primeira hipótese · Mercado',texto:d[state.hipoteseInicial]});
+ if(abriu.length){
+   const lista=abriu.map(id=>id==='copia'?fonteSolo(d[1])+' (segunda via)':fonteSolo(id));
+   const repetiu=abriu.includes('copia')&&abriu.includes(d[1]);
+   eventos.push({titulo:'Documentos consultados',texto:lista.join(' · ')+(repetiu?'. A segunda via e o original contam como uma única origem.':'')});
+ }
+ if(state.leituraFinal!=null)eventos.push({titulo:state.hipoteseInicial===state.leituraFinal?'Hipótese mantida':'Hipótese revista',texto:d[state.leituraFinal]});
+ else if(state.relogios.mercado?.esgotado)eventos.push({titulo:'Mercado',texto:'O prazo terminou antes de você registrar sua conclusão.'});
+ eventos.push({titulo:'Arquivo de fechamento',texto:citadas.length?citadas.map(fonteSolo).join(' · '):'Nenhuma fonte citada na decisão.'});
+ const acertos=p.campos.filter(c=>CriteriosCasa.corresponde(state.answers[c.id],c.resposta)).length;
+ const expirada=state.relogios.decision?.esgotado;
+ eventos.push({titulo:expirada?'Decisão fora do prazo':'Decisão · '+acertos+' de '+p.campos.length+' acertos',
+   texto:expirada?'O tempo terminou e a decisão não pontuou.':'Sua resposta principal foi “'+(state.answers[p.principal]||'Em branco')+'”.'});
+ const compativel=CriteriosCasa.respostaSustentavel(state.key,state.caso,state.answers);
+ eventos.push({titulo:'Alcance da prova',reflexao:true,texto:compativel&&provaSolo()?
+   'A conclusão central encontra apoio nos registros que você confrontou.':
+   (compativel?'A conclusão central está correta, mas as fontes que você citou não bastam para comprová-la. ':'')+CriteriosCasa.objetivo(state.key,state.caso)});
+ window.MosaicoCaso?.abrirBalanco?.(eventos);
+}
 function podio(){let p=state.caso.partidas[state.key],rows=p.campos.map(f=>'<div class="relation pf-inset"><span class="k">'+esc(f.rotulo)+'</span><p style="margin:.35rem 0"><b>Sua resposta:</b> '+esc(state.answers[f.id])+'</p><p class="muted" style="margin:0"><b>Canônica:</b> '+esc(f.resposta)+'</p></div>').join('');
   let processo='';
   try{
@@ -512,7 +535,8 @@ function podio(){let p=state.caso.partidas[state.key],rows=p.campos.map(f=>'<div
       processo=window.MosaicoHipotesesCamada.htmlRelatorioProcesso(sc,{caso:'casa-da-costa'})||'';
     }
   }catch(err){}
-  return '<span class="k">DIÁRIO DA INVESTIGAÇÃO</span><h2>'+esc(p.titulo)+'</h2><div class="result pf-inset"><div class="score">'+totalSolo()+'</div><p class="muted">Pontuação total</p><p class="lead">'+esc(p.revelacao)+'</p></div>'+CriteriosCasa.fecho()+resumoMercado()+
+  const balanco=window.MosaicoCaso?.abrirBalanco?'<button type="button" class="btn" onclick="balancoSolo()">Minha investigação</button>':'';
+  return '<span class="k">DIÁRIO DA INVESTIGAÇÃO</span><h2>'+esc(p.titulo)+'</h2>'+balanco+'<div class="result pf-inset"><div class="score">'+totalSolo()+'</div><p class="muted">Pontuação total</p><p class="lead">'+esc(p.revelacao)+'</p></div>'+CriteriosCasa.fecho()+resumoMercado()+
     '<div class="relation pf-inset"><b>'+(provaSolo()?'Fontes pertinentes à pergunta':'Faltam registros que sustentem a conclusão')+'</b>'+provaSelecionada()+'<p>'+esc(CriteriosCasa.objetivo(state.key,state.caso))+'</p></div>'+processo+rows+'<div class="factbox pf-inset"><b>O que aconteceu</b><span>'+esc(state.caso.realidadeCanonica.sintese)+'</span></div><button class="btn" onclick="nextRun(false)">Reabrir este caso com outra pergunta</button><button class="btn ghost" onclick="nextRun(true)">Investigar outro caso</button>';
 }
 function result(){if(!state.pontuacao)prepararPontuacao();return state.resultadoVista==='podio'?podio():apuracao();}

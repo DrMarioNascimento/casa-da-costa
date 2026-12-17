@@ -247,18 +247,53 @@
     return CASO.variacao&&global.souMestreDaMesa?.() ?
       '<h3>Quando abrir outra sala nesta aba</h3><button class="btn btn-ambar" onclick="proximaCasa(true)">Reabrir este caso</button><button class="btn btn-frio" onclick="proximaCasa(false)">Investigar outro caso</button>':'';
   }
+  // A fase de resultado também é usada pelo painel compartilhado. Só a
+  // tela individual pode consultar a ata e as revisões da própria pessoa.
+  function participanteNoFim(){
+    if(STATE.tela!=='resultado'||STATE.doc?.fase!=='resultado'||!STATE.eu?.id)return null;
+    return STATE.jogadores.find(j=>j.id===STATE.eu.id);
+  }
+  function decisaoIndividual(eu){
+    return (STATE.v5?.deducoes||[]).find(d=>d.id===eu.id&&(!d.partidaId||d.partidaId===partidaId()));
+  }
+  global.balancoDaCasa=function(){
+    const eu=participanteNoFim();
+    if(!eu||encerramentoPendente())return;
+    const p=partida(),d=decisaoIndividual(eu);
+    const eventos=[{titulo:'Pergunta da mesa',texto:p.pergunta}];
+    for(const c of p.campos){
+      const r=eu.revisoesCasa?.[c.id],a=eu.travados?.[c.id];
+      if(r)eventos.push({titulo:'Aposta revista · '+c.rotulo,texto:'Você reabriu a resposta “'+r.anterior+'” após consultar “'+CriteriosCasa.origem(r.fonte,CASO)+'”.'+(d?.[c.id]?' Na decisão, registrou “'+d[c.id]+'”.':'')});
+      else if(a)eventos.push({titulo:'Aposta do Mercado · '+c.rotulo,texto:'Você antecipou “'+a.resposta+'”. '+(a.ok?'A resposta corresponde ao registro.':'A resposta diverge do registro.')});
+    }
+    if(d){
+      const fontes=citaveis(eu).filter(f=>Array.isArray(d.pistasUsadas)&&d.pistasUsadas.includes(f.id));
+      const certos=p.campos.filter(c=>CriteriosCasa.corresponde(d[c.id],c.resposta)).length;
+      eventos.push({titulo:'Fontes citadas',texto:fontes.length?fontes.map(f=>CriteriosCasa.origem(f.frag,CASO)).join(' · '):'Você enviou a decisão sem citar registros.'});
+      eventos.push({titulo:'Decisão · '+certos+' de '+p.campos.length+' acertos',texto:'Sua resposta principal foi “'+(d[p.principal]||'Em branco')+'”.'});
+      const conclusao=CriteriosCasa.respostaSustentavel(partidaId(),CASO,d);
+      eventos.push({titulo:'Alcance da prova',reflexao:true,texto:sustenta(d).sustentada?
+        'Você sustentou a conclusão central com registros pertinentes.':
+        (conclusao?'Você acertou a conclusão central, mas as fontes citadas ainda não a demonstram. ':'Reveja o que é possível concluir a partir das fontes. ')+CriteriosCasa.objetivo(partidaId(),CASO)});
+    }else eventos.push({titulo:'Decisão',texto:'Não há uma decisão sua disponível nesta rodada.'});
+    global.MosaicoCaso?.abrirBalanco?.(eventos);
+  };
   var telaResultadoBase=global.telaResultado;
   global.telaResultado=function(){
     var etapa=etapaRevelacao(),p=partida(),rev=CASO.revelacaoFinal||{};
     if(encerramentoPendente())return '<span class="eyebrow">Encerramento da noite</span><h2>A CASA ESTÁ OUVINDO...</h2><p class="lead">As decisões foram registradas. Escute a história antes de a verdade ser revelada.</p><div class="card" style="text-align:center"><span class="cronometro-dourado">A revelação começará ao final da narração.</span></div>';
+    const eu=participanteNoFim();
+    if(eu)CriteriosCasa.iniciar('mesa',CASO.variacao?.id||'base',eu.id,(STATE.eu.codigo||STATE.mesa?.codigo||'solo')+'|'+partidaId());
+    const balanco=eu&&global.MosaicoCaso?.abrirBalanco?'<button class="btn btn-frio" type="button" onclick="balancoDaCasa()">Minha investigação</button>':'';
+    const fecho=eu?CriteriosCasa.fecho():'';
     if(etapa===0){
       var campos=p.campos.map(function(c){return '<div class="card"><b>'+escLocal(c.rotulo)+'</b>'+escLocal(c.resposta)+'</div>';}).join('');
-      var deducao=(STATE.v5?.deducoes||[]).find(x=>x.id===STATE.eu?.id);
+      var deducao=eu&&decisaoIndividual(eu);
       var fundamento=deducao?'<div class="card"><b>'+(sustenta(deducao).sustentada?'Fontes pertinentes à pergunta':'Reveja a conclusão e o vínculo entre as fontes')+'</b><p>'+escLocal(CriteriosCasa.objetivo(partidaId(),CASO))+'</p></div>':'';
       var contagem=partidaId()==='sete'?'<div class="card"><b>6 convocados pelo portão</b><p>Equipe da casa já presente antes das chegadas.</p><b>1 presença fora dessas listas</b><p>As xícaras sugerem uso adicional. A reconstituição dos postos permite verificar o excedente.</p></div>':'';
-      return CriteriosCasa.fecho()+'<span class="eyebrow">Desfecho · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2><div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+fundamento+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
+      return '<span class="eyebrow">Desfecho · '+escLocal(p.natureza)+'</span><h2>'+escLocal(p.titulo)+'</h2>'+balanco+fecho+'<div class="pergunta-mae"><b>Pergunta respondida</b><p>'+escLocal(p.pergunta)+'</p></div>'+fundamento+contagem+'<p class="lead">'+escLocal(p.revelacao||rev.sintese||'')+'</p><div class="resolucao-dinamica">'+campos+'</div>';
     }
-    return telaResultadoBase()+CriteriosCasa.fecho()+escolhaRetorno();
+    return telaResultadoBase()+balanco+fecho+escolhaRetorno();
   };
 
   /* A pergunta fica visível também no telão e no Caso durante toda a partida.

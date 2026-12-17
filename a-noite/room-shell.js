@@ -114,8 +114,9 @@ async function joinRoom(asMaster){
     const perfil=anterior.exists?anterior.data():{nome:name.slice(0,60),personagem:'',forma,pronto:false,entrouMs:Date.now(),votos:0,moedas:9,total:0,mestre:!!asMaster};
     const dados={forma,atualizadoEmMs:Date.now()};
     if(anterior.exists)await ficha.update(dados);
-    else await ficha.set({...perfil,...dados});
+    else await ficha.set({...perfil,...dados,preparacao:{local:armazenamentoDisponivel()}});
     role=asMaster?'master':'guest';ownPlayer={...perfil,...dados,id:user.uid};
+    verificacao={estado:'inicial',hora:0};
     renderObjective();listen();
   }catch(e){renderJoin(asMaster,'Não foi possível entrar. '+((e&&e.message)||e));}
 }
@@ -126,18 +127,113 @@ function renderObjective(){
   document.getElementById('objectiveOk').onclick=()=>{localScreen='preparation';renderPreparation();};
 }
 
+// O lobby desta versão não usa telão nem caixa de mensagens privadas.
+// Registra apenas a disponibilidade do armazenamento ao ingressar na sala.
+function armazenamentoDisponivel(){
+  const chave='mosaico:teste:'+Date.now()+':'+Math.random();
+  try {
+    localStorage.setItem(chave,'1');
+    const ok=localStorage.getItem(chave)==='1';
+    localStorage.removeItem(chave);
+    return ok;
+  } catch {return false;}
+}
+let verificacao={estado:'inicial',hora:0},expiraVerificacao;
+function estadoDaRede(){
+  if(navigator.onLine===false)return 'semrede';
+  if(verificacao.estado==='ok'&&Date.now()-verificacao.hora>=60000)return 'antiga';
+  return verificacao.estado;
+}
+function pintarVerificacao(){
+  const alvo=document.getElementById('verificarRede');
+  if(!alvo||role!=='master')return;
+  const estado=estadoDaRede();
+  const mensagens={
+    inicial:'Abra para conferir o acesso ao servidor.',
+    lendo:'Consultando a sala…',
+    semrede:'Sem rede. Confira a conexão e tente de novo.',
+    falha:'O servidor não confirmou a sala. Confira a rede e tente de novo.',
+    antiga:'A última leitura tem pelo menos um minuto. Verifique de novo.',
+    ok:'O servidor confirmou a sala há menos de um minuto.'
+  };
+  alvo.textContent=mensagens[estado];
+  alvo.dataset.ativo=estado==='ok'?'sim':'nao';
+  document.getElementById('verificarAgora').disabled=estado==='lendo';
+  document.getElementById('verificarLocal').textContent=armazenamentoDisponivel()
+    ?'Armazenamento local disponível neste aparelho.'
+    :'Este aparelho pode perder anotações ao recarregar. Libere o armazenamento antes de jogar.';
+}
+async function verificarSala(){
+  if(role!=='master'||localScreen!=='preparation'||!salaOpen||verificacao.estado==='lendo')return;
+  const solicitado=roomCode;
+  const rodada={estado:'lendo',hora:0};
+  verificacao=rodada;
+  clearTimeout(expiraVerificacao);
+  pintarVerificacao();
+  let tempo;
+  try{
+    if(navigator.onLine===false)throw new Error();
+    const sala=await Promise.race([
+      db.collection('noite').doc(solicitado).get({source:'server'}),
+      new Promise((_,falhar)=>{tempo=setTimeout(falhar,6000)})
+    ]);
+    const dados=sala.exists&&sala.data();
+    if(!dados||!dados.ativa||dados.fase!=='sala'||dados.mestreUid!==auth.currentUser?.uid||
+      sala.metadata?.fromCache||sala.metadata?.hasPendingWrites)throw new Error();
+    rodada.estado='ok';rodada.hora=Date.now();
+  }catch{rodada.estado='falha';}
+  finally{clearTimeout(tempo);}
+  if(verificacao!==rodada||solicitado!==roomCode||localScreen!=='preparation')return;
+  pintarVerificacao();
+  if(rodada.estado==='ok')expiraVerificacao=setTimeout(pintarVerificacao,60000);
+}
+window.addEventListener('offline',()=>{
+  verificacao={estado:'inicial',hora:0};pintarVerificacao();
+});
+window.addEventListener('online',verificarSala);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pintarVerificacao();});
+function painelVerificacao(){
+  const aptos=players.filter(p=>p.preparacao?.local===true).length;
+  const restritos=players.filter(p=>p.preparacao?.local===false).length;
+  const desconhecidos=players.length-aptos-restritos;
+  return `<details class="room-accordion room-check" id="verificarSala">
+    <summary>Antes de começar · ${readyCount()} de ${players.length} prontos</summary>
+    <div>
+      <p><b>Conexão</b> <span role="status" id="verificarRede"></span></p>
+      <p id="verificarLocal"></p>
+      <p><b>Aparelhos na entrada</b> · ${aptos} com armazenamento local disponível${restritos?' · '+restritos+' com restrição':''}${desconhecidos?' · '+desconhecidos+' sem diagnóstico':''}.</p>
+      <p>O botão de prontidão registra a escolha de cada pessoa. Confirme se todos ainda estão na sala.</p>
+      <p>Esta partida usa as telas individuais, sem telão nem mensagens privadas. Confira o som da abertura no aparelho do Mestre.</p>
+      <button class="btn btn-ghost" type="button" id="verificarAgora">Verificar de novo</button>
+    </div></details>`;
+}
+
 function renderPreparation(){
+  const overlay=document.querySelector('.room-sala-overlay');
+  const scroll=overlay?.scrollTop||0;
+  const abertos=overlay&&Array.from(overlay.querySelectorAll('details'),el=>el.open);
+  const foco=overlay?.contains(document.activeElement)?document.activeElement.id:'';
   localScreen='preparation';const me=myPlayer();const ready=!!(me&&me.pronto);
   base('RODADA ATUAL','Preparação da mesa',`<div class="room-prep"><span class="room-subeyebrow">VOCÊ ESTÁ NA CASA</span><div class="room-candle">🕯️</div><h3>${ready?'A casa vai começar.':'A casa já decidiu.'}</h3><p>${ready?'Mantenha o celular com você e proteja sua tela. Ele mostrará as instruções quando chegar a sua vez.':'Você ainda não sabe qual fragmento será decisivo nesta noite. Vai descobrir durante a partida.'}</p>${ready?'':`<button class="btn btn-gold" id="ready">Estou pronto para jogar</button>`}<div class="room-ready-count">${readyCount()} de ${players.length||1} já estão prontos.</div></div><div class="room-bottom"><button class="room-bottom-btn" id="caseBtn">🔎 Caso</button>${role==='master'?'<button class="room-bottom-btn room-sala-btn" id="salaBtn">Sala</button>':''}</div>${role==='master'&&salaOpen?salaPanel():''}`,'room-preparation');
   if(!ready)document.getElementById('ready').onclick=markReady;
   if(role==='master')document.getElementById('salaBtn').onclick=()=>{salaOpen=!salaOpen;renderPreparation()};
   const close=document.getElementById('closeSala');if(close)close.onclick=()=>{salaOpen=false;renderPreparation()};
   const start=document.getElementById('startGame');if(start)start.onclick=startGame;
+  const painel=document.getElementById('verificarSala');
+  if(painel){
+    const novo=document.querySelector('.room-sala-overlay');
+    if(abertos)novo.querySelectorAll('details').forEach((el,i)=>{el.open=!!abertos[i]});
+    painel.ontoggle=()=>{if(painel.open&&estadoDaRede()==='inicial')verificarSala()};
+    document.getElementById('verificarAgora').onclick=verificarSala;
+    pintarVerificacao();
+    if(foco)document.getElementById(foco)?.focus({preventScroll:true});
+    novo.scrollTop=scroll;
+  }
 }
 async function markReady(){const u=auth.currentUser;if(!u)return;await db.collection('noite').doc(roomCode).collection('jogadores').doc(u.uid).update({pronto:true,atualizadoEmMs:Date.now()});ownPlayer=Object.assign({},ownPlayer,{pronto:true});if(localScreen==='preparation')renderPreparation();}
 function salaPanel(){
-  const list=players.map(p=>`<div class="room-player"><span>${esc(p.nome||'Jogador')}</span><span>${p.pronto?'pronto':'aguardando'}</span></div>`).join('')||'<div class="room-empty">Nenhum participante conectado.</div>';
-  return `<div class="room-sala-overlay"><div class="room-sala-panel"><div class="room-sala-head"><div><span class="eyebrow">MESTRE · PREPARAÇÃO DA MESA</span><h2>Sala</h2><p class="muted">${ritmo==='conduzido'?'Ritmo conduzido pelo mestre':'Ritmo automático'}</p></div><button class="btn btn-ghost room-close" id="closeSala">Fechar</button></div><details open class="room-accordion room-action"><summary>Ação do mestre necessária</summary><div><button class="btn btn-gold" id="startGame" ${allReady()?'':'disabled'}>Começar</button></div></details><details class="room-accordion"><summary>Código e QR da sala</summary><div><div class="room-code"><strong>${esc(roomCode)}</strong></div><div class="room-qr">${qrSvg()}</div></div></details><details class="room-accordion"><summary>Participantes · ${players.length}</summary><div class="room-players">${list}</div></details></div></div>`;
+  const list=players.map(p=>`<div class="room-player"><span>${esc(p.nome||'Jogador')}</span><span>${p.pronto?'pronto':'aguardando'}${p.preparacao?.local===false?' · armazenamento restrito':''}</span></div>`).join('')||'<div class="room-empty">Nenhum participante conectado.</div>';
+  return `<div class="room-sala-overlay"><div class="room-sala-panel"><div class="room-sala-head"><div><span class="eyebrow">MESTRE · PREPARAÇÃO DA MESA</span><h2>Sala</h2><p class="muted">${ritmo==='conduzido'?'Ritmo conduzido pelo mestre':'Ritmo automático'}</p></div><button class="btn btn-ghost room-close" id="closeSala">Fechar</button></div>${painelVerificacao()}<details open class="room-accordion room-action"><summary>Ação do mestre necessária</summary><div><button class="btn btn-gold" id="startGame" ${allReady()?'':'disabled'}>Começar</button></div></details><details class="room-accordion"><summary>Código e QR da sala</summary><div><div class="room-code"><strong>${esc(roomCode)}</strong></div><div class="room-qr">${qrSvg()}</div></div></details><details class="room-accordion"><summary>Participantes · ${players.length}</summary><div class="room-players">${list}</div></details></div></div>`;
 }
 async function startGame(){if(!allReady())return;await db.collection('noite').doc(roomCode).update({fase:'dossie',modsFeitos:[],iniciadaEmMs:Date.now()});}
 
@@ -180,9 +276,9 @@ function launchOnline(){
   history.replaceState(null,'',joinUrl());
   window.MosaicoSala={online:true,role,roomCode,roomData,players,auth,db};const id=roomData.partidaId||'sete',idx=ORDEM.indexOf(id);
   try{localStorage.setItem(ROT,ORDEM[(idx-1+ORDEM.length)%ORDEM.length]);}catch(e){}
-  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r6';document.body.appendChild(s)});
+  root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r8';document.body.appendChild(s)});
 }
-function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r6';document.body.appendChild(s)});}
+function launchLocal(){window.__MOSAICO_NOITE_LAUNCHED=true;root.innerHTML='';comAbertura(()=>{const s=document.createElement('script');s.src='noite-auto.js?v=20261217-r8';document.body.appendChild(s)});}
 window.addEventListener('beforeunload',()=>{if(unsubRoom)unsubRoom();if(unsubPlayers)unsubPlayers();});
 init();
 })();
