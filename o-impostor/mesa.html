@@ -4726,7 +4726,7 @@ if(GRUPO&&!MP)window.DragonSalaAntesDeIniciar=function(ctx){var ps=(ctx.players|
    → Abrir / Entrar. Na página da partida (depois do sorteio), entra direto e o prólogo começa. */
 function oiCarregarSala(){if(oiCarregarSala.feito)return;oiCarregarSala.feito=true;
   var q=document.createElement('script');q.src='../a-mesa/js/qr.js';document.head.appendChild(q);
-  var m=document.createElement('script');m.type='module';m.src='../firebase-room.js?v=20261217-r6';
+  var m=document.createElement('script');m.type='module';m.src='../firebase-room.js?v=20261217-r7';
   var d={project:'impostor',root:'mosaico',case:'o-impostor',title:'O Impostor',papelCamada:'nao',retomar:'sim'};
   Object.keys(d).forEach(function(k){m.dataset[k]=d[k]});document.body.appendChild(m)}
 /* O botão Sala do Mestre fica no alto, junto do i e da ficha: o flutuante cobria a barra de
