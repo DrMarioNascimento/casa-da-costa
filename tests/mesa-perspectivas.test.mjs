@@ -123,20 +123,38 @@ test('Mesa · o Mestre cobra a aposta, preserva o recibo e autoriza uma revisão
  const {w,run}=ambiente(t);
  const f={id:'teste',frag:'F01',txt:'Xícaras na copa',hora:'21h'};
  const eu={id:'p',moedas:12,pistas:[f],acoesMercado:0};
- const doc={fase:'mercado',partidaId:'sete',balaio:[]};
+ const doc={ativa:true,fase:'mercado',partidaId:'sete',balaio:[]};
  w.STATE={doc,jogadores:[eu],eu:{id:'p',codigo:'A'},mesa:{codigo:'A'},v5:{acoes:[]}};
  w.CASO=w.CriteriosCasa.preparar(original());w.souMestreDaMesa=()=>true;w.meuJogador=()=>eu;
  w.minhasPistas=()=>eu.pistas;
- let recebido='';
- w.esperarFB=async()=>({
-  atualizarJogador:async(code,uid,m)=>Object.assign(eu,m),
-  atualizarMesa:async(code,m)=>Object.assign(doc,m),
-  gravar:async(code,k,id,m)=>{recebido=m.resultado;}
+ // Executa o árbitro real da Mesa, com leituras isoladas e confirmação em lote.
+ const fonte=file('a-mesa/MOSAICO-mesa.html');
+ const metodo=fonte.match(/async arbitrarMercado\([\s\S]*?\n  \},/);
+ assert.ok(metodo);
+ Object.assign(w,{
+  autenticar:async()=>{},db:'db',RAIZ:'salas',doc:(...partes)=>partes.join('/'),
+  runTransaction:async(_,aplicar)=>{
+   const docs=new Map([['db/salas/A',doc],['db/salas/A/jogadores/p',eu],['db/salas/A/acoes/pedido',w.STATE.v5.acoes[0]]]);
+   const pendentes=[];
+   const resultado=await aplicar({
+    get:async ref=>{
+     assert.equal(pendentes.length,0);
+     return {exists:()=>docs.has(ref),data:()=>structuredClone(docs.get(ref))};
+    },
+    update:(ref,campos)=>{assert.ok(docs.has(ref));pendentes.push([docs.get(ref),campos]);}
+   });
+   for(const [destino,campos] of pendentes)Object.assign(destino,campos);
+   return resultado;
+  }
  });
+ const fb=w.eval('({'+metodo[0]+'})');
+ w.esperarFB=async()=>fb;
  run('a-mesa/js/mercado-casa-da-costa.js');
  const acao=async a=>{
   w.STATE.v5.acoes=[{id:'pedido',jogadorId:'p',...a}];
-  await w.processarAcoesMestre();return recebido;
+  await w.processarAcoesMestre();
+  assert.equal(w.STATE.v5.acoes[0].processada,true);
+  return w.STATE.v5.acoes[0].resultado;
  };
  assert.equal(await acao({tipo:'mercadoArriscar',campo:'contagemReal',resposta:'6'}),'ok');
  assert.equal(eu.moedas,9);
@@ -462,7 +480,8 @@ test('Noite · regras da sala separam módulos, ações da ata e telemetria rest
     assert.equal(v.jogadorId,'B');
     if(n==='tarefas'){
      assert.ok(['vidro','janela','escuro','sala'].includes(v.tarefa));
-     assert.equal(id,'B_'+v.tarefa);
+     assert.equal(v.rodada,'TESTE|cinco|22|0|0');
+     assert.equal(id,'B_'+v.tarefa+'_'+v.rodada);
     }else{
      assert.equal(n,'eventos');assert.equal(typeof v.tipo,'string');assert.ok(Number.isInteger(v.ms));
     }
