@@ -4559,7 +4559,7 @@ function variaEvento(ev){
    A entrada (Abrir / Entrar, código, QR) é a mesma das outras mesas (firebase-room.js,
    projeto oimpostor-c30e0). Pela rede passam só: o sorteio, o início de cada capítulo,
    as mensagens dos humanos, o sinal dos portões e o placar final. */
-var mpPortoesFeitos={},mpCapAplicado=0,mpEsperando=null,mpAvancando={},mpInicio=Date.now(),mpUid='',mpLigado=false,mpFinalizado=false,mpMeuResumo=null,mpNomes={},mpPassouPrologo=false;
+var mpPortoesFeitos={},mpCapAplicado=0,mpEsperando=null,mpAvancando={},mpUid='',mpLigado=false,mpFinalizado=false,mpMeuResumo=null,mpNomes={},mpPassouPrologo=false;
 /* Retomada do Impostor. Só a identidade confirmada pela sala escolhe a cópia.
    Marcas públicas continuam na aba. A cópia entre abas não inclui conversas. */
 var retomadaOI;
@@ -4804,8 +4804,8 @@ async function mpEnviar(m,para,confirmar,livre) {
 }
 function mpSinal(tipo,t){if(!MP||!mpLigado)return;mpSala().adicionar('eventos',{tipo:tipo,cap:capitulo,t:t})}
 function mpRecebeMsgs(lista){lista.sort(function(a,b){return (a.ms||0)-(b.ms||0)}).forEach(function(m){
-  /* o que chegou antes desta página abrir ficou para trás (recarga) */
-  if(m.de===mpUid||(m.ms||0)<mpInicio-3000)return;
+  /* A sala já filtrou IDs recebidos e confirmou a gravação. */
+  if(m.de===mpUid)return;
   var de=m.slot;
     if(!mesmaMesa(mpSala()?.sala) || !de || !HUM_SLOT[de] || de===EU ||
         distribuicao[m.de]!==HUM_SLOT[de] || (m.para!=='grupo' && !mpSala().protegerMensagens))return;
@@ -5011,7 +5011,7 @@ if(GRUPO&&!MP)window.DragonSalaAntesDeIniciar=function(ctx){var ps=(ctx.players|
    → Abrir / Entrar. Na página da partida (depois do sorteio), entra direto e o prólogo começa. */
 function oiCarregarSala(){if(oiCarregarSala.feito)return;oiCarregarSala.feito=true;
   var q=document.createElement('script');q.src='../a-mesa/js/qr.js';document.head.appendChild(q);
-  var m=document.createElement('script');m.type='module';m.src='../firebase-room.js?v=20261217-r8';
+  var m=document.createElement('script');m.type='module';m.src='../firebase-room.js?v=20261228-mensagens';
   var d={project:'impostor',root:'mosaico',case:'o-impostor',title:'O Impostor',papelCamada:'nao',retomar:'sim'};
   Object.keys(d).forEach(function(k){m.dataset[k]=d[k]});document.body.appendChild(m)}
 /* O botão Sala do Mestre fica no alto, junto do i e da ficha: o flutuante cobria a barra de
