@@ -1490,7 +1490,7 @@
 <script src="js/mosaico-3d-engine.js"></script>
 <script src="js/ac-ritmo.js?v=volume-20261025-auditoria"></script><script src="js/ac-legenda-giro.js?v=volume-20261025-auditoria"></script>
 <script src="js/ac-pontuacao.js?v=volume-20261025-auditoria"></script>
-<script src="js/mosaico-v5.js?v=20261217-r8"></script>
+<script src="js/mosaico-v5.js?v=20261228-sala"></script>
 <script src="../hipoteses-por-camada.js?v=20261011-t4"></script>
 <script src="../papel-camada.js?v=20261004-janelas"></script>
 <script src="js/qr.js?v=volume-20261025-auditoria"></script>
@@ -3188,7 +3188,7 @@ function telaPainel(){
   } else if(fase==="deducao"){
     acao='<div class="card"><span class="eyebrow">Dedu&ccedil;&atilde;o final</span><p class="muted">'+STATE.v5.deducoes.length+' de '+js.length+' respostas enviadas. O placar ser&aacute; calculado automaticamente.</p></div>';
   } else if(fase==="resultado"){
-    acao='<button class="btn btn-frio" onclick="voltarParaSala()">Voltar &agrave; sala</button>';
+    acao='<button class="btn btn-frio" onclick="encerrarENovaMesa()">Nova partida com outro c&oacute;digo</button>';
   }
 
   return cabecalhoRodada(fase)+'<div class="barra">'+
@@ -4215,9 +4215,15 @@ function assinarSala(codigo,comoJogador){
     _unsubJog=FB.ouvirJogadores(codigo,function(l){
       STATE.jogadores=l.map(function(j){return comFormaDaCasa(j,codigo);}); processarAcoesMestre(); comoJogador?sincronizarJogador():render();
     });
+    var votosRecebidos=[];
+    function filtrarVotos(){
+      var rodada=Number(STATE.doc?.aberturaIniciadaMs||STATE.doc?.criadaEmMs||0);
+      STATE.votos=votosRecebidos.filter(v=>v.rodada==null||v.rodada===rodada);
+      STATE.jaVotei=!!STATE.eu&&STATE.votos.some(x=>x.id===STATE.eu.id||x.de===STATE.eu.id);
+    }
     _unsubMesa=FB.ouvirMesa(codigo,function(d){
       var repeticaoAntes=Number(STATE.doc&&STATE.doc.apuracaoRepeticao)||0;
-      STATE.doc=d||{ativa:false,fase:"sala",vez:0};
+      STATE.doc=d||{ativa:false,fase:"sala",vez:0};filtrarVotos();
       if(d&&d.fase==="resultado"&&Number(d.apuracaoRepeticao||0)!==repeticaoAntes)STATE.resultadoVista="podio";
       processarAcoesMestre();
       if(comoJogador) sincronizarJogador();
@@ -4225,8 +4231,7 @@ function assinarSala(codigo,comoJogador){
       else render();
     });
     var receberVotos=function(v){
-      STATE.votos=v;
-      STATE.jaVotei=!!STATE.eu&&v.some(function(x){return x.id===STATE.eu.id||x.de===STATE.eu.id;});
+      votosRecebidos=v;filtrarVotos();
       render();
     };
     _unsubVotos=souMestreDaMesa()?FB.ouvirVotos(codigo,receberVotos)
@@ -4665,9 +4670,15 @@ async function pularVez(){
 
 async function votar(paraId){
   if(!STATE.eu||paraId===STATE.eu.id) return;
-  STATE.jaVotei=true; render();
-  var FB=await esperarFB();
-  await FB.votar(STATE.eu.codigo,STATE.eu.id,paraId);
+  if(STATE.jaVotei || STATE.votoPendente)return;
+  const rodada=Number(STATE.doc?.aberturaIniciadaMs||STATE.doc?.criadaEmMs||0);
+  STATE.votoPendente=true;
+  try {
+    const FB=await esperarFB();
+    await FB.votar(STATE.eu.codigo,STATE.eu.id,paraId,rodada);
+    STATE.jaVotei=true;
+  }catch(e){avisa("Não foi possível confirmar o voto. Confira se a votação está aberta.");}
+  finally{STATE.votoPendente=false;render();}
 }
 
 async function fecharVotacao(){
@@ -5023,8 +5034,9 @@ async function encerrarENovaMesa(){
 }
 
 async function voltarParaSala(){
-  var FB=await esperarFB();
-  await FB.atualizarMesa(STATE.mesa.codigo,{fase:"sala",vez:0});
+  // A regra autoriza um voto por UID, sem atualização. Não reaproveitar
+  // a mesma coleção de votos para outra partida.
+  return encerrarENovaMesa();
 }
 
 /* ============================================================
@@ -5497,10 +5509,57 @@ if(CONFIGURADO) window.MosaicoFB = {
     const l = []; snap.forEach(d => l.push({ id:d.id, ...d.data() }));
     return l;
   },
-  async votar(codigo, deId, paraId){
+  async votar(codigo, deId, paraId, rodada){
     await autenticar();
-    await setDoc(doc(db, RAIZ, codigo, "votos", deId),
-                 { de:deId, para:paraId, ms:Date.now() });
+    const sala=doc(db,RAIZ,codigo), ref=doc(sala,"votos",deId);
+    await runTransaction(db,async tx=>{
+      const d=(await tx.get(sala)).data();
+      if(!d?.ativa||d.fase!=="votacao"||d.pausada||Number(d.aberturaIniciadaMs||d.criadaEmMs||0)!==rodada)
+        throw new Error("Votação indisponível.");
+      const anterior=await tx.get(ref);
+      if(anterior.exists()){
+        if(anterior.data().para===paraId&&anterior.data().rodada===rodada)return;
+        throw new Error("Voto já registrado.");
+      }
+      tx.set(ref,{de:deId,para:paraId,rodada,ms:Date.now()});
+    });
+  },
+  // A decisão do mercado, o saldo dos envolvidos e o recibo ficam juntos.
+  async arbitrarMercado(codigo, pedidoId, aplicar){
+    await autenticar();
+    const sala=doc(db,RAIZ,codigo), ref=doc(sala,"acoes",pedidoId);
+    return runTransaction(db,async tx=>{
+      const a=(await tx.get(ref)).data();
+      if(!a||a.processada||!/^mercado/.test(a.tipo||""))return;
+      const d=(await tx.get(sala)).data();
+      if(!d?.ativa||d.fase!=="mercado"||d.pausada)return;
+      const ids=new Set([a.jogadorId]);
+      if(a.tipo==="mercadoComprar"){
+        if(a.origem==="balaio"){
+          const dono=(d.balaio||[]).find(x=>x.frag===a.frag)?.dono;
+          if(dono)ids.add(dono);
+        }else{
+          for(const jogador of STATE.jogadores)ids.add(jogador.id);
+        }
+      }
+      const jogadores=new Map();
+      for(const id of ids){
+        const j=await tx.get(doc(sala,"jogadores",id));
+        if(j.exists())jogadores.set(id,{...j.data(),id});
+      }
+      const adaptador={
+        jogador:id=>jogadores.get(id),
+        jogadores:[...jogadores.values()],
+        balaio:d.balaio||[],
+        salvarBalaio:lista=>tx.update(sala,{balaio:lista}),
+        atualizarJogador:(_,id,campos)=>tx.update(doc(sala,"jogadores",id),campos),
+        acrescentarPista:(_,id,pista)=>tx.update(doc(sala,"jogadores",id),{pistas:arrayUnion(pista)}),
+        gravarServidor:(_,col,id,dados,campo)=>tx.set(doc(sala,col,id),{...dados,[campo]:serverTimestamp()})
+      };
+      const resultado=await aplicar(adaptador,codigo,a);
+      tx.update(ref,{processada:true,resultado,processadaMs:Date.now()});
+      return resultado;
+    });
   },
   ouvirVotos(codigo, cb){
     return ouvinteAdiado(() => onSnapshot(collection(db, RAIZ, codigo, "votos"), snap => {

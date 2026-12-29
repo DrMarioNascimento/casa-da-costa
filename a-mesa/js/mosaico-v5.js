@@ -238,7 +238,7 @@
                 m.onload=function(){
                   if(document.querySelector("script[data-mercado-casa]"))return;
                   var k=document.createElement("script");
-                  k.src="js/mercado-casa-da-costa.js?v=20261217";
+                  k.src="js/mercado-casa-da-costa.js?v=20261228";
                   k.dataset.mercadoCasa="1";
                   /* O telão entra por último: ele só publica o que a mesa já
                      sabe (pergunta, fase, resolução). Precisa do CASO e do

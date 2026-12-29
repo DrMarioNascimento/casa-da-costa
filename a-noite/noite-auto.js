@@ -131,9 +131,10 @@ function ouvirSala(){
    const t=d.data()||{};
    if(!t.tarefa||!t.concluidoEm||!t.jogadorId)return;
    if(t.rodada&&t.rodada!==rodadaSala())return;
-   if(!MODULOS[partida]?.includes(t.tarefa)||d.id!==t.jogadorId+"_"+t.tarefa)return;
+   if(!MODULOS[partida]?.includes(t.tarefa)||![t.jogadorId+"_"+t.tarefa,t.jogadorId+"_"+t.tarefa+"_"+rodadaSala()].includes(d.id))return;
    if(!t.rodada&&t.concluidoEm<SALA.roomData?.iniciadaEmMs)return;
-   (concluidos[t.tarefa]=concluidos[t.tarefa]||[]).push(t.jogadorId);
+   const ids=concluidos[t.tarefa] ||= [];
+   if(!ids.includes(t.jogadorId))ids.push(t.jogadorId);
   });
   if(fase==="dossie")renderDossie();
   avancarSePronto();
@@ -190,7 +191,7 @@ async function marcarConcluida(id){
  const uid=meuUid();
  if(!uid||salaEncerrada)return false;
  try{
-  await salaRef().collection("tarefas").doc(uid+"_"+id)
+  await salaRef().collection("tarefas").doc(uid+"_"+id+"_"+rodadaSala())
    .set({tarefa:id,jogadorId:uid,concluidoEm:Date.now(),rodada:rodadaSala()},{merge:true});
  }catch(e){console.error("concluir",e);return false;}
 }

@@ -68,15 +68,15 @@
      atividades e que também não estão no balaio. Se o banco não estiver
      carregado, o mercado simplesmente não oferece "nova" — melhor não
      oferecer do que oferecer vazio. */
-  function monte() {
+  function monte(jogadores, consignadas) {
     var B = global.MosaicoBancoCasa;
     if (!B || !B.dossie) return [];
     var d = B.dossie(); if (!d) return [];
     var fora = {};
-    (global.STATE && STATE.jogadores || []).forEach(function (j) {
+    (jogadores || global.STATE && STATE.jogadores || []).forEach(function (j) {
       (j.pistas || []).forEach(function (p) { if (p.frag) fora[p.frag] = 1; });
     });
-    balaio().forEach(function (x) { fora[x.frag] = 1; });
+    (consignadas || balaio()).forEach(function (x) { fora[x.frag] = 1; });
     return d.lista.filter(function (cod) { return !fora[cod]; });
   }
 
@@ -152,33 +152,15 @@
     } finally { _pedindo = false; }
   }
 
-  /* ESTA FUNÇÃO TEM DE LANÇAR, e não voltar calada. Ela voltava, e as duas
-     chamadas seguiam adiante como se a gravação tivesse acontecido:
-
-       consignar — `salvarJogador` tirava a peça da mão logo depois, e o
-                   balaio nunca recebia. O fragmento simplesmente sumia.
-       comprar   — a peça saía da lista local e continuava no balaio de todo
-                   mundo. Dois jogadores ficavam com a mesma peça.
-
-     Lançando, o `await` de quem chamou interrompe antes de mexer na mão, e
-     a peça fica onde estava. Perder a ação é recuperável; perder a peça não. */
-  async function salvarBalaio(lista) {
-    var codigo = codigoSala();
-    if (!codigo) throw new Error("sala sem código: o balaio não pode ser gravado");
-    var FB = await esperarFB();
-    await FB.atualizarMesa(codigo, { balaio: lista });
-  }
-
   /* A confiança reaproveita a matriz do V5 sem tocar nela: a faixa é sempre
      "justo" — não há preço a escolher —, e a qualidade sai da FUNÇÃO da peça
      consignada. Assim consignar estrutural e alguém levar conta a favor,
      empurrar contextual conta contra, e o teto de ±7 continua valendo. */
   var QUALIDADE = { estrutural: "boa", relacional: "mediana", interpretativo: "mediana", contextual: "ruim" };
-  async function registrarNegociacao(cod, vendedorId, compradorId) {
+  async function registrarNegociacao(FB, codigo, cod, vendedorId, compradorId) {
     if (!vendedorId || vendedorId === compradorId) return;
     var f = frag(cod); if (!f) return;
-    var FB = await esperarFB();
-    await FB.gravarServidor(STATE.eu.codigo, "negociacoes", vendedorId + "_" + cod, {
+    await FB.gravarServidor(codigo, "negociacoes", vendedorId + "_" + cod, {
       vendedorId: vendedorId, compradorId: compradorId, pistaId: "lote-" + cod,
       status: "comprada", faixaPreco: "justo", qualidade: QUALIDADE[f.f] || "mediana"
     }, "fechadaEm");
@@ -271,9 +253,9 @@
 
      Toda ação processada é marcada — `processada` e `resultado` —, senão o
      próximo snapshot a aplicaria de novo. */
-  var _mktProcessando = false;
+  var _mktProcessando = false, _reverFila = false, _novaTentativa = 0;
   async function processarMercadoMestre() {
-    if (_mktProcessando) return;
+    if (_mktProcessando) { _reverFila = true; return; }
     if (!global.souMestreDaMesa || !souMestreDaMesa()) return;
     var doc = (global.STATE && STATE.doc) || null;
     if (!doc || doc.pausada || doc.fase !== "mercado") return;
@@ -281,25 +263,29 @@
 
     var fila = (STATE.v5.acoes || [])
       .filter(function (a) { return a && !a.processada && /^mercado/.test(a.tipo || ""); })
-      .sort(function (x, y) { return ms(x.criadaEm) - ms(y.criadaEm); });
+      .sort(function (x, y) { return ms(x.criadaEm) - ms(y.criadaEm) || (x.id<y.id?-1:x.id>y.id?1:0); });
     if (!fila.length) return;
 
     _mktProcessando = true;
     try {
       var FB = await esperarFB();
       for (var i = 0; i < fila.length; i++) {
-        var a = fila[i], r = "recusada";
-        try { r = await aplicar(FB, codigo, a); }
-        catch (e) { console.error("mercado: aplicar " + a.tipo, e); r = "erro"; }
-        await FB.gravar(codigo, "acoes", a.id, { processada: true, resultado: r, processadaMs: Date.now() });
+        await FB.arbitrarMercado(codigo, fila[i].id, aplicar);
       }
-    } finally { _mktProcessando = false; }
+    } catch (e) {
+      console.warn("Mercado aguardando confirmação",e);
+      clearTimeout(_novaTentativa);
+      _novaTentativa=setTimeout(processarMercadoMestre,2000);
+      _reverFila=false;
+    } finally {
+      _mktProcessando=false;
+      if(_reverFila){_reverFila=false;setTimeout(processarMercadoMestre,0);}
+    }
   }
   function ms(v) { return v && v.toMillis ? v.toMillis() : (Number(v) || 0); }
-  function jogadorDe(id) { return (STATE.jogadores || []).find(function (j) { return j.id === id; }) || null; }
 
   async function aplicar(FB, codigo, a) {
-    var eu = jogadorDe(a.jogadorId); if (!eu) return "sem-jogador";
+    var eu = FB.jogador(a.jogadorId); if (!eu) return "sem-jogador";
     var usadas = Math.max(0, Number(eu.acoesMercado) || 0);
     var moeda = Math.max(0, Math.trunc(Number(eu.moedas) || 0));
 
@@ -326,23 +312,24 @@
       if (moeda < custo) return "sem-moeda";
       var dono = null;
       if (a.origem === "balaio") {
-        var atual = balaio();
+        var atual = FB.balaio;
         if (!atual.some(function (x) { return x.frag === a.frag; })) return "ja-levada";
         var resto = atual.filter(function (x) {
           if (x.frag === a.frag && dono === null) { dono = x.dono; return false; }
           return true;
         });
-        await salvarBalaio(resto);
-      }
+        if(dono && !FB.jogador(dono))return "sem-jogador";
+        await FB.salvarBalaio(resto);
+      } else if(!monte(FB.jogadores,FB.balaio).includes(a.frag))return "ja-levada";
       await FB.acrescentarPista(codigo, eu.id, {
         id: "mercado-" + a.frag, hora: f.h || "—", txt: f.d,
         adquirida: true, origem: "mercado", frag: a.frag
       });
       await FB.atualizarJogador(codigo, eu.id, { moedas: moeda - custo, acoesMercado: usadas + 1 });
       if (dono && dono !== eu.id) {
-        var v = jogadorDe(dono);
+        var v = FB.jogador(dono);
         if (v) await FB.atualizarJogador(codigo, dono, { moedas: (Number(v.moedas) || 0) + custo });
-        await registrarNegociacao(a.frag, dono, eu.id);
+        await registrarNegociacao(FB, codigo, a.frag, dono, eu.id);
       }
       return "ok";
     }
@@ -350,7 +337,7 @@
     if (a.tipo === "mercadoConsignar") {
       var minhas = (eu.pistas || []);
       if (!minhas.some(function (p) { return p.frag === a.frag; })) return "nao-tem";
-      await salvarBalaio(balaio().concat([{ frag: a.frag, dono: eu.id }]));
+      await FB.salvarBalaio(FB.balaio.concat([{ frag: a.frag, dono: eu.id }]));
       await FB.atualizarJogador(codigo, eu.id, {
         recibosCasa: [...(eu.recibosCasa||[]).filter(p=>p.frag!==a.frag),minhas.find(p=>p.frag===a.frag)],
         pistas: minhas.filter(function (p) { return p.frag !== a.frag; }),
