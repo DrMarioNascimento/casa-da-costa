@@ -21,6 +21,8 @@
       #tela-guia *{box-sizing:border-box}#tela-guia [hidden]{display:none!important}
       #tela-guia button{font:700 14px/1.2 system-ui,sans-serif;letter-spacing:normal;text-transform:none;min-height:44px;padding:10px 13px;border-radius:10px;cursor:pointer;border:1px solid #7894a6;background:linear-gradient(#243f52,#142c3b);color:#eef7fb;box-shadow:inset 0 1px #ffffff26,0 3px 0 #06121b;pointer-events:auto}
       #tela-guia button:focus-visible{outline:3px solid #f4cf80;outline-offset:3px}#tela-guia button:disabled{opacity:.45;cursor:default}#tela-guia button:active:not(:disabled){transform:translateY(2px)}
+      [data-ajuda-da-tela] > #tela-guia{position:static;width:auto;align-self:center}
+      [data-ajuda-da-tela] > #tela-guia .tg-resumo{font-size:12px;padding:8px 12px}
       #tela-guia .tg-resumo{display:block;margin-left:auto;max-width:100%;white-space:normal}
       #tela-guia .tg-painel{pointer-events:auto;max-height:min(470px,55dvh);overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid #88c8e7;border-radius:16px;background:linear-gradient(155deg,#203e52,#102531);box-shadow:inset 0 1px #ffffff30,0 12px 30px #0008}
       #tela-guia .tg-contexto{font-size:12px;color:#bcdceb;margin:0 0 5px}#tela-guia h2{font:600 21px/1.2 Georgia,serif;color:#f4d79a;margin:0 0 8px}#tela-guia p{margin:0 0 12px;color:#eef7fb}
@@ -51,16 +53,30 @@
     if(global.visualViewport) { visualViewport.addEventListener('resize', agendar); visualViewport.addEventListener('scroll', agendar); }
   }
   function passos() { return atual ? atual.passos : []; }
-  function container() { var d = document.querySelector('dialog[open]'); return d || document.body; }
+  // A maquete mede a barra para reservar o espaço dos comandos. O botão
+  // recolhido participa dessa medida, inclusive quando a barra quebra a linha.
+  function container() {
+    return document.querySelector('dialog[open]') ||
+      (!aberto && document.querySelector('[data-ajuda-da-tela]')) || document.body;
+  }
+  function ancorar() {
+    var destino = container();
+    if (raiz.parentElement !== destino) destino.append(anel, raiz);
+    var rotulo = 'Ajuda da tela · ' + (atual.op.titulo || 'Como usar');
+    var curto = destino.hasAttribute('data-ajuda-da-tela');
+    var nome = curto ? 'Ajuda' : rotulo;
+    if (resumo.textContent !== nome) resumo.textContent = nome;
+    if (curto) resumo.setAttribute('aria-label', rotulo);
+    else resumo.removeAttribute('aria-label');
+  }
   function definir(id, lista, op) {
     op = op || {}; if(!lista || !lista.length) return;
     montar();
     var candidatos = lista.filter(function(p) { return !p.alvo || p.semAlvoOk || visivel(p.alvo); });
     if(!candidatos.length) { suspender(op.dono); return; }
-    if(atual && atual.id === id) { atual.op = op; atual.passos = candidatos; indice = Math.min(indice,candidatos.length-1); if(raiz.parentElement !== container()) { container().append(anel,raiz); } posicionar(); return; }
+    if(atual && atual.id === id) { atual.op = op; atual.passos = candidatos; indice = Math.min(indice,candidatos.length-1); posicionar(); return; }
     recolher(false); atual = {id:id,passos:candidatos,op:op}; indice = 0;
-    container().append(anel, raiz); raiz.hidden = false;
-    resumo.textContent = 'Ajuda da tela · ' + (op.titulo || 'Como usar');
+    raiz.hidden = false;
     var vistos = ler(id); while(indice < candidatos.length-1 && vistos[candidatos[indice].id || indice]) indice++;
     if(op.automatico !== false && !dispensados[id] && candidatos.some(function(p,i){return !vistos[p.id || i];})) abrir(false);
     posicionar();
@@ -68,7 +84,7 @@
   function abrir(focar) { if(!atual) return; focoAnterior = document.activeElement; aberto = true; painel.hidden = false; resumo.hidden = true; resumo.setAttribute('aria-expanded','true'); pintar(); if(focar) seguir.focus({preventScroll:true}); }
   function recolher(restaurar) {
     aberto = false; if(!raiz) return; painel.hidden = true; resumo.hidden = false; resumo.setAttribute('aria-expanded','false'); anel.hidden = true;
-    if(atual) dispensados[atual.id] = true;
+    if(atual) { dispensados[atual.id] = true; ancorar(); }
     if(restaurar) { resumo.focus({preventScroll:true}); }
   }
   function concluirPasso(focar) {
@@ -86,8 +102,9 @@
   function agendar() { if(quadro) return; quadro = requestAnimationFrame(function(){quadro=0;posicionar();}); }
   function posicionar() {
     if(!raiz || !atual || raiz.hidden) return;
+    ancorar();
     var pe = 0;
-    document.querySelectorAll('.tools,.dock,#barra-jogo,#dragonSalaBtn,.compor,.composer').forEach(function(e) { if(!visivel(e)) return; var r=e.getBoundingClientRect(), s=getComputedStyle(e); if((s.position==='fixed'||s.position==='sticky') && r.bottom>=innerHeight-8 && r.height<innerHeight*.3) pe=Math.max(pe,innerHeight-r.top); });
+    document.querySelectorAll('.tools,.dock,#barra-jogo,#dragonSalaBtn,.compor,.composer').forEach(function(e) { if(!visivel(e)) return; var r=e.getBoundingClientRect(), s=getComputedStyle(e); if((s.position==='fixed'||s.position==='sticky') && (r.bottom>=innerHeight-8 || e.hasAttribute('data-ajuda-da-tela')) && r.height<innerHeight*.3) pe=Math.max(pe,innerHeight-r.top); });
     raiz.style.setProperty('--tela-guia-pe', Math.round(pe)+'px');
     var p = passos()[indice], e = p && elemento(p.alvo); anel.hidden = true; localizar.hidden = true;
     if(!aberto || !visivel(e)) return;

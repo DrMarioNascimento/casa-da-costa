@@ -71,3 +71,24 @@ for(const repo of repos){
   w.AssistenciaTela.suspender('caminho');assert.equal(w.AssistenciaTela.atual(),'ra:teste');close();
  });
 }
+
+test('na maquete a ajuda recolhida ocupa lugar na barra e volta para lá com Escape', () => {
+ const {w,d,close}=preparar('.');
+ try {
+  const barra=d.createElement('nav');
+  barra.setAttribute('data-ajuda-da-tela','');
+  d.body.append(barra);
+  w.GuiaRA.mostrar('maquete',passos);
+  const guia=d.querySelector('#tela-guia'), botao=guia.querySelector('.tg-resumo');
+  guia.querySelector('.tg-fechar').click();
+  assert.equal(guia.parentElement,barra);
+  assert.equal(botao.textContent,'Ajuda');
+  assert.match(botao.getAttribute('aria-label'),/^Ajuda da tela/);
+  botao.click();
+  assert.equal(guia.parentElement,d.body);
+  assert.equal(d.querySelector('#tg-painel').hidden,false);
+  guia.querySelector('.tg-proximo').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  assert.equal(guia.parentElement,barra);
+  assert.equal(d.activeElement,botao);
+ } finally {close();}
+});
