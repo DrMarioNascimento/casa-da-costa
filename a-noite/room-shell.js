@@ -9,6 +9,14 @@ let app,auth,db,roomCode='',roomData=null,players=[],unsubRoom=null,unsubPlayers
 let pautaEscolhida='',ritmo='automatico',localScreen='menu',ownPlayer=null,salaOpen=false;
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let pararPresenca, limpeza;
+const moduloSalas=()=>import('../salas-inativas.mjs');
+function verificarSalas(user) {
+  if (limpeza?.uid !== user.uid) {
+    limpeza = {uid:user.uid, feita:moduloSalas().then(m=>m.limparSalas(CFG.projectId,user)).catch(()=>[])};
+  }
+  return limpeza.feita;
+}
 function init(){
   if(!firebase.apps.length) app=firebase.initializeApp(CFG,'noite-shell'); else app=firebase.apps[0];
   auth=firebase.auth(app);db=firebase.firestore(app);
@@ -63,6 +71,7 @@ async function loginGoogle(){
     if(!permitidos.includes((pendingUser.email||'').trim())){
       await auth.signOut();pendingUser=null;return renderMasterGate('Esta conta Google não está autorizada a abrir mesas.');
     }
+    verificarSalas(pendingUser);
     await createRoom();
   }catch(e){renderMasterGate((e&&e.message)||'Não foi possível entrar com Google.');}
 }
@@ -100,6 +109,8 @@ async function joinRoom(asMaster){
     let user;
     // Uma reentrada pelo código da sala preserva a identidade do Mestre.
     if(!asMaster&&auth.currentUser&&!auth.currentUser.isAnonymous){
+      if((await verificarSalas(auth.currentUser)).includes('noite/'+c))
+        return renderJoin(false,'Sala encerrada por inatividade.');
       const anterior=await ref.get();
       if(anterior.exists&&anterior.data().mestreUid===auth.currentUser.uid){
         asMaster=true;pendingUser=auth.currentUser;
@@ -238,8 +249,13 @@ function salaPanel(){
 async function startGame(){if(!allReady())return;await db.collection('noite').doc(roomCode).update({fase:'dossie',modsFeitos:[],iniciadaEmMs:Date.now()});}
 
 function listen(){
+  pararPresenca?.();
+  const codigo=roomCode;
+  moduloSalas().then(m=>{
+    if (codigo===roomCode) pararPresenca=m.manterPresenca(CFG.projectId,auth.currentUser,'noite',codigo);
+  }).catch(()=>{});
   if(unsubRoom)unsubRoom();if(unsubPlayers)unsubPlayers();const ref=db.collection('noite').doc(roomCode);
-  unsubRoom=ref.onSnapshot(s=>{roomData=s.exists?s.data():null;if(!roomData){renderMenu();return;}if(roomData.fase!=='sala'){launchOnline();return;}if(localScreen==='preparation')renderPreparation();});
+  unsubRoom=ref.onSnapshot(s=>{roomData=s.exists?s.data():null;if(!roomData?.ativa)pararPresenca?.();if(!roomData){renderMenu();return;}if(roomData.fase!=='sala'){launchOnline();return;}if(localScreen==='preparation')renderPreparation();});
   unsubPlayers=ref.collection('jogadores').orderBy('entrouMs').onSnapshot(s=>{players=s.docs.map(d=>({...d.data(),id:d.id}));ownPlayer=myPlayer();if(localScreen==='preparation')renderPreparation();});
 }
 function aguardarAbertura(seguir){
