@@ -1,0 +1,3 @@
+# O endereço alternativo da entrada de A Noite acompanha index.html.
+include:
+  - "a-noite/_shell.html"
